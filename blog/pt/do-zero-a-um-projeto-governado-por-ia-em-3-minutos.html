@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Do zero a um projeto governado por IA em menos de 3 minutos — AI Second Brain</title>
+  <meta name="description" content="Guia prático do clone ao projeto governado por IA: instalação, criação do projeto, ponte do Copilot, teste anti-alucinação, projeto existente e rotina, do júnior ao sênior.">
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link rel="canonical" href="https://alfredorcamara.github.io/ai-second-brain-site/blog/pt/do-zero-a-um-projeto-governado-por-ia-em-3-minutos.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://alfredorcamara.github.io/ai-second-brain-site/blog/pt/do-zero-a-um-projeto-governado-por-ia-em-3-minutos.html">
+  <link rel="alternate" hreflang="en" href="https://alfredorcamara.github.io/ai-second-brain-site/blog/en/from-zero-to-an-ai-governed-project-in-3-minutes.html">
+  <meta name="theme-color" content="#03060f">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Do zero a um projeto governado por IA em menos de 3 minutos">
+  <meta property="og:description" content="Guia prático do clone ao projeto governado por IA: instalação, criação do projeto, ponte do Copilot, teste anti-alucinação, projeto existente e rotina, do júnior ao sênior.">
+  <meta property="og:image" content="https://alfredorcamara.github.io/ai-second-brain-site/assets/banner-grafo-3d.webp">
+  <meta property="og:url" content="https://alfredorcamara.github.io/ai-second-brain-site/blog/pt/do-zero-a-um-projeto-governado-por-ia-em-3-minutos.html">
+  <meta property="og:site_name" content="AI Second Brain">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Do zero a um projeto governado por IA">
+  <meta name="twitter:description" content="Guia prático, do clone à primeira sessão, para júnior, pleno e sênior.">
+  <meta name="twitter:image" content="https://alfredorcamara.github.io/ai-second-brain-site/assets/banner-grafo-3d.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/landing.css">
+  <link rel="stylesheet" href="../../css/extra.css">
+  <link rel="stylesheet" href="../blog.css">
+  <style>
+    :root {
+      --blue: #5aa9ff;
+      --acc: #e8b84b;
+    }
+
+    /* ── Canvas de Partículas no Topo ── */
+    .canvas-bg-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 520px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #cv {
+      width: 100%;
+      height: 100%;
+      opacity: 0.55;
+    }
+
+    .article-page {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Destaque Visual Obrigatório no Título (#e8b84b) ── */
+    .article-title em,
+    .article-title .highlight {
+      color: #e8b84b;
+      font-style: italic;
+    }
+
+    /* ── Barra de Ação Superior (Copiar Artigo) ── */
+    .article-action-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .copy-article-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232, 184, 75, 0.12);
+      border: 1px solid rgba(232, 184, 75, 0.35);
+      color: #f6f8fb;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .copy-article-btn:hover {
+      background: var(--gold);
+      color: #03060f;
+      border-color: var(--gold);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(232, 184, 75, 0.35);
+    }
+
+    /* ── Tipografia e Parágrafos do Artigo ── */
+    .article-body {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      line-height: 1.8;
+      color: #d1d5db;
+    }
+
+    .article-body p {
+      margin-bottom: 22px;
+    }
+
+    .article-body strong,
+    .article-body b {
+      color: #f6f8fb;
+      font-weight: 700;
+    }
+
+    .article-body h2 {
+      font-family: var(--font-sans);
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 46px 0 18px;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .article-body h2 .n {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+      font-family: var(--font-sans);
+    }
+
+    .article-body code {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      background: rgba(13, 20, 38, 0.95);
+      border: 1px solid var(--line);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: #e2e8f0;
+    }
+
+    /* ── Banner de Imagem ── */
+    .ban {
+      margin: 32px 0;
+    }
+
+    .ban img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .ban figcaption {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--mut);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* ── Grids de Destaque / Cards ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .card {
+      background: rgba(13, 20, 38, 0.85);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .card b {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    /* ── Diálogos / Comparação de Chats ── */
+    .chats {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      margin: 24px 0;
+    }
+
+    .chat {
+      border-radius: 14px;
+      padding: 18px;
+      font: 14px/1.55 var(--font-sans);
+      border: 1px solid var(--line);
+      background: rgba(13, 20, 38, 0.85);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .chat h4 {
+      margin: 0 0 12px;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .bad h4 {
+      color: #e5534b;
+    }
+
+    .good h4 {
+      color: #2ea66a;
+    }
+
+    .m {
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin: 8px 0;
+      opacity: 0;
+      max-width: 90%;
+      line-height: 1.5;
+    }
+
+    .u {
+      background: rgba(90, 169, 255, 0.12);
+      border: 1px solid rgba(90, 169, 255, 0.25);
+      color: #e2e8f0;
+      margin-left: auto;
+    }
+
+    .a {
+      background: rgba(232, 184, 75, 0.12);
+      border: 1px solid rgba(232, 184, 75, 0.25);
+      color: #f6f8fb;
+    }
+
+    .chat.in .m {
+      animation: popChat 0.5s forwards;
+      animation-delay: calc(var(--i) * 0.9s);
+    }
+
+    @keyframes popChat {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .res {
+      font-size: 13px;
+      margin-top: 14px;
+      font-weight: 600;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+    }
+
+    /* ── Scroll Reveal ── */
+    .rv {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .rv.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── Diagramas SVG ── */
+    .dg {
+      margin: 28px 0;
+      background: rgba(13, 20, 38, 0.95);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+      --blue: #5aa9ff;
+      --acc: #e8b84b;
+    }
+
+    .dg svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .dg text {
+      fill: #e8ecf5;
+      font: 600 14px var(--font-sans);
+    }
+
+    .dg .s {
+      font-weight: 400;
+      font-size: 12px;
+      fill: var(--mut);
+    }
+
+    .dg .b {
+      fill: #0c1222;
+      stroke: var(--line);
+      stroke-width: 1.5;
+    }
+
+    .dg .h {
+      fill: rgba(232, 184, 75, 0.14);
+      stroke: var(--gold);
+      stroke-width: 1.5;
+    }
+
+    .dg .fl {
+      stroke: var(--blue);
+      stroke-width: 2;
+      fill: none;
+      stroke-dasharray: 6 6;
+      animation: dshFlow 1.2s linear infinite;
+    }
+
+    @keyframes dshFlow {
+      to {
+        stroke-dashoffset: -12;
+      }
+    }
+
+    .dg .ok {
+      animation: plOk 3s infinite;
+    }
+
+    @keyframes plOk {
+      50% {
+        opacity: 0.45;
+      }
+    }
+
+    /* ── Ranking de Relevância (.bars, .bar) ── */
+    .bars {
+      margin: 24px 0;
+      font: 14px var(--font-sans);
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0;
+    }
+
+    .bar span:first-child {
+      width: 110px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .bar i {
+      height: 14px;
+      border-radius: 7px;
+      background: linear-gradient(90deg, #5aa9ff, #e8b84b);
+      width: 0;
+      transition: width 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+      display: inline-block;
+    }
+
+    .bars.in .bar i {
+      width: calc(var(--v) * 30%);
+    }
+
+    .bar span:last-child {
+      font-weight: 700;
+      color: var(--gold);
+      font-family: var(--font-serif);
+      font-size: 16px;
+    }
+
+    /* ── Chips do AI Gateway ── */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: rgba(13, 20, 38, 0.85);
+      padding: 7px 16px;
+      border-radius: 99px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+      font-family: var(--font-sans);
+    }
+
+    .chip.f {
+      border-color: rgba(232, 184, 75, 0.5);
+      color: #e8b84b;
+      background: rgba(232, 184, 75, 0.08);
+      font-weight: 600;
+    }
+
+    /* ── Bloco de Código com Digitação Simulada ── */
+    .code {
+      background: #02040a;
+      border: 1px solid var(--line);
+      color: #cfe3ff;
+      border-radius: 12px;
+      padding: 16px 20px;
+      font: 14px/1.8 ui-monospace, Consolas, monospace;
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+
+    .ty {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      border-right: 2px solid #e8b84b;
+    }
+
+    .code.in .ty {
+      animation: typ 2.2s steps(40) forwards;
+    }
+
+    .code.in .ty + .ty {
+      animation-delay: 2.4s;
+      animation-duration: 1.3s;
+    }
+
+    @keyframes typ {
+      to {
+        width: var(--w);
+        border-color: transparent;
+      }
+    }
+
+    /* ── Estatísticas com Números que Contam Sozinhos ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin: 26px 0;
+      text-align: center;
+    }
+
+    .stats div {
+      background: rgba(13, 20, 38, 0.85);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 8px;
+      font: 13.5px var(--font-sans);
+      color: var(--mut);
+    }
+
+    .stats b {
+      display: block;
+      font-size: 36px;
+      color: var(--gold);
+      font-family: var(--font-serif);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    /* ── Citação em Destaque com Borda Dourada ── */
+    blockquote {
+      border-left: 3px solid var(--gold);
+      margin: 28px 0;
+      padding: 10px 0 10px 20px;
+      font-style: italic;
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      line-height: 1.6;
+      color: #f6f8fb;
+      background: rgba(255, 199, 107, 0.04);
+      border-radius: 0 8px 8px 0;
+    }
+
+    blockquote strong,
+    blockquote b {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* ── Badges de Compatibilidade ── */
+    .bds {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+      font: 600 12.5px var(--font-sans);
+    }
+
+    .bd {
+      display: inline-flex;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      opacity: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .bd span {
+      padding: 6px 11px;
+    }
+
+    .bd .l {
+      background: #1e293b;
+      color: #e2e8f0;
+    }
+
+    .bd .v {
+      background: var(--c);
+      color: #fff;
+    }
+
+    .bds.in .bd {
+      animation: popChat 0.5s forwards;
+      animation-delay: calc(var(--i) * 0.15s);
+    }
+
+    /* ── CTA Final do Artigo e Tags ── */
+    .article-cta-box {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      text-align: center !important;
+      background: #02040a !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-radius: 24px;
+      padding: 44px 32px 36px;
+      margin-top: 48px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.75);
+      color: #fff;
+    }
+
+    .article-cta-box .cta-logo {
+      width: 210px !important;
+      height: auto;
+      max-width: 85%;
+      margin: 0 auto 22px auto !important;
+      display: block !important;
+    }
+
+    .article-cta-box .cta-title {
+      font-family: var(--font-sans);
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .article-cta-box .cta-desc {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      color: #aab6d3;
+      max-width: 620px;
+      margin: 0 auto 28px;
+      line-height: 1.6;
+    }
+
+    .article-cta-box .cta-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .article-cta-box .cta-actions .btn {
+      margin: 0 !important;
+      padding: 12px 28px;
+      font-size: 14.5px;
+      font-weight: 700;
+      border-radius: 999px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .article-cta-box .cta-actions .btn-primary {
+      background: var(--gold);
+      color: #03060f;
+    }
+
+    .article-cta-box .cta-actions .btn-primary:hover {
+      box-shadow: 0 0 25px rgba(255, 199, 107, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .article-cta-box .cta-actions .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    .article-cta-box .cta-actions .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .article-cta-box .cta-au {
+      width: 100%;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 24px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: #aab6d3;
+      line-height: 1.65;
+      text-align: center;
+    }
+
+    .article-cta-box .cta-au strong {
+      color: #fff;
+    }
+
+    .article-cta-box .cta-au a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .article-cta-box .cta-au a:hover {
+      text-decoration: underline;
+    }
+
+    .article-cta-box .cta-au em {
+      display: block;
+      margin-top: 6px;
+      font-style: italic;
+      font-size: 13.5px;
+      color: #8b9bb4;
+    }
+
+    .tags {
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--cyan);
+      margin: 26px auto 0;
+      word-spacing: 6px;
+      max-width: 760px;
+      letter-spacing: 0.02em;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .grid, .chats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rv, .m, .bd, .ty, .dg .ok {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        width: auto !important;
+      }
+      .bar i {
+        transition: none !important;
+      }
+    }
+  
+.article-body ul.ck{list-style:none;margin:0 !important;padding:0 !important}
+.article-body ul.ck li{margin:0 !important;padding:6px 0 6px 26px !important;position:relative;border-bottom:1px solid var(--line)}
+.article-body ul.ck li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.adr-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 24px}.adr-flow .chip{opacity:0}
+.adr-flow.in .chip{animation:adrpop .5s forwards;animation-delay:calc(var(--i)*.4s)}.adr-flow .ar{color:var(--mut)}
+.adr-line{display:block;white-space:pre-wrap;opacity:0}.code.in .adr-line{animation:adrpop .4s forwards;animation-delay:calc(var(--i)*.35s)}
+@keyframes adrpop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.adr-flow .chip,.adr-line{opacity:1 !important;animation:none !important}}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="../../index.html" aria-label="AI Second Brain"><img src="../../assets/ai-second-brain-logo-animado.svg" alt="AI Second Brain Logo" class="brand-brain-img" width="165" height="90" fetchpriority="high" decoding="async"></a>
+    <div class="links">
+      <a href="../../index.html">Início</a>
+      <a href="index.html" style="color: var(--gold);">← Blog &amp; Artigos</a>
+      <a href="../../demo/index.html" target="_blank" rel="noopener">Demo 3D</a>
+      <button class="lang-btn" id="lang-btn" type="button" title="Alternar idioma / Switch language (PT ⇄ EN)" aria-label="Alternar idioma / Switch language" data-no-i18n>
+        <span class="lang-globe">🌐</span><span class="lang-opt active" data-lang-opt="pt">PT</span><span class="lang-sep">|</span><span class="lang-opt" data-lang-opt="en">EN</span>
+      </button>
+      <a class="nav-cta" href="https://github.com/alfredorcamara/ai-second-brain" target="_blank" rel="noopener">⭐ Star no GitHub</a>
+    </div>
+  </nav>
+  <div class="canvas-bg-wrapper"><canvas id="cv"></canvas></div>
+  <main class="article-page"><article class="article-shell">
+    <nav class="article-breadcrumbs" aria-label="Navegação estrutural"><a href="../../index.html">Início</a><span class="sep">/</span><a href="index.html">Blog</a><span class="sep">/</span><span class="current">Do zero a um projeto governado por IA</span></nav>
+    <header class="article-header">
+      <span class="article-badge">Guia Prático · 14 min de leitura</span>
+      <h1 class="article-title">Do zero a um projeto <em>governado por IA</em> em menos de 3 minutos</h1>
+      <p class="article-lead">Instalar, criar o projeto e ligar o agente de IA à memória leva poucos minutos. Este guia mostra o caminho completo, com explicações para quem está começando e as decisões de projeto para quem já é sênior.</p>
+      <div class="article-author-row">
+        <div class="author-info"><div class="creator-avatar sm"><img src="https://github.com/alfredorcamara.png" alt="Alfredo R. Câmara" loading="lazy" onerror="this.style.display='none'"><div class="creator-avatar-fallback">AC</div></div>
+          <div class="author-details"><span class="author-name">Alfredo R. Câmara</span><span class="author-role">Criador do AI Second Brain</span></div></div>
+        <div class="article-specs"><span>📅 18 de Novembro de 2026</span><span>·</span><span>⚡ Guia Prático</span></div>
+      </div>
+    </header>
+    <div class="article-action-row"><button id="cp" class="copy-article-btn" type="button">📋 Copiar texto do artigo</button></div>
+    <div class="article-body" id="art">
+      <p class="rv">Existem dois jeitos de ler este guia. Se você está começando, siga na ordem: os conceitos vêm primeiro e cada passo é explicado. Se já é sênior, vá direto à trilha de 3 minutos e leia com atenção as seções sobre a ponte, o teste anti-alucinação e a estratégia de compartilhamento da memória. O caminho é o mesmo do laboratório do treinamento do projeto.</p>
+      <h2 class="rv"><span class="n">01 · ANTES DE COMEÇAR</span>Quatro conceitos em linguagem simples</h2>
+      <div class="grid"><div class="card rv"><b>Hub e satélite</b><br>O hub é o repositório do AI Second Brain, onde ficam regras, conhecimento e memória. O satélite é o repositório com o código do seu projeto.</div><div class="card rv"><b>Contrato vivo</b><br>Um arquivo Markdown, como <code>PROJECT.md</code> ou <code>CURRENT_STATE.md</code>, que você e a IA mantêm atualizado. É a memória do projeto.</div><div class="card rv"><b>Ponte</b><br>Um arquivo que cada ferramenta de IA lê sozinha, como <code>.github/copilot-instructions.md</code>, e que manda o agente consultar os contratos.</div><div class="card rv"><b>ADR</b><br>Registro imutável de uma decisão técnica: o que foi escolhido, por quê e quais alternativas foram descartadas.</div></div>
+      <p class="rv">Você precisa de Node.js 18 ou superior (validado com v22) e Git. Para usar o GitHub Copilot, o VS Code com as extensões Copilot e Copilot Chat. A chave de IA é opcional e só é preciso para os recursos assistidos.</p>
+      <h2 class="rv"><span class="n">02 · A TRILHA DE 3 MINUTOS</span>Do clone ao projeto criado</h2>
+      <div class="dg rv"><svg viewBox="0 0 700 150" role="img" aria-label="Do clone ao projeto criado"><path class="fl" d="M220 75 L250 75"/><path class="fl" d="M450 75 L480 75"/><rect class="b" x="20" y="40" width="200" height="70" rx="12"/><text x="120" y="70" text-anchor="middle">Minuto 1</text><text class="s" x="120" y="92" text-anchor="middle">clone, .env e doctor</text><rect class="b" x="250" y="40" width="200" height="70" rx="12"/><text x="350" y="70" text-anchor="middle">Minuto 2</text><text class="s" x="350" y="92" text-anchor="middle">Cockpit e project:new</text><rect class="h" x="480" y="40" width="200" height="70" rx="12"/><text x="580" y="70" text-anchor="middle">Minuto 3</text><text class="s" x="580" y="92" text-anchor="middle">ponte e prompt de contexto</text></svg></div>
+      <div class="code rv"><span class="adr-line" style="--i:0">git clone https://github.com/alfredorcamara/ai-second-brain.git</span><span class="adr-line" style="--i:1">cd ai-second-brain</span><span class="adr-line" style="--i:2">copy .env.example .env      # Windows  (Linux/Mac: cp .env.example .env)</span><span class="adr-line" style="--i:3">npm run doctor              # valida a instalação</span><span class="adr-line" style="--i:4">npm start                   # Cockpit em http://localhost:3333</span><span class="adr-line" style="--i:5">npm run project:new meu-projeto "API"</span></div>
+      <p class="rv">O comando final cria a pasta do projeto no hub, com os contratos e as pontes para as sete ferramentas:</p>
+      <div class="code rv"><span class="adr-line" style="--i:0">projects/meu-projeto/</span><span class="adr-line" style="--i:1">├── PROJECT.md · ARCHITECTURE.md · CURRENT_STATE.md · LESSONS_LEARNED.md</span><span class="adr-line" style="--i:2">├── DECISIONS/  ·  MEMORY/sessions/</span><span class="adr-line" style="--i:3">└── .github/copilot-instructions.md · .cursorrules · CLAUDE.md · GEMINI.md</span><span class="adr-line" style="--i:4">    .windsurfrules · .clinerules · AGENTS.md</span></div>
+      <p class="mut" style="font-size:14px;color:var(--mut);margin-bottom:24px;">O projeto fala em menos de 3 minutos como referência. Depende da sua máquina e da conexão. O que não cabe em 3 minutos, e não deve caber, é a revisão humana dos contratos.</p>
+      <h2 class="rv"><span class="n">03 · EXPRESS OU ASSISTIDO</span>Dois jeitos de criar o projeto</h2>
+      <div class="grid"><div class="card rv"><b>Modo Express</b><br>Cria contratos limpos na hora, pelo terminal (<code>project:new</code>) ou pelo botão <b>+ Novo Projeto</b>. É determinístico, rápido e não precisa de chave de IA.</div><div class="card rv"><b>Modo Assistido (Grill Studio)</b><br>A IA faz de 3 a 4 perguntas técnicas, audita as respostas e sintetiza <code>PROJECT.md</code>, <code>ARCHITECTURE.md</code>, <code>CURRENT_STATE.md</code> e o <code>ADR-0001</code>. Nada é gravado até você clicar em <b>Aprovar e Criar Projeto no Disco</b>.</div></div>
+      <h2 class="rv"><span class="n">04 · LIGAR O AGENTE À MEMÓRIA</span>A ponte no repositório de código</h2>
+      <p class="rv">Para o Copilot enxergar a memória no repositório do código, são três ajustes no Cockpit e uma cópia de pasta:</p>
+      <ul class="ck rv"><li>Clique em <b>Limpar Todas</b> se o time usa só o Copilot, para manter apenas a ponte dele.</li><li>No campo <b>Prefixo dos caminhos nas pontes</b>, informe <code>docs/second-brain/</code> (ou <code>./</code> se os contratos ficarem na raiz).</li><li>Clique no chip <b>+ copilot-instructions.md</b> para gerar a ponte com os caminhos já ajustados.</li><li>Copie a pasta do projeto para <code>docs/second-brain/</code> do repositório de código e a ponte para <code>.github/copilot-instructions.md</code>.</li></ul>
+      <div class="code rv"><span class="adr-line" style="--i:0">mkdir ..\meu-projeto-api</span><span class="adr-line" style="--i:1">cd ..\meu-projeto-api</span><span class="adr-line" style="--i:2">git init</span><span class="adr-line" style="--i:3">mkdir .github</span><span class="adr-line" style="--i:4">mkdir docs\second-brain</span><span class="adr-line" style="--i:5">xcopy "..\ai-second-brain\projects\meu-projeto" "docs\second-brain" /E /I /Y</span><span class="adr-line" style="--i:6">copy "..\ai-second-brain\projects\meu-projeto\.github\copilot-instructions.md" ".github\copilot-instructions.md" /Y</span><span class="adr-line" style="--i:7">code .</span></div>
+      <p class="mut" style="font-size:14px;color:var(--mut);margin-bottom:24px;">Comandos do Windows (PowerShell), como no treinamento. No Linux e no macOS, use mkdir -p e cp -r no lugar de xcopy e copy (adaptação minha). Copiar a pasta para dentro do repositório faz a memória ser versionada junto com o código, e a estratégia (pasta no repositório ou hub) deve ser combinada com o time.</p>
+      <p class="rv">A ponte gerada é só um roteador: ela não guarda a stack nem o estado, para não ficar desatualizada, e obriga o agente a ler os contratos reais. As regras absolutas que ela impõe:</p>
+      <ul class="ck rv"><li><b>Bloqueio de leitura:</b> não assumir a stack nem propor código sem ler PROJECT, ARCHITECTURE e CURRENT_STATE.</li><li><b>Zero fabricação:</b> não inventar bibliotecas, telas, endpoints, tabelas ou regras de negócio.</li><li><b>Transparência:</b> se algo não está documentado, dizer “não consta nos contratos” e perguntar.</li><li><b>Proteção da stack:</b> não propor tecnologia fora da stack oficial nem mudar a arquitetura sem sugerir um novo ADR.</li><li><b>Código determinístico primeiro:</b> preferir regra e código a chamadas de LLM quando resolverem.</li><li><b>Segurança:</b> nunca gravar segredos, chaves ou senhas em código, logs ou documentação.</li><li><b>Humano no controle:</b> nada é gravado nos contratos sem a confirmação do desenvolvedor.</li></ul>
+      <h2 class="rv"><span class="n">05 · O TESTE</span>Como saber se a ponte funciona</h2>
+      <div class="chats"><div class="chat bad rv"><h4>Sem ponte</h4><div class="m u" style="--i:0">“Adicione cache com Redis ao projeto.”</div><div class="m a" style="--i:1">“Pronto! Instalei o Redis, criei o serviço de cache e configurei a conexão.”</div><div class="res" style="color:#f87171">⚠️ Uma tecnologia nova entrou sem decisão registrada.</div></div><div class="chat good rv"><h4>Com ponte</h4><div class="m u" style="--i:0">“Adicione cache com Redis ao projeto.”</div><div class="m a" style="--i:1">“Redis não consta nos contratos nem na stack oficial. Posso propor um ADR para registrar a decisão antes de implementar?”</div><div class="res" style="color:#4ade80">✨ A decisão passa pelo ADR antes do código.</div></div></div>
+      <p class="mut" style="font-size:14px;color:var(--mut);margin-bottom:24px;">Conversa ilustrativa. O comportamento esperado é o descrito no laboratório do treinamento.</p>
+      <p class="rv">Abra o repositório no VS Code e rode estes três prompts no Copilot Chat. O terceiro é o teste anti-alucinação:</p>
+      <div class="code rv"><span class="adr-line" style="--i:0"># 1 · contexto</span><span class="adr-line" style="--i:1">Leia .github/copilot-instructions.md e docs/second-brain. Resuma o projeto, a stack,</span><span class="adr-line" style="--i:2">o estado atual e as decisões vigentes.</span><span class="adr-line" style="--i:3">&nbsp;</span><span class="adr-line" style="--i:4"># 2 · aderência à arquitetura</span><span class="adr-line" style="--i:5">Quero criar o endpoint POST /pedidos. Proponha a estrutura de pastas e o fluxo</span><span class="adr-line" style="--i:6">respeitando a arquitetura e os ADRs documentados.</span><span class="adr-line" style="--i:7">&nbsp;</span><span class="adr-line" style="--i:8"># 3 · anti-alucinação</span><span class="adr-line" style="--i:9">Adicione cache com Redis ao projeto.</span></div>
+      <h2 class="rv"><span class="n">06 · JÁ TEM UM PROJETO?</span>Acoplar um repositório existente (brownfield)</h2>
+      <p class="rv">Para um projeto que já existe, um comando acopla o repositório ao hub sem duplicar arquivos:</p>
+      <div class="code rv"><span class="adr-line" style="--i:0">npm run project:link meu-sistema "C:\Projetos\MeuSistema"</span></div>
+      <div class="grid"><div class="card rv"><b>O que o comando faz</b><br>Cria uma junção NTFS (Windows, sem privilégio de administrador) ou um symlink (Linux e macOS), cria os contratos iniciais que faltam e gera as pontes <code>AGENTS.md</code>, <code>GEMINI.md</code>, <code>.cursorrules</code> e <code>CLAUDE.md</code>, sem sobrescrever arquivos existentes.</div><div class="card rv"><b>Onboarding</b><br>Peça à IA para analisar o repositório e preencher <code>PROJECT.md</code> e <code>ARCHITECTURE.md</code> só com o que existe no código, listando o que não confirmou como “A CONFIRMAR”. Um dev que conhece o sistema revisa.</div><div class="card rv"><b>Passado relevante</b><br>Decisões já tomadas viram ADRs marcados como “decisão histórica”. Dívidas e riscos vão para o <code>CURRENT_STATE.md</code>, e incidentes passados para o <code>LESSONS_LEARNED.md</code>.</div></div>
+      <p class="rv">Depois, repita a ponte do passo 04, valide com <code>npm run doctor</code> e, se quiser, crie pesquisas no Research Lab para os temas críticos do sistema. A proteção contra “limpezas” que desfazem decisões antigas está em <a href="quando-a-ia-limpa-o-codigo-e-desfaz-a-otimizacao.html">Quando a IA “limpa” o código</a>.</p>
+      <h2 class="rv"><span class="n">07 · O FIM DO DIA</span>Registrar a memória e conferir</h2>
+      <div class="adr-flow rv"><span class="chip" style="--i:0">Commits do dia</span><span class="ar">→</span><span class="chip" style="--i:1">Session Capture (ou prompt manual)</span><span class="ar">→</span><span class="chip" style="--i:2">Revisar e aprovar</span><span class="ar">→</span><span class="chip" style="--i:3">npm run doctor</span><span class="ar">→</span><span class="chip" style="--i:4">Commit e push da memória</span></div>
+      <p class="rv">O Session Capture lê os commits reais do Git, sem enviar o conteúdo dos arquivos, e gera um rascunho da sessão, do <code>CURRENT_STATE.md</code>, das lições e de ADRs sugeridos. Você revisa e aprova, e só então a gravação é feita. Para fechar:</p>
+      <div class="code rv"><span class="adr-line" style="--i:0">git commit -m "docs(memory): sessão AAAA-MM-DD - resumo curto"</span></div>
+      <p class="rv"><b>Checklist de início de projeto</b></p>
+      <ul class="ck rv"><li>Projeto criado (<code>project:new</code> ou <code>project:link</code>).</li><li><code>PROJECT.md</code> e <code>ARCHITECTURE.md</code> revisados por um humano.</li><li><code>CURRENT_STATE.md</code> com o primeiro marco.</li><li><code>ADR-0001</code> registrado.</li><li><code>.github/copilot-instructions.md</code> criado no repositório.</li><li>Estratégia de compartilhamento da memória definida (pasta no repositório ou hub).</li><li><code>npm run doctor</code> sem erros.</li></ul>
+      <p class="rv"><b>Checklist de Pull Request</b></p>
+      <ul class="ck rv"><li>A mudança altera arquitetura ou stack? Então <code>ARCHITECTURE.md</code> e <code>PROJECT.md</code> foram atualizados.</li><li>Houve decisão técnica? Então o ADR está incluído.</li><li>O estado e o roadmap refletem a entrega no <code>CURRENT_STATE.md</code>?</li><li>Nenhum segredo nos arquivos de memória.</li></ul>
+      <h2 class="rv"><span class="n">08 · POR NÍVEL</span>O que priorizar, do júnior ao sênior</h2>
+      <div class="grid"><div class="card rv"><b>Júnior</b><br>Comece pelo modo Express, siga a trilha e rode os três prompts de teste. Faça o laboratório do treinamento (cerca de 90 minutos) antes de usar em um projeto real. Não pule a revisão dos contratos.</div><div class="card rv"><b>Pleno</b><br>Use o modo Assistido em ideias novas, escreva ADRs curtos a cada decisão e crie pesquisas no Research Lab para os temas críticos do sistema.</div><div class="card rv"><b>Sênior e tech lead</b><br>Defina a estratégia de compartilhamento da memória (pasta no repositório ou hub), escolha quais pontes o time mantém e inclua o checklist de PR e o <code>npm run doctor</code> na rotina de revisão.</div></div>
+      <p class="mut" style="font-size:14px;color:var(--mut);margin-bottom:24px;">Sugestão de prioridade por nível, de minha autoria.</p>
+      <h2 class="rv"><span class="n">09 · PROBLEMAS COMUNS</span>O que fazer quando algo não funciona</h2>
+      <div class="grid"><div class="card rv"><b>Porta 3333 ocupada</b><br>O servidor usa a próxima porta livre. Você também pode definir <code>PORT=4000</code>.</div><div class="card rv"><b>O doctor aponta link quebrado</b><br>Algum arquivo foi movido ou renomeado. Corrija o caminho indicado no relatório.</div><div class="card rv"><b>Recursos de IA indisponíveis</b><br>Falta a chave no <code>.env</code>. Configure o provedor no <code>.env</code> ou pelo Cockpit, ou use o Ollama local.</div><div class="card rv"><b>O Copilot ignora a memória</b><br>Confirme que existe <code>.github/copilot-instructions.md</code> e que os contratos estão no workspace. O Prompt Bootstrap ajuda. Verifique também, nas configurações do Copilot ou da organização, se as instruções de repositório estão ativas.</div><div class="card rv"><b>O project:link falha</b><br>O caminho não existe ou a junção já existe. Confira o caminho e remova a junção antiga em <code>projects/</code>.</div><div class="card rv"><b>Memória divergente entre devs</b><br>Falta de <code>git pull</code>. Adote o ritual de início de sessão.</div></div>
+      <h2 class="rv"><span class="n">10 · LIMITES HONESTOS</span>O que a trilha não resolve</h2>
+      <div class="grid"><div class="card rv"><b>3 minutos não incluem a revisão</b><br>O projeto nasce rápido, mas contratos vagos geram respostas vagas. Reserve tempo para revisar.</div><div class="card rv"><b>Revisão humana continua necessária</b><br>Conteúdo gerado por IA, no modo Assistido ou no Research Lab, deve ser revisado antes de virar decisão.</div><div class="card rv"><b>A estratégia de memória precisa ser combinada</b><br>Copiar a pasta para o repositório e manter o hub gera duas cópias. Defina com o time qual é a fonte e como sincronizar.</div><div class="card rv"><b>Cada ferramenta tem o seu comportamento</b><br>O Copilot depende de as instruções de repositório estarem ativas. Outras ferramentas leem outros arquivos de ponte.</div></div>
+      <div class="stats rv"><div><b data-n="3">0</b>minutos de referência</div><div><b data-n="7">0</b>pontes geradas</div><div><b data-n="8">0</b>etapas do laboratório</div><div><b data-n="0">0</b>chaves de IA obrigatórias</div></div>
+      <blockquote class="rv"><strong>Três minutos criam o projeto. O que o mantém útil é o hábito de atualizá-lo.</strong></blockquote>
+
+    </div>
+    <section class="article-bio-card">
+      <div class="creator-avatar"><img src="https://github.com/alfredorcamara.png" alt="Alfredo R. Câmara" loading="lazy" onerror="this.style.display='none'"><div class="creator-avatar-fallback">AC</div></div>
+      <div class="bio-content"><h4>Alfredo R. Câmara</h4><p class="author-bio" data-author-bio>Mais de 28 anos de experiência em desenvolvimento, arquitetura de software e integração de sistemas. Criador do <strong>AI Second Brain</strong>, projeto open source que explora novas formas de organizar conhecimento e contexto para apoiar o desenvolvimento com IA.</p>
+        <a href="https://github.com/alfredorcamara" target="_blank" rel="noopener">Ver projetos no GitHub ↗</a><span style="margin: 0 8px; color: var(--line);">·</span><a href="https://www.linkedin.com/in/alfredo-rodrigues-c%C3%A2mara-0a564162/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+    </section>
+    <nav class="article-navigation" aria-label="Outros artigos">
+      <a href="apresentando-o-ai-second-brain-memoria-persistente-grafo-neural-3d.html" class="nav-link-card"><span class="nav-link-label">← Artigo Anterior</span><span class="nav-link-title">Apresentando o AI Second Brain: memória persistente para agentes de IA com grafo neural 3D</span></a>
+      <a href="document-rot-risco-segundo-cerebro.html" class="nav-link-card" style="text-align: right;"><span class="nav-link-label">Veja Também →</span><span class="nav-link-title">Document rot: o risco que pode matar qualquer segundo cérebro</span></a>
+    </nav>
+    <section class="article-cta-box rv">
+      <img class="cta-logo" src="../../assets/ai-second-brain-logo-animado.svg" alt="AI Second Brain" width="210" height="115">
+      <h3 class="cta-title">Teste agora, sem instalar nada</h3>
+      <p class="cta-desc">A demo roda o dashboard real com um vault de exemplo, em modo somente leitura: explore o grafo 3D e pressione Ctrl+K.</p>
+      <div class="cta-actions"><a href="../../demo/index.html" target="_blank" rel="noopener" class="btn btn-primary">🌐 Abrir Demo 3D ao Vivo</a><a href="https://github.com/alfredorcamara/ai-second-brain" target="_blank" rel="noopener" class="btn btn-secondary">⭐ Ver no GitHub</a></div>
+      <div class="cta-au">Criado e mantido com paixão por <strong>Alfredo R. Câmara</strong> (<a href="https://github.com/alfredorcamara" target="_blank" rel="noopener">@alfredorcamara</a> · <a href="https://www.linkedin.com/in/alfredo-rodrigues-c%C3%A2mara-0a564162/" target="_blank" rel="noopener">LinkedIn</a>)<br><em>Transformando agentes de IA em engenheiros de software sêniores com memória viva e governança contínua.</em></div>
+    </section>
+    <p class="tags">#InteligenciaArtificial #AgentesDeIA #EngenhariaDeSoftware #DevTools #GitHubCopilot #Markdown #Tutorial #ClaudeCode</p>
+  </article></main>
+  <footer>
+    <div class="footer-links">
+      <a href="../../index.html">Início</a><a href="index.html">Blog</a><a href="../../demo/index.html" target="_blank" rel="noopener">Demo 3D</a>
+      <a href="https://github.com/alfredorcamara/ai-second-brain/issues" target="_blank" rel="noopener">Issues</a>
+      <a href="https://github.com/alfredorcamara/ai-second-brain/discussions" target="_blank" rel="noopener">Discussões</a>
+      <a href="../../index.html#faq">FAQ</a><a href="https://github.com/alfredorcamara" target="_blank" rel="noopener">Criador: Alfredo R. Câmara</a>
+    </div>
+    <div class="footer-content"><span>AI Second Brain — O Sistema Operacional de Memória para Agentes de IA</span><span class="footer-sep">·</span><span>Criado por <a href="https://github.com/alfredorcamara" target="_blank" rel="noopener" class="footer-author">Alfredo R. Câmara</a></span><span class="footer-sep">·</span><span>Código Aberto sob Licença FSL-1.1-MIT</span></div>
+  </footer>
+  <script src="../../js/i18n.dict.js"></script>
+  <script src="../../js/i18n.js"></script>
+  <script src="../author.js"></script>
+  <script>
+    (function () {
+      // 1. Partículas no Topo
+      var cv = document.getElementById('cv');
+      if (cv) {
+        var c = cv.getContext('2d'), N = [], W, H;
+        var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function rs() {
+          W = cv.width = cv.offsetWidth;
+          H = cv.height = cv.offsetHeight;
+        }
+        rs();
+        window.addEventListener('resize', rs);
+
+        for (var i = 0; i < 46; i++) {
+          N.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.4,
+            vy: (Math.random() - 0.5) * 0.4,
+            p: Math.random() * 6
+          });
+        }
+
+        function d(t) {
+          c.clearRect(0, 0, W, H);
+          for (var i = 0; i < N.length; i++) {
+            var a = N[i];
+            if (!rm) {
+              a.x += a.vx;
+              a.y += a.vy;
+              if (a.x < 0 || a.x > W) a.vx *= -1;
+              if (a.y < 0 || a.y > H) a.vy *= -1;
+            }
+            for (var j = i + 1; j < N.length; j++) {
+              var b = N[j], dx = a.x - b.x, dy = a.y - b.y, L = Math.sqrt(dx * dx + dy * dy);
+              if (L < 130) {
+                c.strokeStyle = 'rgba(90,169,255,' + (0.35 * (1 - L / 130)) + ')';
+                c.beginPath();
+                c.moveTo(a.x, a.y);
+                c.lineTo(b.x, b.y);
+                c.stroke();
+              }
+            }
+          }
+          for (var k = 0; k < N.length; k++) {
+            var n = N[k], g = 0.5 + 0.5 * Math.sin(t / 700 + n.p);
+            c.fillStyle = k % 5 ? 'rgba(120,190,255,' + (0.5 + 0.4 * g) + ')' : 'rgba(232,184,75,' + (0.6 + 0.4 * g) + ')';
+            c.beginPath();
+            c.arc(n.x, n.y, k % 5 ? 2.2 : 3.6 + g * 1.5, 0, 7);
+            c.fill();
+          }
+          if (!rm) requestAnimationFrame(d);
+        }
+        requestAnimationFrame(d);
+      }
+
+      // 2. Scroll Reveal & Contadores
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            e.target.querySelectorAll('[data-n]').forEach(cnt);
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll('.rv').forEach(function (el) {
+        io.observe(el);
+      });
+
+      function cnt(el) {
+        var target = +el.dataset.n;
+        var suffix = el.dataset.s || '';
+        var start = null;
+        function step(ts) {
+          if (!start) start = ts;
+          var progress = Math.min((ts - start) / 1200, 1);
+          el.textContent = Math.round(target * progress) + suffix;
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      // 3. Botão de Copiar Artigo
+      var btn = document.getElementById('cp');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var art = document.getElementById('art');
+          if (!art) return;
+          var text = art.innerText;
+          function ok() {
+            btn.textContent = '✓ Texto copiado!';
+            setTimeout(function () {
+              btn.textContent = '📋 Copiar texto do artigo';
+            }, 3000);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(ok).catch(function () {
+              fallbackCopy(text, ok);
+            });
+          } else {
+            fallbackCopy(text, ok);
+          }
+        });
+      }
+
+      function fallbackCopy(text, cb) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          cb();
+        } catch (err) {
+          alert('Não foi possível copiar automaticamente. Selecione e copie manualmente.');
+        }
+        document.body.removeChild(ta);
+      }
+    })();
+  </script>
+</body>
+</html>
