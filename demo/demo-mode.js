@@ -107,6 +107,91 @@
                 }
             }));
         }
+        if (u.startsWith('/api/usage/summary')) {
+            return Promise.resolve(json({
+                success: true,
+                period: '30d',
+                filters: {
+                    project: 'all',
+                    provider: 'all',
+                    availableProjects: ['FinTrack_SaaS', 'OmniHealth_AI'],
+                    availableProviders: ['groq', 'gemini', 'ollama']
+                },
+                totals: {
+                    consumedTokens: 412800,
+                    consumedInputTokens: 298300,
+                    consumedOutputTokens: 114500,
+                    consumedCostUsd: 0.42,
+                    totalCalls: 284,
+                    errorCalls: 4,
+                    savedTokens: 387000,
+                    savedTokensMeasured: 81000,
+                    savedTokensEstimated: 306000,
+                    savedCostUsd: 0.39,
+                    savedCostMeasuredUsd: 0.08,
+                    savedCostEstimatedUsd: 0.31,
+                    efficiencyPct: 48,
+                    recoveryCount: 9,
+                    costDeltaPct: -14,
+                    prevConsumedTokens: 480000
+                },
+                today: { tokens: 12400, costUsd: 0.01 },
+                budget: { monthlyBudgetUsd: 10, monthCostUsd: 0.42, pct: 4, alertTriggered: false },
+                pricing: {
+                    brlRate: 5.5,
+                    updatedAt: '2026-12-10',
+                    persistCache: true,
+                    providerConsoles: { groq: 'https://console.groq.com/settings/limits', gemini: 'https://aistudio.google.com/app/apikey' }
+                },
+                strategies: [
+                    { id: 'cache', confidence: 'measured', count: 42, tokens: 61200, costUsd: 0.06 },
+                    { id: 'research-reuse', confidence: 'measured', count: 6, tokens: 19800, costUsd: 0.02 },
+                    { id: 'jev', confidence: 'estimated', count: 128, tokens: 96000, costUsd: 0.10 },
+                    { id: 'surgical-context', confidence: 'estimated', count: 74, tokens: 210000, costUsd: 0.21 }
+                ],
+                byDay: [
+                    { date: '2026-12-04', consumedTokens: 48000, savedTokens: 42000, costUsd: 0.05, savedCostUsd: 0.04, calls: 32 },
+                    { date: '2026-12-05', consumedTokens: 61000, savedTokens: 58000, costUsd: 0.06, savedCostUsd: 0.06, calls: 44 },
+                    { date: '2026-12-06', consumedTokens: 39000, savedTokens: 49000, costUsd: 0.04, savedCostUsd: 0.05, calls: 29 },
+                    { date: '2026-12-07', consumedTokens: 74000, savedTokens: 69000, costUsd: 0.08, savedCostUsd: 0.07, calls: 52 },
+                    { date: '2026-12-08', consumedTokens: 68000, savedTokens: 62000, costUsd: 0.07, savedCostUsd: 0.06, calls: 47 },
+                    { date: '2026-12-09', consumedTokens: 71000, savedTokens: 64000, costUsd: 0.07, savedCostUsd: 0.07, calls: 49 },
+                    { date: '2026-12-10', consumedTokens: 51800, savedTokens: 43000, costUsd: 0.05, savedCostUsd: 0.04, calls: 31 }
+                ],
+                byModel: [
+                    { provider: 'groq', providerName: 'Groq Cloud', model: 'openai/gpt-oss-120b', calls: 188, inputTokens: 201400, outputTokens: 88200, totalTokens: 289600, cacheHits: 31, errors: 1, costUsd: 0.26, savedTokens: 44000 },
+                    { provider: 'groq', providerName: 'Groq Cloud', model: 'qwen/qwen3.8-27b', calls: 44, inputTokens: 52100, outputTokens: 12600, totalTokens: 64700, cacheHits: 9, errors: 3, costUsd: 0.07, savedTokens: 14000 },
+                    { provider: 'gemini', providerName: 'Google Gemini', model: 'gemini-2.5-flash', calls: 44, inputTokens: 38700, outputTokens: 11400, totalTokens: 50100, cacheHits: 2, errors: 0, costUsd: 0.09, savedTokens: 3200 },
+                    { provider: 'ollama', providerName: 'Ollama (Local Offline)', model: 'llama3.2', calls: 8, inputTokens: 6100, outputTokens: 2300, totalTokens: 8400, cacheHits: 0, errors: 0, costUsd: 0, savedTokens: 0 }
+                ],
+                recent: [
+                    { ts: '2026-12-10T10:42:00.000Z', kind: 'call', provider: 'groq', model: 'openai/gpt-oss-120b', stage: 'synthesize', project: 'FinTrack_SaaS', totalTokens: 3400, costUsd: 0.003, status: 'ok' },
+                    { ts: '2026-12-10T10:41:00.000Z', kind: 'saving', strategy: 'cache', confidence: 'measured', stage: 'ask-brain', project: 'FinTrack_SaaS', savedTokens: 1200, savedCostUsd: 0.001 },
+                    { ts: '2026-12-10T10:39:00.000Z', kind: 'saving', strategy: 'jev', confidence: 'estimated', stage: 'quickstart-clarify', project: 'OmniHealth_AI', savedTokens: 1500, detail: 'AMBIGUOUS_PAYMENTS' },
+                    { ts: '2026-12-10T10:37:00.000Z', kind: 'recovery', recoveryType: 'auto-max-tokens', provider: 'groq', model: 'qwen/qwen3.8-27b', stage: 'synthesize', detail: '3500 -> 920' }
+                ]
+            }));
+        }
+        if (u.startsWith('/api/usage/balance')) {
+            return Promise.resolve(json({
+                success: true,
+                provider: 'groq',
+                providerName: 'Groq Cloud',
+                model: 'openai/gpt-oss-120b',
+                configured: true,
+                rateLimit: { provider: 'groq', tokensRemaining: 5200, tokensLimit: 6000, requestsRemaining: 28, requestsLimit: 30 },
+                openRouterBalance: null
+            }));
+        }
+        if (u.startsWith('/api/usage/pricing')) {
+            return Promise.resolve(json({
+                success: true,
+                pricing: { brlRate: 5.5, monthlyBudgetUsd: 10, persistCache: true }
+            }));
+        }
+        if (u.startsWith('/api/usage/cache/clear')) {
+            return Promise.resolve(json({ success: true, clearedMemory: 12, clearedDisk: 8 }));
+        }
         if (u.startsWith('/api/system/open-ide')) {
             toast('💻 Demo somente leitura — em instalação local seu editor (VS Code, Cursor) seria disparado no projeto.');
             return Promise.resolve(json({ success: true, message: 'Simulado no modo demo.' }));
@@ -114,7 +199,7 @@
         if (u.startsWith('/api/system/version')) {
             return Promise.resolve(json({
                 success: true,
-                version: '1.5.9',
+                version: '1.6.0',
                 name: 'ai-second-brain',
                 updateAvailable: false,
                 behindCommits: 0,
