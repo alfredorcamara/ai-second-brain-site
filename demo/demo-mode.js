@@ -108,16 +108,34 @@
             }));
         }
         if (u.startsWith('/api/usage/summary')) {
+            const isToday = u.includes('period=today');
             return Promise.resolve(json({
                 success: true,
-                period: '30d',
+                period: isToday ? 'today' : '30d',
                 filters: {
                     project: 'all',
                     provider: 'all',
                     availableProjects: ['FinTrack_SaaS', 'OmniHealth_AI'],
                     availableProviders: ['groq', 'gemini', 'ollama']
                 },
-                totals: {
+                totals: isToday ? {
+                    consumedTokens: 51800,
+                    consumedInputTokens: 36400,
+                    consumedOutputTokens: 15400,
+                    consumedCostUsd: 0.05,
+                    totalCalls: 31,
+                    errorCalls: 0,
+                    savedTokens: 43000,
+                    savedTokensMeasured: 14200,
+                    savedTokensEstimated: 28800,
+                    savedCostUsd: 0.04,
+                    savedCostMeasuredUsd: 0.01,
+                    savedCostEstimatedUsd: 0.03,
+                    efficiencyPct: 45,
+                    recoveryCount: 1,
+                    costDeltaPct: -29,
+                    prevConsumedTokens: 71000
+                } : {
                     consumedTokens: 412800,
                     consumedInputTokens: 298300,
                     consumedOutputTokens: 114500,
@@ -135,7 +153,7 @@
                     costDeltaPct: -14,
                     prevConsumedTokens: 480000
                 },
-                today: { tokens: 12400, costUsd: 0.01 },
+                today: { tokens: 51800, costUsd: 0.05 },
                 budget: { monthlyBudgetUsd: 10, monthCostUsd: 0.42, pct: 4, alertTriggered: false },
                 pricing: {
                     brlRate: 5.5,
