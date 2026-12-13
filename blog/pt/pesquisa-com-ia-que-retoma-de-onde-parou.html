@@ -245,6 +245,120 @@
       animation-delay: calc(var(--i) * 0.15s);
     }
 
+    /* ── Tabela (.tw, .tb) ── */
+    .tw {
+      overflow-x: auto;
+      margin: 26px 0 34px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(13, 20, 38, 0.9);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    .tb {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .tb th, .tb td {
+      border-bottom: 1px solid var(--line);
+      padding: 12px 15px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .tb th {
+      color: var(--gold);
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .tb tbody tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .tb tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tb td:nth-child(2),
+    .tb td:nth-child(3) {
+      white-space: nowrap;
+    }
+
+    .tb td:nth-child(3) {
+      font-family: ui-monospace, Consolas, monospace;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .tb code {
+      font-size: 11.5px;
+      padding: 2px 6px;
+      white-space: nowrap;
+    }
+
+    .jev-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .jev-pill.on {
+      background: rgba(53, 194, 123, 0.14);
+      border: 1px solid rgba(53, 194, 123, 0.35);
+      color: #6ee7b7;
+    }
+
+    .jev-pill.off {
+      background: rgba(229, 83, 75, 0.14);
+      border: 1px solid rgba(229, 83, 75, 0.35);
+      color: #fca5a5;
+    }
+
+    /* ── Prints de Tela Guiados (.article-shot) ── */
+    .article-shot {
+      margin: 24px 0 32px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(13, 20, 38, 0.92);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .article-shot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .article-shot figcaption {
+      margin-top: 10px;
+      padding: 0 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--mut);
+    }
+
+    .article-shot figcaption strong {
+      color: #e8ecf5;
+    }
+
     /* ── Bloco de Código com Linhas Animadas ── */
     .code {
       background: #02040a;
@@ -551,7 +665,7 @@
 
       <!-- Cabeçalho do Artigo -->
       <header class="article-header">
-        <span class="article-badge">Custo &amp; Resiliência · 5 min de leitura</span>
+        <span class="article-badge">Custo &amp; Resiliência · 7 min de leitura</span>
         <h1 class="article-title">Pesquisa com IA que <em>retoma de onde parou</em> e não gasta token duas vezes.</h1>
         <p class="article-lead">
           Como construir fluxos de trabalho longos e pesquisas técnicas com IA que falham devagar, respeitam limites de taxa e não jogam dinheiro fora em retentativas cegas.
@@ -670,22 +784,237 @@
           Log ilustrativo do comportamento de resiliência e auto-recuperação do motor.
         </p>
 
-        <h2 class="rv"><span class="n">04 · PRINCÍPIO 3</span>Ter um plano B de modelo</h2>
+        <h2 class="rv"><span class="n">04 · AUTO-RETOMADA INTELIGENTE</span>Relógio orbital e budget por progresso (ADR-G014)</h2>
+        <p class="rv">
+          Quando o limite de tokens por minuto (TPM/OTPM) ou uma instabilidade momentânea interrompe a síntese no meio de uma pesquisa longa, o pior cenário para o desenvolvedor é ficar vigiando a tela para clicar em <em>Tentar Novamente</em> a cada minuto. Para resolver isso sem cair em loops cegos, o Cockpit combina o motor determinístico <strong>JEV</strong> (<code>AiErrorDecisionProvider</code>, 0ms e zero tokens) com um <strong>gerenciador de auto-retomada visual</strong> (<code>AiAutoRetryManager</code>).
+        </p>
+
+        <!-- Diagrama SVG Animado: Relógio Orbital + Budget por Progresso -->
+        <div class="dg rv">
+          <svg viewBox="0 0 820 355" role="img" aria-label="Fluxo animado do Relógio Orbital com triagem JEV e budget de retentativas baseado em progresso">
+            <defs>
+              <linearGradient id="orbGradBlogPt" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f59e0b"/>
+                <stop offset="52%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+              <linearGradient id="flowLineGradPt" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+              <radialGradient id="orbGlowPt" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(56,189,248,0.22)"/>
+                <stop offset="100%" stop-color="rgba(56,189,248,0)"/>
+              </radialGradient>
+              <filter id="neonSoftPt" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Fundo sutil com brilho central -->
+            <circle cx="410" cy="96" r="135" fill="url(#orbGlowPt)"/>
+
+            <!-- ══ CARD 1: MOTOR JEV (0ms) ══ -->
+            <g>
+              <rect x="16" y="20" width="218" height="148" rx="14" fill="#0d1324" stroke="rgba(168,85,247,0.48)" stroke-width="1.5"/>
+              <path d="M 30 20 L 220 20" stroke="#a855f7" stroke-width="3" stroke-linecap="round"/>
+              <rect x="30" y="34" width="132" height="22" rx="11" fill="rgba(168,85,247,0.16)" stroke="rgba(168,85,247,0.38)" stroke-width="1"/>
+              <text x="96" y="49" text-anchor="middle" style="font-size:10.5px; font-weight:700; fill:#d8b4fe; letter-spacing:0.04em;">01 · MOTOR JEV (0ms)</text>
+              <text x="30" y="79" style="font-size:14px; font-weight:700; fill:#f8fafc;">Triagem determinística</text>
+              <rect x="30" y="92" width="190" height="26" rx="7" fill="rgba(53,194,123,0.10)" stroke="rgba(53,194,123,0.32)" stroke-width="1"/>
+              <text x="40" y="109" style="font-size:11px; font-weight:600; fill:#6ee7b7;">✓ Transitório → define espera</text>
+              <rect x="30" y="126" width="190" height="26" rx="7" fill="rgba(248,113,113,0.10)" stroke="rgba(248,113,113,0.32)" stroke-width="1"/>
+              <text x="40" y="143" style="font-size:11px; font-weight:600; fill:#fca5a5;">✕ Ação humana → não retenta</text>
+            </g>
+
+            <!-- Conector 1 -> 2 -->
+            <line x1="234" y1="94" x2="278" y2="94" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="5 4"/>
+            <polygon points="276,88 287,94 276,100" fill="#38bdf8"/>
+            <circle r="4" fill="#38bdf8" filter="url(#neonSoftPt)">
+              <animateMotion dur="2.1s" repeatCount="indefinite" path="M234,94 L278,94"/>
+            </circle>
+
+            <!-- ══ CARD 2: RELÓGIO ORBITAL HUD ══ -->
+            <g>
+              <rect x="289" y="14" width="242" height="160" rx="14" fill="#0d1529" stroke="rgba(56,189,248,0.58)" stroke-width="1.6"/>
+              <path d="M 303 14 L 517 14" stroke="url(#flowLineGradPt)" stroke-width="3" stroke-linecap="round"/>
+              <rect x="305" y="28" width="166" height="22" rx="11" fill="rgba(56,189,248,0.15)" stroke="rgba(56,189,248,0.4)" stroke-width="1"/>
+              <text x="388" y="43" text-anchor="middle" style="font-size:10.5px; font-weight:700; fill:#7dd3fc; letter-spacing:0.04em;">02 · RELÓGIO ORBITAL HUD</text>
+
+              <!-- Relógio Circular SVG Animado -->
+              <g transform="translate(352, 112)">
+                <circle cx="0" cy="0" r="38" fill="rgba(15,23,42,0.75)"/>
+                <circle cx="0" cy="0" r="36" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1.5" stroke-dasharray="2 6.8"/>
+                <circle cx="0" cy="0" r="29" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="4"/>
+                <circle cx="0" cy="0" r="29" fill="none" stroke="url(#orbGradBlogPt)" stroke-width="4.2" stroke-linecap="round"
+                  stroke-dasharray="182.2" stroke-dashoffset="0" transform="rotate(-90)" filter="url(#neonSoftPt)">
+                  <animate attributeName="stroke-dashoffset" values="0;182.2" dur="6s" repeatCount="indefinite"/>
+                </circle>
+                <g>
+                  <circle cx="0" cy="-29" r="3.8" fill="#fde68a" filter="url(#neonSoftPt)"/>
+                  <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="6s" repeatCount="indefinite"/>
+                </g>
+                <text x="0" y="5" text-anchor="middle" style="font-size:14px; font-weight:800; fill:#fde68a; font-family:ui-monospace,Consolas,monospace;">45s</text>
+              </g>
+
+              <!-- Controles do Usuário -->
+              <text x="404" y="84" style="font-size:13px; font-weight:700; fill:#f8fafc;">Retoma ao zerar</text>
+              <text x="404" y="106" style="font-size:11px; font-weight:500; fill:#cbd5e1;">↻ Tentar Agora</text>
+              <text x="404" y="124" style="font-size:11px; font-weight:500; fill:#cbd5e1;">⏸ Pausar / Retomar</text>
+              <text x="404" y="142" style="font-size:11px; font-weight:500; fill:#94a3b8;">✕ Autolimpeza DOM</text>
+            </g>
+
+            <!-- Conector 2 -> 3 -->
+            <line x1="531" y1="94" x2="575" y2="94" stroke="#35c27b" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="5 4"/>
+            <polygon points="573,88 584,94 573,100" fill="#35c27b"/>
+            <circle r="4" fill="#35c27b" filter="url(#neonSoftPt)">
+              <animateMotion dur="2.1s" begin="0.7s" repeatCount="indefinite" path="M531,94 L575,94"/>
+            </circle>
+
+            <!-- ══ CARD 3: BUDGET POR PROGRESSO ══ -->
+            <g>
+              <rect x="586" y="20" width="218" height="148" rx="14" fill="#0d1324" stroke="rgba(53,194,123,0.48)" stroke-width="1.5"/>
+              <path d="M 600 20 L 790 20" stroke="#35c27b" stroke-width="3" stroke-linecap="round"/>
+              <rect x="600" y="34" width="174" height="22" rx="11" fill="rgba(53,194,123,0.14)" stroke="rgba(53,194,123,0.36)" stroke-width="1"/>
+              <text x="687" y="49" text-anchor="middle" style="font-size:10.5px; font-weight:700; fill:#6ee7b7; letter-spacing:0.04em;">03 · BUDGET POR PROGRESSO</text>
+              <text x="600" y="79" style="font-size:14px; font-weight:700; fill:#f8fafc;">Novo arquivo salvo?</text>
+              <rect x="600" y="92" width="190" height="26" rx="7" fill="rgba(53,194,123,0.12)" stroke="rgba(53,194,123,0.35)" stroke-width="1"/>
+              <text x="610" y="109" style="font-size:11px; font-weight:600; fill:#6ee7b7;">✓ SIM → zera 0/3 e limpa topo</text>
+              <rect x="600" y="126" width="190" height="26" rx="7" fill="rgba(248,113,113,0.12)" stroke="rgba(248,113,113,0.35)" stroke-width="1"/>
+              <text x="610" y="143" style="font-size:11px; font-weight:600; fill:#fca5a5;">✕ NÃO (3x) → pausa segura</text>
+            </g>
+
+            <!-- ══ COMPARAÇÃO INFERIOR (2 CENÁRIOS VISUAIS) ══ -->
+            <!-- Cenário A: Saudável -->
+            <g>
+              <rect x="16" y="196" width="386" height="122" rx="12" fill="rgba(53,194,123,0.07)" stroke="rgba(53,194,123,0.34)" stroke-width="1.2"/>
+              <text x="32" y="220" style="font-size:12.5px; font-weight:700; fill:#6ee7b7;">✓ Cenário saudável — 9 arquivos no plano gratuito</text>
+              <!-- Mini timeline visual de blocos -->
+              <rect x="32" y="234" width="66" height="24" rx="6" fill="rgba(53,194,123,0.22)" stroke="#35c27b" stroke-width="1"/>
+              <text x="65" y="250" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#ecfdf5;">2 / 9</text>
+              <text x="108" y="250" text-anchor="middle" style="font-size:11px; fill:#f59e0b;">⏱</text>
+              <rect x="120" y="234" width="66" height="24" rx="6" fill="rgba(53,194,123,0.22)" stroke="#35c27b" stroke-width="1"/>
+              <text x="153" y="250" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#ecfdf5;">5 / 9</text>
+              <text x="196" y="250" text-anchor="middle" style="font-size:11px; fill:#f59e0b;">⏱</text>
+              <rect x="208" y="234" width="66" height="24" rx="6" fill="rgba(53,194,123,0.22)" stroke="#35c27b" stroke-width="1"/>
+              <text x="241" y="250" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#ecfdf5;">8 / 9</text>
+              <text x="284" y="250" text-anchor="middle" style="font-size:11px; fill:#38bdf8;">→</text>
+              <rect x="296" y="234" width="90" height="24" rx="6" fill="#35c27b"/>
+              <text x="341" y="250" text-anchor="middle" style="font-size:11px; font-weight:800; fill:#052e16;">9 / 9 ✓</text>
+
+              <text x="32" y="282" style="font-size:11.5px; font-weight:400; fill:#cbd5e1;">Cada novo arquivo gravado zera o contador para 0/3.</text>
+              <text x="32" y="301" style="font-size:11px; font-weight:400; fill:#94a3b8;">A pílula do topo volta para conectada automaticamente.</text>
+            </g>
+
+            <!-- Cenário B: Travado -->
+            <g>
+              <rect x="418" y="196" width="386" height="122" rx="12" fill="rgba(229,83,75,0.07)" stroke="rgba(229,83,75,0.34)" stroke-width="1.2"/>
+              <text x="434" y="220" style="font-size:12.5px; font-weight:700; fill:#fca5a5;">✕ Cenário travado — 3 falhas seguidas no mesmo passo</text>
+              <!-- Mini timeline visual de falha -->
+              <rect x="434" y="234" width="68" height="24" rx="6" fill="rgba(229,83,75,0.20)" stroke="#e5534b" stroke-width="1"/>
+              <text x="468" y="250" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#fee2e2;">1/3 ✕</text>
+              <text x="512" y="250" text-anchor="middle" style="font-size:11px; fill:#94a3b8;">→</text>
+              <rect x="522" y="234" width="68" height="24" rx="6" fill="rgba(229,83,75,0.20)" stroke="#e5534b" stroke-width="1"/>
+              <text x="556" y="250" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#fee2e2;">2/3 ✕</text>
+              <text x="600" y="250" text-anchor="middle" style="font-size:11px; fill:#94a3b8;">→</text>
+              <rect x="610" y="234" width="68" height="24" rx="6" fill="rgba(229,83,75,0.28)" stroke="#f87171" stroke-width="1"/>
+              <text x="644" y="250" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#fee2e2;">3/3 ✕</text>
+              <text x="688" y="250" text-anchor="middle" style="font-size:11px; fill:#f87171;">→</text>
+              <rect x="698" y="234" width="90" height="24" rx="6" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="1"/>
+              <text x="743" y="250" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#fde68a;">🛑 Pausa</text>
+
+              <text x="434" y="282" style="font-size:11.5px; font-weight:400; fill:#cbd5e1;">Sem progresso real após 3 tentativas, o timer encerra.</text>
+              <text x="434" y="301" style="font-size:11px; font-weight:400; fill:#94a3b8;">Evita loop infinito e orienta troca de modelo ou provedor.</text>
+            </g>
+
+            <text x="16" y="344" style="font-size:11.5px; font-weight:400; fill:#98a5c0;">Arquitetura da ADR-G014: tempo calibrado por tipo de erro, controle humano total e recuperação visual automática.</text>
+          </svg>
+        </div>
+
+        <p class="rv">
+          O tempo de espera é configurado automaticamente conforme o tipo do problema — respeitando primeiro o cabeçalho real <code>Retry-After</code> retornado pelo provedor (até o teto seguro de 120s) e, na ausência dele, aplicando janelas calibradas pelo motor JEV:
+        </p>
+
+        <div class="tw rv">
+          <table class="tb">
+            <thead>
+              <tr>
+                <th>Tipo de Erro Classificado (JEV)</th>
+                <th>Auto-Retomada</th>
+                <th>Tempo Padrão</th>
+                <th>Comportamento</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Limite de tokens por minuto <code>TPM / OTPM</code></td>
+                <td><span class="jev-pill on">✓ Ativada</span></td>
+                <td>45s</td>
+                <td>Aguarda a janela de reset e retoma do próximo arquivo</td>
+              </tr>
+              <tr>
+                <td>Rate Limit temporário <code>HTTP 429</code></td>
+                <td><span class="jev-pill on">✓ Ativada</span></td>
+                <td>30s</td>
+                <td>Prioriza <code>Retry-After</code> real da API quando presente</td>
+              </tr>
+              <tr>
+                <td>Provedor sobrecarregado <code>HTTP 5xx</code></td>
+                <td><span class="jev-pill on">✓ Ativada</span></td>
+                <td>20s</td>
+                <td>Aguarda estabilização momentânea do servidor</td>
+              </tr>
+              <tr>
+                <td>Oscilação de rede <code>NETWORK_ERROR</code></td>
+                <td><span class="jev-pill on">✓ Ativada</span></td>
+                <td>15s</td>
+                <td>Tenta reconectar sem descartar o progresso salvo</td>
+              </tr>
+              <tr>
+                <td>Tempo limite excedido <code>HTTP 408</code></td>
+                <td><span class="jev-pill on">✓ Ativada</span></td>
+                <td>10s</td>
+                <td>Retomada rápida reaproveitando arquivos em disco</td>
+              </tr>
+              <tr>
+                <td>Chave inválida (401), créditos (402), cota diária, modelo 404</td>
+                <td><span class="jev-pill off">✕ Desativada</span></td>
+                <td>—</td>
+                <td>Exige ação humana; nunca entra em loop inútil</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="rv">
+          Dois detalhes de engenharia fazem diferença no uso real: o limite de <strong>3 tentativas automáticas</strong> conta apenas <em>falhas consecutivas sem progresso</em> — assim que um novo arquivo (não reaproveitado) é gravado no disco, o contador volta para <code>0/3</code> e o alerta vermelho no topo do Cockpit se limpa sozinho (<code>clearAiInferenceError</code>). E o controle permanece sempre com você: é possível clicar em <strong>Tentar Agora</strong> a qualquer segundo, <strong>Pausar</strong> o relógio ou abrir as <strong>Configurações de IA</strong> (que pausa o cronômetro automaticamente).
+        </p>
+
+        <figure class="article-shot rv">
+          <img src="../../assets/blog/research-lab-step3-pt.webp" alt="Tela real do Cockpit exibindo o Relógio Orbital em contagem regressiva durante limite de tokens por minuto na Groq Cloud" loading="lazy">
+          <figcaption><strong>Em ação no Cockpit:</strong> ao atingir o teto temporário de tokens por minuto na Groq Cloud, o <strong>Relógio Orbital</strong> exibe a contagem regressiva com opções de <strong>Pausar</strong>, <strong>Tentar Agora</strong> ou <strong>Trocar Modelo / Provedor</strong>, mantendo os 6 arquivos já concluídos salvos no disco.</figcaption>
+        </figure>
+
+        <h2 class="rv"><span class="n">05 · PRINCÍPIO 3</span>Ter um plano B de modelo</h2>
         <p class="rv">
           Se um modelo específico ou provedor passa por instabilidade severa, o gateway realiza <strong>fallback automático</strong> entre modelos com retentativas exponenciais. Com a política <em>Bring Your Own Key (BYOK)</em>, o desenvolvedor escolhe entre múltiplos provedores — incluindo opções com generosos limites gratuitos (como Groq e Google Gemini) e execução 100% local e privada com Ollama.
         </p>
 
-        <h2 class="rv"><span class="n">05 · PRINCÍPIO 4</span>Visibilidade do que está acontecendo</h2>
+        <h2 class="rv"><span class="n">06 · PRINCÍPIO 4</span>Visibilidade do que está acontecendo</h2>
         <p class="rv">
           Uma pesquisa aprofundada que roda por vários minutos não pode ser uma caixa preta. O motor emite eventos em tempo real via <em>Server-Sent Events (SSE)</em> para a interface web, além de expor uma rota dedicada de status da operação. Um arquivo de metadados (<code>_meta.json</code>) armazena o progresso contínuo e parâmetros da pesquisa, enquanto o <code>OVERVIEW.md</code> consolida toda a árvore de conhecimento gerada com links de navegação.
         </p>
 
-        <h2 class="rv"><span class="n">06 · PRINCÍPIO 5</span>Poucas dependências, saída defensiva</h2>
+        <h2 class="rv"><span class="n">07 · PRINCÍPIO 5</span>Poucas dependências, saída defensiva</h2>
         <p class="rv">
           O cliente do gateway foi projetado com dependência zero, utilizando apenas os módulos nativos do Node.js (<code>https</code>, <code>http</code>, <code>fs</code> e <code>path</code>). Como os modelos frequentemente encapsulam respostas JSON dentro de blocos de Markdown ou comentários adicionais, o parser aplica sanitização defensiva para garantir a integridade estrutural antes da gravação.
         </p>
 
-        <h2 class="rv"><span class="n">07 · PARA LEVAR</span>Checklist para o seu próprio job longo de IA</h2>
+        <h2 class="rv"><span class="n">08 · PARA LEVAR</span>Checklist para o seu próprio job longo de IA</h2>
         <p class="rv">
           Se você constrói automações, pipelines ou agentes de IA que executam tarefas demoradas, este checklist é a base para garantir previsibilidade e economia:
         </p>
@@ -694,22 +1023,23 @@
           <li><strong>Idempotência por artefato:</strong> Reexecutar o mesmo job detecta o que já foi produzido e ignora os passos concluídos.</li>
           <li><strong>Tratamento ativo de Rate Limits:</strong> O tempo de espera do cabeçalho <code>Retry-After</code> é respeitado, em vez de assumir valores aleatórios.</li>
           <li><strong>Cadência preventiva:</strong> Há um intervalo calculado entre chamadas consecutivas para prevenir throttling desnecessário.</li>
-          <li><strong>Políticas de retentativa finitas:</strong> Máximo de tentativas com margem de segurança configurada para evitar loops infinitos.</li>
+          <li><strong>Políticas de retentativa baseadas em progresso:</strong> Máximo de tentativas consecutivas sem avanço (zerando ao concluir um novo artefato), evitando tanto loops infinitos quanto paradas prematuras.</li>
+          <li><strong>Triagem determinística de erros:</strong> Separar falhas transitórias (auto-retomada com contagem regressiva) de falhas que exigem ação humana (chave, créditos, modelo).</li>
           <li><strong>Estratégia de fallback:</strong> Caminho alternativo com outro modelo ou provedor se o principal ficar indisponível.</li>
           <li><strong>Transparência operacional:</strong> Telemetria e eventos em tempo real para permitir acompanhamento pelo usuário ou logs claros.</li>
           <li><strong>Parsing defensivo:</strong> Tratamento de saídas estruturadas para lidar com formatações imprevistas do modelo.</li>
         </ul>
 
-        <h2 class="rv"><span class="n">08 · LIMITES HONESTOS</span>O que a retomada não resolve</h2>
+        <h2 class="rv"><span class="n">09 · LIMITES HONESTOS</span>O que a retomada não resolve</h2>
         <p class="rv">
           Preservar o que já existe protege o seu bolso, mas exige disciplina: se você desejar regenerar um arquivo com novas premissas, é preciso removê-lo explicitamente antes de disparar o comando. Além disso, a máquina não substitui o julgamento humano: um arquivo gerado é um rascunho de alta qualidade que requer revisão crítica. Por fim, a cadência preventiva torna a execução mais lenta em prol de robustez.
         </p>
 
         <!-- Contadores Estatísticos -->
         <div class="stats rv">
-          <div><b data-n="3">0</b>retentativas por limite</div>
-          <div><b data-n="6" data-s="s">0s</b>pausa preventiva entre chamadas</div>
-          <div><b data-n="2" data-s="s">0s</b>margem extra de segurança</div>
+          <div><b data-n="0" data-s="ms">0ms</b>triagem de erros (JEV)</div>
+          <div><b data-n="3">0</b>falhas máx. sem avanço</div>
+          <div><b data-n="45" data-s="s">0s</b>auto-retomada TPM</div>
           <div><b data-n="0">0</b>tokens para o que já existe</div>
         </div>
 

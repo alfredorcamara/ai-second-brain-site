@@ -245,6 +245,120 @@
       animation-delay: calc(var(--i) * 0.15s);
     }
 
+    /* ── Table (.tw, .tb) ── */
+    .tw {
+      overflow-x: auto;
+      margin: 26px 0 34px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(13, 20, 38, 0.9);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    .tb {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .tb th, .tb td {
+      border-bottom: 1px solid var(--line);
+      padding: 12px 15px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .tb th {
+      color: var(--gold);
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .tb tbody tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .tb tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tb td:nth-child(2),
+    .tb td:nth-child(3) {
+      white-space: nowrap;
+    }
+
+    .tb td:nth-child(3) {
+      font-family: ui-monospace, Consolas, monospace;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .tb code {
+      font-size: 11.5px;
+      padding: 2px 6px;
+      white-space: nowrap;
+    }
+
+    .jev-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .jev-pill.on {
+      background: rgba(53, 194, 123, 0.14);
+      border: 1px solid rgba(53, 194, 123, 0.35);
+      color: #6ee7b7;
+    }
+
+    .jev-pill.off {
+      background: rgba(229, 83, 75, 0.14);
+      border: 1px solid rgba(229, 83, 75, 0.35);
+      color: #fca5a5;
+    }
+
+    /* ── Guided Screenshots (.article-shot) ── */
+    .article-shot {
+      margin: 24px 0 32px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(13, 20, 38, 0.92);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .article-shot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .article-shot figcaption {
+      margin-top: 10px;
+      padding: 0 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--mut);
+    }
+
+    .article-shot figcaption strong {
+      color: #e8ecf5;
+    }
+
     /* ── Code Blocks ── */
     .code {
       background: #02040a;
@@ -551,7 +665,7 @@
 
       <!-- Article Header -->
       <header class="article-header">
-        <span class="article-badge">Cost &amp; Resilience · 5 min read</span>
+        <span class="article-badge">Cost &amp; Resilience · 7 min read</span>
         <h1 class="article-title">AI research that <em>resumes where it left off</em> and never spends tokens twice.</h1>
         <p class="article-lead">
           How to design long-running automated research workflows and AI pipelines that fail gracefully, respect rate limits, and never throw money away on blind retries.
@@ -670,22 +784,232 @@
           Telemetry log illustrating self-healing execution and backoff behavior.
         </p>
 
-        <h2 class="rv"><span class="n">04 · PRINCIPLE 3</span>Always configure a Model Plan B</h2>
+        <h2 class="rv"><span class="n">04 · SMART AUTO-RETRY</span>Orbital countdown clock &amp; progress-based budget (ADR-G014)</h2>
+        <p class="rv">
+          When a tokens-per-minute (TPM/OTPM) ceiling or transient upstream hiccup pauses a long synthesis run, babysitting the screen to click <em>Try Again</em> every minute breaks the developer's flow. To solve this without blind retry loops, the Cockpit pairs the deterministic <strong>JEV</strong> error engine (<code>AiErrorDecisionProvider</code>, 0ms and zero tokens) with a visual <strong>auto-retry manager</strong> (<code>AiAutoRetryManager</code>).
+        </p>
+
+        <!-- Animated SVG Diagram: Orbital Clock + Progress-Based Retry Budget -->
+        <div class="dg rv">
+          <svg viewBox="0 0 820 355" role="img" aria-label="Animated flow of the Orbital Clock with JEV error triage and progress-based retry budget">
+            <defs>
+              <linearGradient id="orbGradBlogEn" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f59e0b"/>
+                <stop offset="52%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+              <linearGradient id="flowLineGradEn" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#a855f7"/>
+                <stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+              <radialGradient id="orbGlowEn" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(56,189,248,0.22)"/>
+                <stop offset="100%" stop-color="rgba(56,189,248,0)"/>
+              </radialGradient>
+              <filter id="neonSoftEn" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <circle cx="410" cy="96" r="135" fill="url(#orbGlowEn)"/>
+
+            <!-- ══ CARD 1: JEV ENGINE (0ms) ══ -->
+            <g>
+              <rect x="16" y="20" width="218" height="148" rx="14" fill="#0d1324" stroke="rgba(168,85,247,0.48)" stroke-width="1.5"/>
+              <path d="M 30 20 L 220 20" stroke="#a855f7" stroke-width="3" stroke-linecap="round"/>
+              <rect x="30" y="34" width="136" height="22" rx="11" fill="rgba(168,85,247,0.16)" stroke="rgba(168,85,247,0.38)" stroke-width="1"/>
+              <text x="98" y="49" text-anchor="middle" style="font-size:10.5px; font-weight:700; fill:#d8b4fe; letter-spacing:0.04em;">01 · JEV ENGINE (0ms)</text>
+              <text x="30" y="79" style="font-size:14px; font-weight:700; fill:#f8fafc;">Deterministic triage</text>
+              <rect x="30" y="92" width="190" height="26" rx="7" fill="rgba(53,194,123,0.10)" stroke="rgba(53,194,123,0.32)" stroke-width="1"/>
+              <text x="40" y="109" style="font-size:11px; font-weight:600; fill:#6ee7b7;">✓ Transient → sets wait time</text>
+              <rect x="30" y="126" width="190" height="26" rx="7" fill="rgba(248,113,113,0.10)" stroke="rgba(248,113,113,0.32)" stroke-width="1"/>
+              <text x="40" y="143" style="font-size:11px; font-weight:600; fill:#fca5a5;">✕ Human action → skips retry</text>
+            </g>
+
+            <!-- Connector 1 -> 2 -->
+            <line x1="234" y1="94" x2="278" y2="94" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="5 4"/>
+            <polygon points="276,88 287,94 276,100" fill="#38bdf8"/>
+            <circle r="4" fill="#38bdf8" filter="url(#neonSoftEn)">
+              <animateMotion dur="2.1s" repeatCount="indefinite" path="M234,94 L278,94"/>
+            </circle>
+
+            <!-- ══ CARD 2: ORBITAL CLOCK HUD ══ -->
+            <g>
+              <rect x="289" y="14" width="242" height="160" rx="14" fill="#0d1529" stroke="rgba(56,189,248,0.58)" stroke-width="1.6"/>
+              <path d="M 303 14 L 517 14" stroke="url(#flowLineGradEn)" stroke-width="3" stroke-linecap="round"/>
+              <rect x="305" y="28" width="166" height="22" rx="11" fill="rgba(56,189,248,0.15)" stroke="rgba(56,189,248,0.4)" stroke-width="1"/>
+              <text x="388" y="43" text-anchor="middle" style="font-size:10.5px; font-weight:700; fill:#7dd3fc; letter-spacing:0.04em;">02 · ORBITAL CLOCK HUD</text>
+
+              <g transform="translate(352, 112)">
+                <circle cx="0" cy="0" r="38" fill="rgba(15,23,42,0.75)"/>
+                <circle cx="0" cy="0" r="36" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1.5" stroke-dasharray="2 6.8"/>
+                <circle cx="0" cy="0" r="29" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="4"/>
+                <circle cx="0" cy="0" r="29" fill="none" stroke="url(#orbGradBlogEn)" stroke-width="4.2" stroke-linecap="round"
+                  stroke-dasharray="182.2" stroke-dashoffset="0" transform="rotate(-90)" filter="url(#neonSoftEn)">
+                  <animate attributeName="stroke-dashoffset" values="0;182.2" dur="6s" repeatCount="indefinite"/>
+                </circle>
+                <g>
+                  <circle cx="0" cy="-29" r="3.8" fill="#fde68a" filter="url(#neonSoftEn)"/>
+                  <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="6s" repeatCount="indefinite"/>
+                </g>
+                <text x="0" y="5" text-anchor="middle" style="font-size:14px; font-weight:800; fill:#fde68a; font-family:ui-monospace,Consolas,monospace;">45s</text>
+              </g>
+
+              <text x="404" y="84" style="font-size:13px; font-weight:700; fill:#f8fafc;">Resumes at 0s</text>
+              <text x="404" y="106" style="font-size:11px; font-weight:500; fill:#cbd5e1;">↻ Try Now anytime</text>
+              <text x="404" y="124" style="font-size:11px; font-weight:500; fill:#cbd5e1;">⏸ Pause / Resume</text>
+              <text x="404" y="142" style="font-size:11px; font-weight:500; fill:#94a3b8;">✕ DOM auto-cleanup</text>
+            </g>
+
+            <!-- Connector 2 -> 3 -->
+            <line x1="531" y1="94" x2="575" y2="94" stroke="#35c27b" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="5 4"/>
+            <polygon points="573,88 584,94 573,100" fill="#35c27b"/>
+            <circle r="4" fill="#35c27b" filter="url(#neonSoftEn)">
+              <animateMotion dur="2.1s" begin="0.7s" repeatCount="indefinite" path="M531,94 L575,94"/>
+            </circle>
+
+            <!-- ══ CARD 3: PROGRESS BUDGET ══ -->
+            <g>
+              <rect x="586" y="20" width="218" height="148" rx="14" fill="#0d1324" stroke="rgba(53,194,123,0.48)" stroke-width="1.5"/>
+              <path d="M 600 20 L 790 20" stroke="#35c27b" stroke-width="3" stroke-linecap="round"/>
+              <rect x="600" y="34" width="154" height="22" rx="11" fill="rgba(53,194,123,0.14)" stroke="rgba(53,194,123,0.36)" stroke-width="1"/>
+              <text x="677" y="49" text-anchor="middle" style="font-size:10.5px; font-weight:700; fill:#6ee7b7; letter-spacing:0.04em;">03 · PROGRESS BUDGET</text>
+              <text x="600" y="79" style="font-size:14px; font-weight:700; fill:#f8fafc;">New file written?</text>
+              <rect x="600" y="92" width="190" height="26" rx="7" fill="rgba(53,194,123,0.12)" stroke="rgba(53,194,123,0.35)" stroke-width="1"/>
+              <text x="610" y="109" style="font-size:11px; font-weight:600; fill:#6ee7b7;">✓ YES → resets 0/3 &amp; clears pill</text>
+              <rect x="600" y="126" width="190" height="26" rx="7" fill="rgba(248,113,113,0.12)" stroke="rgba(248,113,113,0.35)" stroke-width="1"/>
+              <text x="610" y="143" style="font-size:11px; font-weight:600; fill:#fca5a5;">✕ NO (3x) → safe stop</text>
+            </g>
+
+            <!-- ══ BOTTOM COMPARISON (2 VISUAL SCENARIOS) ══ -->
+            <!-- Scenario A: Healthy -->
+            <g>
+              <rect x="16" y="196" width="386" height="122" rx="12" fill="rgba(53,194,123,0.07)" stroke="rgba(53,194,123,0.34)" stroke-width="1.2"/>
+              <text x="32" y="220" style="font-size:12.5px; font-weight:700; fill:#6ee7b7;">✓ Healthy run — 9 files on a free tier</text>
+              <rect x="32" y="234" width="66" height="24" rx="6" fill="rgba(53,194,123,0.22)" stroke="#35c27b" stroke-width="1"/>
+              <text x="65" y="250" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#ecfdf5;">2 / 9</text>
+              <text x="108" y="250" text-anchor="middle" style="font-size:11px; fill:#f59e0b;">⏱</text>
+              <rect x="120" y="234" width="66" height="24" rx="6" fill="rgba(53,194,123,0.22)" stroke="#35c27b" stroke-width="1"/>
+              <text x="153" y="250" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#ecfdf5;">5 / 9</text>
+              <text x="196" y="250" text-anchor="middle" style="font-size:11px; fill:#f59e0b;">⏱</text>
+              <rect x="208" y="234" width="66" height="24" rx="6" fill="rgba(53,194,123,0.22)" stroke="#35c27b" stroke-width="1"/>
+              <text x="241" y="250" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#ecfdf5;">8 / 9</text>
+              <text x="284" y="250" text-anchor="middle" style="font-size:11px; fill:#38bdf8;">→</text>
+              <rect x="296" y="234" width="90" height="24" rx="6" fill="#35c27b"/>
+              <text x="341" y="250" text-anchor="middle" style="font-size:11px; font-weight:800; fill:#052e16;">9 / 9 ✓</text>
+
+              <text x="32" y="282" style="font-size:11.5px; font-weight:400; fill:#cbd5e1;">Every newly written file resets the retry budget to 0/3.</text>
+              <text x="32" y="301" style="font-size:11px; font-weight:400; fill:#94a3b8;">Topbar status pill automatically returns to connected.</text>
+            </g>
+
+            <!-- Scenario B: Stalled -->
+            <g>
+              <rect x="418" y="196" width="386" height="122" rx="12" fill="rgba(229,83,75,0.07)" stroke="rgba(229,83,75,0.34)" stroke-width="1.2"/>
+              <text x="434" y="220" style="font-size:12.5px; font-weight:700; fill:#fca5a5;">✕ Stalled run — 3 consecutive failures on same step</text>
+              <rect x="434" y="234" width="68" height="24" rx="6" fill="rgba(229,83,75,0.20)" stroke="#e5534b" stroke-width="1"/>
+              <text x="468" y="250" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#fee2e2;">1/3 ✕</text>
+              <text x="512" y="250" text-anchor="middle" style="font-size:11px; fill:#94a3b8;">→</text>
+              <rect x="522" y="234" width="68" height="24" rx="6" fill="rgba(229,83,75,0.20)" stroke="#e5534b" stroke-width="1"/>
+              <text x="556" y="250" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#fee2e2;">2/3 ✕</text>
+              <text x="600" y="250" text-anchor="middle" style="font-size:11px; fill:#94a3b8;">→</text>
+              <rect x="610" y="234" width="68" height="24" rx="6" fill="rgba(229,83,75,0.28)" stroke="#f87171" stroke-width="1"/>
+              <text x="644" y="250" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#fee2e2;">3/3 ✕</text>
+              <text x="688" y="250" text-anchor="middle" style="font-size:11px; fill:#f87171;">→</text>
+              <rect x="698" y="234" width="90" height="24" rx="6" fill="rgba(245,158,11,0.22)" stroke="#f59e0b" stroke-width="1"/>
+              <text x="743" y="250" text-anchor="middle" style="font-size:11px; font-weight:700; fill:#fde68a;">🛑 Stop</text>
+
+              <text x="434" y="282" style="font-size:11.5px; font-weight:400; fill:#cbd5e1;">With no forward progress after 3 tries, auto-retry stops.</text>
+              <text x="434" y="301" style="font-size:11px; font-weight:400; fill:#94a3b8;">Prevents infinite loops and guides model/provider switch.</text>
+            </g>
+
+            <text x="16" y="344" style="font-size:11.5px; font-weight:400; fill:#98a5c0;">ADR-G014 architecture: calibrated wait per error type, full human control, and automatic alert cleanup on recovery.</text>
+          </svg>
+        </div>
+
+        <p class="rv">
+          Wait durations are configured automatically by failure category—prioritizing the provider's real <code>Retry-After</code> header (up to a safe 120s cap) and falling back to calibrated JEV windows when no header is supplied:
+        </p>
+
+        <div class="tw rv">
+          <table class="tb">
+            <thead>
+              <tr>
+                <th>Classified Error Type (JEV)</th>
+                <th>Auto-Retry</th>
+                <th>Default Wait</th>
+                <th>Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Tokens-per-minute limit <code>TPM / OTPM</code></td>
+                <td><span class="jev-pill on">✓ Enabled</span></td>
+                <td>45s</td>
+                <td>Waits for the token window reset and resumes the next file</td>
+              </tr>
+              <tr>
+                <td>Temporary rate limit <code>HTTP 429</code></td>
+                <td><span class="jev-pill on">✓ Enabled</span></td>
+                <td>30s</td>
+                <td>Honors upstream <code>Retry-After</code> header when available</td>
+              </tr>
+              <tr>
+                <td>Provider overloaded <code>HTTP 5xx</code></td>
+                <td><span class="jev-pill on">✓ Enabled</span></td>
+                <td>20s</td>
+                <td>Waits for brief upstream server stabilization</td>
+              </tr>
+              <tr>
+                <td>Transient network error <code>NETWORK_ERROR</code></td>
+                <td><span class="jev-pill on">✓ Enabled</span></td>
+                <td>15s</td>
+                <td>Reconnects cleanly without losing saved progress</td>
+              </tr>
+              <tr>
+                <td>Request timeout <code>HTTP 408</code></td>
+                <td><span class="jev-pill on">✓ Enabled</span></td>
+                <td>10s</td>
+                <td>Fast resume reusing already persisted disk files</td>
+              </tr>
+              <tr>
+                <td>Invalid key (401), credits (402), daily quota, 404 model</td>
+                <td><span class="jev-pill off">✕ Disabled</span></td>
+                <td>—</td>
+                <td>Requires human action; never enters a wasteful loop</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="rv">
+          Two engineering details make this shine in daily use: the <strong>3-attempt cap</strong> counts only <em>consecutive failures without progress</em>—as soon as a newly synthesized (non-reused) file lands on disk, the budget resets to <code>0/3</code> and the Cockpit's topbar red warning pill clears itself automatically (<code>clearAiInferenceError</code>). And you always stay in charge: click <strong>Try Now</strong> at any second, <strong>Pause</strong> the clock, or open <strong>AI Settings</strong> (which auto-pauses the countdown).
+        </p>
+
+        <figure class="article-shot rv">
+          <img src="../../assets/blog/research-lab-step3-en.webp" alt="Live Cockpit screen showing the Orbital Clock counting down during a Groq Cloud tokens-per-minute limit" loading="lazy">
+          <figcaption><strong>Live in the Cockpit:</strong> when hitting a temporary tokens-per-minute ceiling on Groq Cloud, the <strong>Orbital Clock</strong> runs the countdown with <strong>Pause</strong>, <strong>Try Now</strong>, and <strong>Switch Model / Provider</strong> controls while preserving all 6 completed files on disk.</figcaption>
+        </figure>
+
+        <h2 class="rv"><span class="n">05 · PRINCIPLE 3</span>Always configure a Model Plan B</h2>
         <p class="rv">
           When an AI provider suffers sustained downtime, our gateway triggers <strong>automatic model fallback</strong> with exponential retries. Under our <em>Bring Your Own Key (BYOK)</em> model, developers configure primary and secondary providers—including generous free tiers (Groq, Google Gemini) alongside 100% offline local models via Ollama.
         </p>
 
-        <h2 class="rv"><span class="n">05 · PRINCIPLE 4</span>Transparent operational visibility</h2>
+        <h2 class="rv"><span class="n">06 · PRINCIPLE 4</span>Transparent operational visibility</h2>
         <p class="rv">
           Long-running research taking several minutes must never become an opaque black box. The engine streams granular events via <em>Server-Sent Events (SSE)</em> to the web console while maintaining an operation status API. A metadata manifest (<code>_meta.json</code>) tracks cumulative progress, while <code>OVERVIEW.md</code> organizes the resulting knowledge base into clean navigation links.
         </p>
 
-        <h2 class="rv"><span class="n">06 · PRINCIPLE 5</span>Minimal dependencies, defensive parsing</h2>
+        <h2 class="rv"><span class="n">07 · PRINCIPLE 5</span>Minimal dependencies, defensive parsing</h2>
         <p class="rv">
           The gateway client is written with zero third-party dependencies, leveraging native Node.js core modules (<code>https</code>, <code>http</code>, <code>fs</code>, <code>path</code>). Because LLMs frequently wrap JSON responses in markdown fences or trailing thoughts, the output parser applies defensive cleaning to guarantee valid JSON formatting before disk persistence.
         </p>
 
-        <h2 class="rv"><span class="n">07 · CHECKLIST</span>Production checklist for your own long-running AI jobs</h2>
+        <h2 class="rv"><span class="n">08 · CHECKLIST</span>Production checklist for your own long-running AI jobs</h2>
         <p class="rv">
           If you build batch automation scripts, data pipelines, or multi-agent workflows, use this checklist to guarantee cost efficiency and fault tolerance:
         </p>
@@ -694,22 +1018,23 @@
           <li><strong>Artifact Idempotence:</strong> Re-executing a workflow detects existing output files and automatically skips completed steps.</li>
           <li><strong>Active Rate-Limit Handling:</strong> Explicitly parses the <code>Retry-After</code> response header instead of guessing backoff windows.</li>
           <li><strong>Preventive Cadence:</strong> Calibrated intervals between successive requests to prevent predictable throttling.</li>
-          <li><strong>Finite Retry Guardrails:</strong> Configurable maximum attempt thresholds with safety margins to prevent infinite loops.</li>
+          <li><strong>Progress-Based Retry Guardrails:</strong> Cap consecutive failures without forward progress (resetting whenever a new artifact lands on disk), preventing both infinite loops and premature stops.</li>
+          <li><strong>Deterministic Error Triage:</strong> Separate transient errors (countdown auto-retry) from failures requiring human intervention (API keys, billing, deprecated models).</li>
           <li><strong>Fallback Routing:</strong> Configured alternate models or secondary providers if primary infrastructure drops.</li>
           <li><strong>Live Telemetry:</strong> Real-time streaming events (e.g. SSE) and clean operational logging.</li>
           <li><strong>Defensive Parsing:</strong> Sanitizes markdown code fences and extraneous text surrounding structured JSON payloads.</li>
         </ul>
 
-        <h2 class="rv"><span class="n">08 · HONEST BOUNDARIES</span>What resumable execution doesn't solve</h2>
+        <h2 class="rv"><span class="n">09 · HONEST BOUNDARIES</span>What resumable execution doesn't solve</h2>
         <p class="rv">
           Preserving existing files protects your API budget, but demands discipline: if you intentionally want to regenerate a document with revised requirements, you must delete that file before triggering the run. Furthermore, automation never eliminates human review: generated technical assets remain drafts that warrant engineering scrutiny. Finally, preventive delays necessarily slow execution speed in exchange for rock-solid reliability.
         </p>
 
         <!-- Stats Counters -->
         <div class="stats rv">
-          <div><b data-n="3">0</b>rate limit retries</div>
-          <div><b data-n="6" data-s="s">0s</b>preventive cadence</div>
-          <div><b data-n="2" data-s="s">0s</b>extra safety buffer</div>
+          <div><b data-n="0" data-s="ms">0ms</b>error triage (JEV)</div>
+          <div><b data-n="3">0</b>max stalls without progress</div>
+          <div><b data-n="45" data-s="s">0s</b>TPM auto-retry window</div>
           <div><b data-n="0">0</b>tokens on existing files</div>
         </div>
 

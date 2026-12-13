@@ -277,6 +277,37 @@
       white-space: nowrap;
     }
 
+    /* ── Prints de Tela Guiados (.article-shot) ── */
+    .article-shot {
+      margin: 22px 0 30px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(13, 20, 38, 0.92);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .article-shot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .article-shot figcaption {
+      margin-top: 10px;
+      padding: 0 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--mut);
+    }
+
+    .article-shot figcaption strong {
+      color: #e8ecf5;
+    }
+
     /* ── Bloco de Código com Linhas Animadas ── */
     .code {
       background: #02040a;
@@ -554,7 +585,7 @@
 
       <!-- Cabeçalho do Artigo -->
       <header class="article-header">
-        <span class="article-badge">Autonomia &amp; Documentação · 5 min de leitura</span>
+        <span class="article-badge">Autonomia &amp; Documentação · 7 min de leitura</span>
         <h1 class="article-title">Um laboratório que <em>escreve a documentação técnica</em> do seu projeto sozinho.</h1>
         <p class="article-lead">
           Como transformar discussões dispersas com IA em conhecimento perene, versionado em duas camadas e sincronizado em arquivos Markdown.
@@ -592,7 +623,41 @@
           Toda equipe já viveu isto: um tema técnico complexo exige pesquisa, alguém conversa durante horas com uma IA, e todo o resultado fica preso em uma aba de chat que ninguém mais vai achar. O <b>Research Lab</b> do AI Second Brain nasceu para transformar essa conversa efêmera em conhecimento versionado, organizado em arquivos Markdown dentro do próprio projeto. Você define o tema, e o motor autônomo assume a pesquisa, a estruturação e a catalogação.
         </p>
 
-        <h2 class="rv"><span class="n">01 · COMO FUNCIONA</span>Da dúvida ao arquivo versionado</h2>
+        <h2 class="rv"><span class="n">01 · PRIMEIROS PASSOS</span>Como chegar ao laboratório e criar sua primeira pesquisa</h2>
+        <p class="rv">
+          Para iniciar um laboratório, basta abrir qualquer projeto no Cockpit local do AI Second Brain e clicar na aba <strong>🔬 Research Lab</strong> no menu superior do workspace. Na primeira visita, você vê o painel de status (com o provedor de IA conectado, contagem de documentos e latência média), sugestões rápidas de temas e o botão principal <strong>✨ Nova Pesquisa no Lab</strong>.
+        </p>
+
+        <figure class="article-shot rv">
+          <img src="../../assets/blog/research-lab-step1-pt.webp" alt="Workspace do projeto FinTrack_SaaS com a aba Research Lab aberta e botão Nova Pesquisa no Lab" loading="lazy">
+          <figcaption><strong>Passo 1 — Acesso ao Research Lab:</strong> dentro do workspace do projeto, abra a aba <code>🔬 Research Lab</code> e clique em <strong>✨ Nova Pesquisa no Lab</strong> (ou escolha uma das ideias rápidas).</figcaption>
+        </figure>
+
+        <p class="rv">
+          Ao clicar no botão, abre-se o modal <strong>Novo Laboratório de Pesquisa</strong>. O preenchimento leva menos de um minuto e conta com assistência inteligente em cada etapa:
+        </p>
+        <ul class="ck rv">
+          <li><strong>Tema / Título da Pesquisa:</strong> nomeie o assunto (ou clique em um chip de sugestão rápida como <em>Event-Driven</em>, <em>Auth &amp; JWT</em> ou <em>Cache &amp; Redis</em>).</li>
+          <li><strong>Sua Intenção (Prompt Vivo):</strong> descreva livremente o que quer descobrir. Clique em <strong>✨ Melhorar com IA</strong> para que o motor reescreva seu briefing já alinhado ao <code>PROJECT.md</code> e ao <code>ARCHITECTURE.md</code> do projeto.</li>
+          <li><strong>Pré-visualizar Subtópicos (opcional):</strong> antes de gravar qualquer arquivo, você pode pedir à IA uma prévia da árvore dividida entre <em>Conhecimento Teórico</em> e <em>Ações Práticas</em>.</li>
+          <li><strong>🚀 Inicializar Laboratório:</strong> cria a pasta estruturada em <code>projects/&lt;projeto&gt;/RESEARCH/</code> e deixa a pesquisa pronta para execução ao vivo.</li>
+        </ul>
+
+        <figure class="article-shot rv">
+          <img src="../../assets/blog/research-lab-step2-pt.webp" alt="Modal Novo Laboratório de Pesquisa preenchido com tema, intenção, botão Melhorar com IA e Pré-visualizar Subtópicos" loading="lazy">
+          <figcaption><strong>Passo 2 — Definição guiada:</strong> informe o tema e a intenção (Prompt Vivo), use <strong>✨ Melhorar com IA</strong> para contextualizar com os contratos do projeto e clique em <strong>🚀 Inicializar Laboratório</strong>.</figcaption>
+        </figure>
+
+        <p class="rv">
+          Assim que a síntese começa, a tela de <strong>Síntese em Tempo Real</strong> mostra cada subtópico sendo pesquisado e gravado fisicamente no disco. Se o provedor atingir um limite temporário de tokens por minuto (TPM), o <strong>Relógio Orbital</strong> assume a espera automaticamente e retoma do próximo arquivo sem perder nada do que já foi gerado:
+        </p>
+
+        <figure class="article-shot rv">
+          <img src="../../assets/blog/research-lab-step3-pt.webp" alt="Tela de Síntese em Tempo Real mostrando arquivos já gerados e o Relógio Orbital programando a retomada automática" loading="lazy">
+          <figcaption><strong>Passo 3 — Síntese ao vivo com auto-retomada:</strong> acompanhe os arquivos concluídos (<code>✅ Gerado</code>), a fila pendente e o <strong>Relógio Orbital</strong> retomando automaticamente após limites temporários de TPM.</figcaption>
+        </figure>
+
+        <h2 class="rv"><span class="n">02 · COMO FUNCIONA</span>Da dúvida ao arquivo versionado</h2>
         
         <div class="flow rv">
           <b style="color: var(--gold);">Fluxo de Execução</b>
@@ -611,7 +676,124 @@
           O ponto-chave é o <strong>contexto arquitetural</strong>: antes de iniciar a pesquisa, a IA lê os contratos fundamentais do projeto e ajusta o briefing às restrições e objetivos reais daquele ecossistema. Por isso a pesquisa já nasce adaptada à sua stack e convenções, e não genérica como uma busca comum na internet.
         </p>
 
-        <h2 class="rv"><span class="n">02 · DUAS CAMADAS</span>Conhecimento de um lado, ação do outro</h2>
+        <!-- Diagrama SVG Animado: Arquitetura Ponta a Ponta do Research Lab -->
+        <div class="dg rv">
+          <svg viewBox="0 0 820 255" role="img" aria-label="Arquitetura animada do Laboratório de Pesquisa Autônoma: dos contratos do projeto ao Grafo Neural 3D">
+            <defs>
+              <linearGradient id="rlPipeGradPt" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#a855f7"/>
+                <stop offset="50%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#35c27b"/>
+              </linearGradient>
+              <radialGradient id="rlGlowPt" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(56,189,248,0.20)"/>
+                <stop offset="100%" stop-color="rgba(56,189,248,0)"/>
+              </radialGradient>
+              <filter id="rlNeonPt" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <circle cx="330" cy="108" r="130" fill="url(#rlGlowPt)"/>
+
+            <!-- ══ BLOCO 1: ENTRADA VIVA ══ -->
+            <rect x="14" y="28" width="166" height="158" rx="14" fill="#0d1324" stroke="rgba(168,85,247,0.48)" stroke-width="1.5"/>
+            <path d="M 28 28 L 166 28" stroke="#a855f7" stroke-width="3" stroke-linecap="round"/>
+            <rect x="28" y="42" width="110" height="22" rx="11" fill="rgba(168,85,247,0.16)" stroke="rgba(168,85,247,0.38)" stroke-width="1"/>
+            <text x="83" y="57" text-anchor="middle" style="font-size:10px; font-weight:700; fill:#d8b4fe; letter-spacing:0.04em;">ENTRADA VIVA</text>
+            <text x="28" y="86" style="font-size:13.5px; font-weight:700; fill:#f8fafc;">Prompt Vivo</text>
+            <text x="28" y="108" style="font-size:11px; font-weight:500; fill:#cbd5e1;">+ PROJECT.md</text>
+            <text x="28" y="126" style="font-size:11px; font-weight:500; fill:#cbd5e1;">+ ARCHITECTURE.md</text>
+            <rect x="28" y="142" width="138" height="24" rx="6" fill="rgba(56,189,248,0.10)" stroke="rgba(56,189,248,0.30)" stroke-width="1"/>
+            <text x="97" y="158" text-anchor="middle" style="font-size:10.5px; font-weight:600; fill:#7dd3fc;">🌐 PT ⇄ EN automático</text>
+
+            <!-- Conector 1 -> 2 -->
+            <line x1="180" y1="107" x2="216" y2="107" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="5 4"/>
+            <polygon points="214,101 225,107 214,113" fill="#38bdf8"/>
+            <circle r="3.8" fill="#c084fc" filter="url(#rlNeonPt)">
+              <animateMotion dur="2s" repeatCount="indefinite" path="M180,107 L218,107"/>
+            </circle>
+
+            <!-- ══ BLOCO 2: MOTOR AUTÔNOMO (JEV + ORBITAL) ══ -->
+            <rect x="227" y="18" width="218" height="178" rx="14" fill="#0d1529" stroke="rgba(56,189,248,0.58)" stroke-width="1.6"/>
+            <path d="M 241 18 L 431 18" stroke="url(#rlPipeGradPt)" stroke-width="3" stroke-linecap="round"/>
+            <rect x="243" y="32" width="154" height="22" rx="11" fill="rgba(56,189,248,0.15)" stroke="rgba(56,189,248,0.4)" stroke-width="1"/>
+            <text x="320" y="47" text-anchor="middle" style="font-size:10px; font-weight:700; fill:#7dd3fc; letter-spacing:0.04em;">MOTOR AUTÔNOMO (JEV)</text>
+            <text x="243" y="75" style="font-size:13.5px; font-weight:700; fill:#f8fafc;">Síntese em Tempo Real</text>
+
+            <!-- Mini relógio orbital animado -->
+            <g transform="translate(274, 130)">
+              <circle cx="0" cy="0" r="28" fill="rgba(15,23,42,0.75)"/>
+              <circle cx="0" cy="0" r="26" fill="none" stroke="rgba(148,163,184,0.25)" stroke-width="1.4" stroke-dasharray="2 5.4"/>
+              <circle cx="0" cy="0" r="21" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="3.2"/>
+              <circle cx="0" cy="0" r="21" fill="none" stroke="#38bdf8" stroke-width="3.4" stroke-linecap="round"
+                stroke-dasharray="132" stroke-dashoffset="0" transform="rotate(-90)" filter="url(#rlNeonPt)">
+                <animate attributeName="stroke-dashoffset" values="0;132" dur="5s" repeatCount="indefinite"/>
+              </circle>
+              <g>
+                <circle cx="0" cy="-21" r="3.2" fill="#fde68a" filter="url(#rlNeonPt)"/>
+                <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite"/>
+              </g>
+              <text x="0" y="4" text-anchor="middle" style="font-size:10px; font-weight:800; fill:#fde68a; font-family:ui-monospace,Consolas,monospace;">AUTO</text>
+            </g>
+
+            <text x="314" y="106" style="font-size:11px; font-weight:500; fill:#cbd5e1;">• Relógio orbital (TPM)</text>
+            <text x="314" y="124" style="font-size:11px; font-weight:500; fill:#cbd5e1;">• Ajuste max_tokens</text>
+            <text x="314" y="142" style="font-size:11px; font-weight:500; fill:#cbd5e1;">• Progresso via SSE</text>
+            <text x="314" y="160" style="font-size:11px; font-weight:600; fill:#6ee7b7;">• 0 tokens se já salvo</text>
+
+            <!-- Conector 2 -> 3 -->
+            <line x1="445" y1="107" x2="481" y2="107" stroke="#35c27b" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="5 4"/>
+            <polygon points="479,101 490,107 479,113" fill="#35c27b"/>
+            <circle r="3.8" fill="#38bdf8" filter="url(#rlNeonPt)">
+              <animateMotion dur="2s" begin="0.6s" repeatCount="indefinite" path="M445,107 L483,107"/>
+            </circle>
+
+            <!-- ══ BLOCO 3: 2 CAMADAS EM DISCO ══ -->
+            <rect x="492" y="28" width="154" height="158" rx="14" fill="#0d1324" stroke="rgba(232,184,75,0.48)" stroke-width="1.5"/>
+            <path d="M 506 28 L 632 28" stroke="#e8b84b" stroke-width="3" stroke-linecap="round"/>
+            <rect x="506" y="42" width="102" height="22" rx="11" fill="rgba(232,184,75,0.14)" stroke="rgba(232,184,75,0.38)" stroke-width="1"/>
+            <text x="557" y="57" text-anchor="middle" style="font-size:10px; font-weight:700; fill:#fde68a; letter-spacing:0.04em;">DISCO (GIT)</text>
+
+            <rect x="506" y="76" width="126" height="32" rx="8" fill="rgba(77,163,255,0.12)" stroke="rgba(77,163,255,0.40)" stroke-width="1"/>
+            <text x="569" y="96" text-anchor="middle" style="font-size:11.5px; font-weight:700; fill:#7fb8ff;">📘 knowledge/</text>
+
+            <rect x="506" y="116" width="126" height="32" rx="8" fill="rgba(232,184,75,0.12)" stroke="rgba(232,184,75,0.40)" stroke-width="1"/>
+            <text x="569" y="136" text-anchor="middle" style="font-size:11.5px; font-weight:700; fill:#fde68a;">🛠️ actionable/</text>
+
+            <text x="569" y="169" text-anchor="middle" style="font-size:10.5px; font-weight:500; fill:#94a3b8;">+ OVERVIEW.md</text>
+
+            <!-- Conector 3 -> 4 -->
+            <line x1="646" y1="107" x2="676" y2="107" stroke="#35c27b" stroke-width="2" stroke-dasharray="5 4"/>
+            <polygon points="674,101 685,107 674,113" fill="#35c27b"/>
+            <circle r="3.8" fill="#35c27b" filter="url(#rlNeonPt)">
+              <animateMotion dur="2s" begin="1.2s" repeatCount="indefinite" path="M646,107 L678,107"/>
+            </circle>
+
+            <!-- ══ BLOCO 4: MEMÓRIA & GRAFO 3D ══ -->
+            <rect x="687" y="28" width="119" height="158" rx="14" fill="#0d1324" stroke="rgba(53,194,123,0.52)" stroke-width="1.5"/>
+            <path d="M 701 28 L 792 28" stroke="#35c27b" stroke-width="3" stroke-linecap="round"/>
+            <rect x="703" y="42" width="87" height="22" rx="11" fill="rgba(53,194,123,0.14)" stroke="rgba(53,194,123,0.38)" stroke-width="1"/>
+            <text x="746" y="57" text-anchor="middle" style="font-size:10px; font-weight:700; fill:#6ee7b7; letter-spacing:0.04em;">MEMÓRIA</text>
+
+            <circle cx="746" cy="102" r="22" fill="rgba(53,194,123,0.14)" stroke="#35c27b" stroke-width="1.6" filter="url(#rlNeonPt)">
+              <animate attributeName="r" values="20;24;20" dur="2.6s" repeatCount="indefinite"/>
+            </circle>
+            <text x="746" y="107" text-anchor="middle" style="font-size:12px; font-weight:800; fill:#ecfdf5;">3D</text>
+            <text x="746" y="148" text-anchor="middle" style="font-size:11px; font-weight:600; fill:#e2e8f0;">Grafo Neural</text>
+            <text x="746" y="166" text-anchor="middle" style="font-size:10.5px; font-weight:500; fill:#94a3b8;">&amp; Busca Ctrl+K</text>
+
+            <!-- Legenda inferior -->
+            <text x="14" y="224" style="font-size:11.5px; font-weight:400; fill:#cbd5e1;">Pipeline ponta a ponta: contexto real do projeto, síntese resiliente com auto-retomada e memória versionada no Git.</text>
+            <text x="14" y="242" style="font-size:11px; font-weight:500; fill:#7dd3fc;">Cada arquivo gravado sobrevive a falhas de TPM/rede e é reaproveitado com 0 tokens em retomadas.</text>
+          </svg>
+        </div>
+
+        <h2 class="rv"><span class="n">03 · DUAS CAMADAS</span>Conhecimento de um lado, ação do outro</h2>
         <div class="grid">
           <div class="card rv">
             <b>📘 knowledge/</b>
@@ -637,7 +819,7 @@
           <span class="tl" style="--i:10;color:#e8b84b">    └── regras_de_negocio.md</span>
         </div>
 
-        <h2 class="rv"><span class="n">03 · PROMPT VIVO</span>A definição da pesquisa evolui com você</h2>
+        <h2 class="rv"><span class="n">04 · PROMPT VIVO</span>A definição da pesquisa evolui com você</h2>
         <p class="rv">
           A definição de uma pesquisa não é uma linha de comando estática. Você pode reescrever a intenção a qualquer momento ou acionar o botão <strong>“Melhorar com IA”</strong>, que sugere refinamentos levando em conta o estado atual da governança do projeto. Cada versão fica auditada e registrada no arquivo <code>_meta.json</code>:
         </p>
@@ -655,7 +837,7 @@
           Nas execuções subsequentes, o histórico é comparado para identificar contradições, novidades ou complementos necessários, sem perder o registro das versões anteriores. Na interface web, um comparador <em>“Antes vs Depois”</em> permite aceitar ou editar qualquer sugestão antes da aprovação.
         </p>
 
-        <h2 class="rv"><span class="n">04 · O MOTOR</span>Feito para não quebrar no meio</h2>
+        <h2 class="rv"><span class="n">05 · O MOTOR</span>Feito para não quebrar no meio</h2>
         <p class="rv">
           Pesquisas profundas e extensas frequentemente esbarram em limites de tokens por minuto (TPM), timeouts e desconexões. O motor (<code>research-engine.js</code> integrado ao gateway unificado de IA) foi concebido para lidar com esses imprevistos de forma resiliente, sem bibliotecas pesadas de terceiros, apoiando-se apenas nos módulos nativos do Node.js:
         </p>
@@ -672,29 +854,29 @@
 
         <div class="grid">
           <div class="card rv">
-            <b>Rate limit sob controle</b>
-            Detecta o erro 429, calcula a pausa estipulada pelo servidor, soma 2 segundos de margem preventiva e retenta de forma inteligente até 3 vezes.
+            <b>Relógio Orbital &amp; Auto-Retomada (ADR-G014)</b>
+            O motor JEV classifica falhas em 0ms e aciona uma contagem regressiva visual calibrada por erro (45s TPM, 30s 429, 20s 5xx, 10s timeout) com retomada automática, controle de pausa e budget que zera a cada novo arquivo salvo — limpando o alerta do topo ao recuperar.
           </div>
           <div class="card rv">
-            <b>Retomada instantânea</b>
-            Ao reiniciar um job interrompido, examina os arquivos físicos no disco e pula imediatamente o que já foi sintetizado, protegendo o orçamento.
+            <b>Retomada instantânea &amp; reconciliação</b>
+            Cada arquivo gerado é persistido incrementalmente em disco e em <code>_meta.json</code> (com selo <code>⚠️ Parcial</code> se interrompido). Ao retomar, o motor pula o que já existe com 0 tokens.
           </div>
           <div class="card rv">
-            <b>Progresso em tempo real</b>
-            Fluxo contínuo de eventos via Server-Sent Events (SSE) alimenta a barra de progresso e os registros visuais na interface do usuário.
+            <b>Auto-ajuste de <code>max_tokens</code> &amp; modelos menores</b>
+            Em limites OTPM de planos gratuitos, o gateway ajusta <code>max_tokens</code> automaticamente (~92% do teto informado), além de aplicar <code>parseJsonLoose</code> e auto-reparo estrutural.
           </div>
           <div class="card rv">
-            <b>Saída e fallback defensivos</b>
-            Limpeza rigorosa de formatações em markdown para extração confiável de esquemas, aliada a chaveamento automático de provedores em contingências.
+            <b>Streaming SSE &amp; Geração 100% Bilíngue</b>
+            Eventos em tempo real via Server-Sent Events alimentam o progresso ao vivo na interface, com síntese, <code>OVERVIEW.md</code> e diagnósticos amigáveis no idioma do projeto (PT ⇄ EN).
           </div>
         </div>
 
-        <h2 class="rv"><span class="n">05 · INTEGRAÇÃO</span>Conhecimento que fica visível</h2>
+        <h2 class="rv"><span class="n">06 · INTEGRAÇÃO</span>Conhecimento que fica visível</h2>
         <p class="rv">
           Ao término do ciclo de pesquisa, o motor compila tudo em um índice mestre (<code>OVERVIEW.md</code>) munido de links relativos navegáveis. Automaticamente, esses novos artefatos são ingeridos pelo <strong>Grafo Neural 3D</strong>, recebendo nós e cores distintas para cada camada temática. No painel de controle, o Research Lab conta com interface dedicada dentro do workspace, com visão de cartões, histórico de prompts e atalho direto para o explorador de arquivos local.
         </p>
 
-        <h2 class="rv"><span class="n">06 · PARA QUEM CONSTRÓI</span>A API por trás do motor</h2>
+        <h2 class="rv"><span class="n">07 · PARA QUEM CONSTRÓI</span>A API por trás do motor</h2>
         <p class="rv">
           Toda essa automação opera sobre endpoints REST leves e desacoplados, permitindo que ferramentas externas ou scripts customizados integrem o pipeline de pesquisa:
         </p>
@@ -736,7 +918,7 @@
           </table>
         </div>
 
-        <h2 class="rv"><span class="n">07 · LIMITES HONESTOS</span>Tratar como rascunho técnico</h2>
+        <h2 class="rv"><span class="n">08 · LIMITES HONESTOS</span>Tratar como rascunho técnico</h2>
         <p class="rv">
           Conteúdo sintetizado por modelos de linguagem exige olhar crítico de engenharia. O Research Lab acelera drasticamente a fase de exploração e confere estrutura à documentação, mas a responsabilidade de adotar um padrão, aprovar um schema ou validar uma regra de negócio permanece nas mãos do desenvolvedor — e deve ser formalizada em um registro de decisão arquitetural (ADR).
         </p>

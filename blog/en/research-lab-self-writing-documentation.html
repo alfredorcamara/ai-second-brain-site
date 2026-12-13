@@ -278,6 +278,37 @@
     }
 
     /* ── Code Block with Line Transitions ── */
+    /* ── Guided Screenshots (.article-shot) ── */
+    .article-shot {
+      margin: 22px 0 30px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(13, 20, 38, 0.92);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .article-shot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .article-shot figcaption {
+      margin-top: 10px;
+      padding: 0 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--mut);
+    }
+
+    .article-shot figcaption strong {
+      color: #e8ecf5;
+    }
+
     .code {
       background: #02040a;
       border: 1px solid var(--line);
@@ -554,7 +585,7 @@
 
       <!-- Article Header -->
       <header class="article-header">
-        <span class="article-badge">Autonomy &amp; Documentation · 5 min read</span>
+        <span class="article-badge">Autonomy &amp; Documentation · 7 min read</span>
         <h1 class="article-title">An autonomous lab that <em>writes your project's technical documentation</em> on its own.</h1>
         <p class="article-lead">
           How to turn scattered AI conversations into enduring, two-layer versioned knowledge synchronized in Markdown files.
@@ -592,7 +623,41 @@
           Every development team has lived this: a complex technical topic requires research, someone spends hours in a chat with an LLM, and the entire outcome stays trapped in an ephemeral browser tab that no one will ever find again. The <b>Research Lab</b> in AI Second Brain was created to turn these ephemeral conversations into versioned knowledge organized in Markdown files directly inside the project repository. You define the topic, and the autonomous engine takes over research, structuring, and cataloging.
         </p>
 
-        <h2 class="rv"><span class="n">01 · HOW IT WORKS</span>From question to versioned repository file</h2>
+        <h2 class="rv"><span class="n">01 · GETTING STARTED</span>How to reach the lab and launch your first research</h2>
+        <p class="rv">
+          To start a lab, open any project inside the local AI Second Brain Cockpit and click the <strong>🔬 Research Lab</strong> tab in the workspace navigation bar. You immediately see the connected AI provider, active document counters, average inference latency, quick topic ideas, and the primary <strong>✨ New Lab Research</strong> button.
+        </p>
+
+        <figure class="article-shot rv">
+          <img src="../../assets/blog/research-lab-step1-en.webp" alt="FinTrack_SaaS project workspace with the Research Lab tab active and the New Lab Research button" loading="lazy">
+          <figcaption><strong>Step 1 — Entering the Research Lab:</strong> inside your project workspace, open the <code>🔬 Research Lab</code> tab and click <strong>✨ New Lab Research</strong> (or pick one of the quick starter ideas).</figcaption>
+        </figure>
+
+        <p class="rv">
+          Clicking the button opens the <strong>New Research Lab</strong> modal. Filling it out takes less than a minute and includes AI-assisted refinement at every step:
+        </p>
+        <ul class="ck rv">
+          <li><strong>Research Topic / Title:</strong> name the subject (or click a quick suggestion chip such as <em>Event-Driven</em>, <em>Auth &amp; JWT</em>, or <em>Cache &amp; Redis</em>).</li>
+          <li><strong>Your Intent (Living Prompt):</strong> describe freely what you want to uncover. Click <strong>✨ Enhance with AI</strong> so the engine aligns your briefing with your project's <code>PROJECT.md</code> and <code>ARCHITECTURE.md</code> contracts.</li>
+          <li><strong>Preview Subtopics (optional):</strong> inspect the proposed split between <em>Theoretical Knowledge</em> and <em>Actionable Specs</em> before generating a single file.</li>
+          <li><strong>🚀 Initialize Lab:</strong> scaffolds the structured directory under <code>projects/&lt;project&gt;/RESEARCH/</code> and prepares the live autonomous run.</li>
+        </ul>
+
+        <figure class="article-shot rv">
+          <img src="../../assets/blog/research-lab-step2-en.webp" alt="New Research Lab modal filled with topic, intent, Enhance with AI button, and Preview Subtopics" loading="lazy">
+          <figcaption><strong>Step 2 — Guided setup:</strong> enter your topic and intent (Living Prompt), use <strong>✨ Enhance with AI</strong> to ground it in your project contracts, and click <strong>🚀 Initialize Lab</strong>.</figcaption>
+        </figure>
+
+        <p class="rv">
+          Once synthesis starts, the <strong>Real-Time Synthesis</strong> view streams every subtopic as it is researched and written to disk. If your provider hits a temporary tokens-per-minute (TPM) ceiling, the <strong>Orbital Clock</strong> automatically handles the cooldown and resumes from the next file without losing anything already saved:
+        </p>
+
+        <figure class="article-shot rv">
+          <img src="../../assets/blog/research-lab-step3-en.webp" alt="Real-Time Synthesis screen showing generated files and the Orbital Clock scheduling an automatic retry" loading="lazy">
+          <figcaption><strong>Step 3 — Live synthesis with smart auto-retry:</strong> monitor completed documents (<code>✅ Generated</code>), queued topics, and the <strong>Orbital Clock</strong> automatically resuming after transient TPM limits.</figcaption>
+        </figure>
+
+        <h2 class="rv"><span class="n">02 · HOW IT WORKS</span>From question to versioned repository file</h2>
         
         <div class="flow rv">
           <b style="color: var(--gold);">Execution Flow</b>
@@ -611,7 +676,123 @@
           The key differentiator is <strong>architectural context</strong>: before starting research, the AI reads the project's core contracts and aligns the briefing with the real constraints and goals of that ecosystem. That's why research output is immediately tailored to your stack and conventions, rather than generic like a standard web search.
         </p>
 
-        <h2 class="rv"><span class="n">02 · TWO LAYERS</span>Knowledge on one side, action on the other</h2>
+        <!-- Animated SVG Diagram: End-to-End Research Lab Architecture -->
+        <div class="dg rv">
+          <svg viewBox="0 0 820 255" role="img" aria-label="Animated Autonomous Research Lab architecture: from project contracts to 3D Neural Graph">
+            <defs>
+              <linearGradient id="rlPipeGradEn" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#a855f7"/>
+                <stop offset="50%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#35c27b"/>
+              </linearGradient>
+              <radialGradient id="rlGlowEn" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(56,189,248,0.20)"/>
+                <stop offset="100%" stop-color="rgba(56,189,248,0)"/>
+              </radialGradient>
+              <filter id="rlNeonEn" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <circle cx="330" cy="108" r="130" fill="url(#rlGlowEn)"/>
+
+            <!-- ══ BLOCK 1: LIVING INPUT ══ -->
+            <rect x="14" y="28" width="166" height="158" rx="14" fill="#0d1324" stroke="rgba(168,85,247,0.48)" stroke-width="1.5"/>
+            <path d="M 28 28 L 166 28" stroke="#a855f7" stroke-width="3" stroke-linecap="round"/>
+            <rect x="28" y="42" width="110" height="22" rx="11" fill="rgba(168,85,247,0.16)" stroke="rgba(168,85,247,0.38)" stroke-width="1"/>
+            <text x="83" y="57" text-anchor="middle" style="font-size:10px; font-weight:700; fill:#d8b4fe; letter-spacing:0.04em;">LIVING INPUT</text>
+            <text x="28" y="86" style="font-size:13.5px; font-weight:700; fill:#f8fafc;">Living Prompt</text>
+            <text x="28" y="108" style="font-size:11px; font-weight:500; fill:#cbd5e1;">+ PROJECT.md</text>
+            <text x="28" y="126" style="font-size:11px; font-weight:500; fill:#cbd5e1;">+ ARCHITECTURE.md</text>
+            <rect x="28" y="142" width="138" height="24" rx="6" fill="rgba(56,189,248,0.10)" stroke="rgba(56,189,248,0.30)" stroke-width="1"/>
+            <text x="97" y="158" text-anchor="middle" style="font-size:10.5px; font-weight:600; fill:#7dd3fc;">🌐 Bilingual PT ⇄ EN</text>
+
+            <!-- Link 1 -> 2 -->
+            <line x1="180" y1="107" x2="216" y2="107" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="5 4"/>
+            <polygon points="214,101 225,107 214,113" fill="#38bdf8"/>
+            <circle r="3.8" fill="#c084fc" filter="url(#rlNeonEn)">
+              <animateMotion dur="2s" repeatCount="indefinite" path="M180,107 L218,107"/>
+            </circle>
+
+            <!-- ══ BLOCK 2: AUTONOMOUS ENGINE ══ -->
+            <rect x="227" y="18" width="218" height="178" rx="14" fill="#0d1529" stroke="rgba(56,189,248,0.58)" stroke-width="1.6"/>
+            <path d="M 241 18 L 431 18" stroke="url(#rlPipeGradEn)" stroke-width="3" stroke-linecap="round"/>
+            <rect x="243" y="32" width="154" height="22" rx="11" fill="rgba(56,189,248,0.15)" stroke="rgba(56,189,248,0.4)" stroke-width="1"/>
+            <text x="320" y="47" text-anchor="middle" style="font-size:10px; font-weight:700; fill:#7dd3fc; letter-spacing:0.04em;">AUTONOMOUS ENGINE</text>
+            <text x="243" y="75" style="font-size:13.5px; font-weight:700; fill:#f8fafc;">Live Synthesis (JEV)</text>
+
+            <g transform="translate(274, 130)">
+              <circle cx="0" cy="0" r="28" fill="rgba(15,23,42,0.75)"/>
+              <circle cx="0" cy="0" r="26" fill="none" stroke="rgba(148,163,184,0.25)" stroke-width="1.4" stroke-dasharray="2 5.4"/>
+              <circle cx="0" cy="0" r="21" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="3.2"/>
+              <circle cx="0" cy="0" r="21" fill="none" stroke="#38bdf8" stroke-width="3.4" stroke-linecap="round"
+                stroke-dasharray="132" stroke-dashoffset="0" transform="rotate(-90)" filter="url(#rlNeonEn)">
+                <animate attributeName="stroke-dashoffset" values="0;132" dur="5s" repeatCount="indefinite"/>
+              </circle>
+              <g>
+                <circle cx="0" cy="-21" r="3.2" fill="#fde68a" filter="url(#rlNeonEn)"/>
+                <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite"/>
+              </g>
+              <text x="0" y="4" text-anchor="middle" style="font-size:10px; font-weight:800; fill:#fde68a; font-family:ui-monospace,Consolas,monospace;">AUTO</text>
+            </g>
+
+            <text x="314" y="106" style="font-size:11px; font-weight:500; fill:#cbd5e1;">• Orbital auto-retry</text>
+            <text x="314" y="124" style="font-size:11px; font-weight:500; fill:#cbd5e1;">• Auto max_tokens</text>
+            <text x="314" y="142" style="font-size:11px; font-weight:500; fill:#cbd5e1;">• Live SSE stream</text>
+            <text x="314" y="160" style="font-size:11px; font-weight:600; fill:#6ee7b7;">• 0 tokens if saved</text>
+
+            <!-- Link 2 -> 3 -->
+            <line x1="445" y1="107" x2="481" y2="107" stroke="#35c27b" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="5 4"/>
+            <polygon points="479,101 490,107 479,113" fill="#35c27b"/>
+            <circle r="3.8" fill="#38bdf8" filter="url(#rlNeonEn)">
+              <animateMotion dur="2s" begin="0.6s" repeatCount="indefinite" path="M445,107 L483,107"/>
+            </circle>
+
+            <!-- ══ BLOCK 3: 2 DISK LAYERS ══ -->
+            <rect x="492" y="28" width="154" height="158" rx="14" fill="#0d1324" stroke="rgba(232,184,75,0.48)" stroke-width="1.5"/>
+            <path d="M 506 28 L 632 28" stroke="#e8b84b" stroke-width="3" stroke-linecap="round"/>
+            <rect x="506" y="42" width="102" height="22" rx="11" fill="rgba(232,184,75,0.14)" stroke="rgba(232,184,75,0.38)" stroke-width="1"/>
+            <text x="557" y="57" text-anchor="middle" style="font-size:10px; font-weight:700; fill:#fde68a; letter-spacing:0.04em;">DISK (GIT)</text>
+
+            <rect x="506" y="76" width="126" height="32" rx="8" fill="rgba(77,163,255,0.12)" stroke="rgba(77,163,255,0.40)" stroke-width="1"/>
+            <text x="569" y="96" text-anchor="middle" style="font-size:11.5px; font-weight:700; fill:#7fb8ff;">📘 knowledge/</text>
+
+            <rect x="506" y="116" width="126" height="32" rx="8" fill="rgba(232,184,75,0.12)" stroke="rgba(232,184,75,0.40)" stroke-width="1"/>
+            <text x="569" y="136" text-anchor="middle" style="font-size:11.5px; font-weight:700; fill:#fde68a;">🛠️ actionable/</text>
+
+            <text x="569" y="169" text-anchor="middle" style="font-size:10.5px; font-weight:500; fill:#94a3b8;">+ OVERVIEW.md</text>
+
+            <!-- Link 3 -> 4 -->
+            <line x1="646" y1="107" x2="676" y2="107" stroke="#35c27b" stroke-width="2" stroke-dasharray="5 4"/>
+            <polygon points="674,101 685,107 674,113" fill="#35c27b"/>
+            <circle r="3.8" fill="#35c27b" filter="url(#rlNeonEn)">
+              <animateMotion dur="2s" begin="1.2s" repeatCount="indefinite" path="M646,107 L678,107"/>
+            </circle>
+
+            <!-- ══ BLOCK 4: MEMORY & 3D GRAPH ══ -->
+            <rect x="687" y="28" width="119" height="158" rx="14" fill="#0d1324" stroke="rgba(53,194,123,0.52)" stroke-width="1.5"/>
+            <path d="M 701 28 L 792 28" stroke="#35c27b" stroke-width="3" stroke-linecap="round"/>
+            <rect x="703" y="42" width="87" height="22" rx="11" fill="rgba(53,194,123,0.14)" stroke="rgba(53,194,123,0.38)" stroke-width="1"/>
+            <text x="746" y="57" text-anchor="middle" style="font-size:10px; font-weight:700; fill:#6ee7b7; letter-spacing:0.04em;">MEMORY</text>
+
+            <circle cx="746" cy="102" r="22" fill="rgba(53,194,123,0.14)" stroke="#35c27b" stroke-width="1.6" filter="url(#rlNeonEn)">
+              <animate attributeName="r" values="20;24;20" dur="2.6s" repeatCount="indefinite"/>
+            </circle>
+            <text x="746" y="107" text-anchor="middle" style="font-size:12px; font-weight:800; fill:#ecfdf5;">3D</text>
+            <text x="746" y="148" text-anchor="middle" style="font-size:11px; font-weight:600; fill:#e2e8f0;">Neural Graph</text>
+            <text x="746" y="166" text-anchor="middle" style="font-size:10.5px; font-weight:500; fill:#94a3b8;">&amp; Ctrl+K Search</text>
+
+            <!-- Bottom caption -->
+            <text x="14" y="224" style="font-size:11.5px; font-weight:400; fill:#cbd5e1;">End-to-end pipeline: real project context, resilient auto-retrying synthesis, and Git-versioned memory.</text>
+            <text x="14" y="242" style="font-size:11px; font-weight:500; fill:#7dd3fc;">Every file written to disk survives TPM/network interruptions and is reused at 0 tokens on resume.</text>
+          </svg>
+        </div>
+
+        <h2 class="rv"><span class="n">03 · TWO LAYERS</span>Knowledge on one side, action on the other</h2>
         <div class="grid">
           <div class="card rv">
             <b>📘 knowledge/</b>
@@ -637,7 +818,7 @@
           <span class="tl" style="--i:10;color:#e8b84b">    └── business_rules.md</span>
         </div>
 
-        <h2 class="rv"><span class="n">03 · LIVING PROMPT</span>The research definition evolves with you</h2>
+        <h2 class="rv"><span class="n">04 · LIVING PROMPT</span>The research definition evolves with you</h2>
         <p class="rv">
           The definition of a research job isn't a static one-liner. You can refine intent at any moment or click <strong>“Enhance with AI”</strong>, which suggests refinements based on the current project governance state. Each iteration is audited and logged in the <code>_meta.json</code> file:
         </p>
@@ -655,7 +836,7 @@
           In subsequent runs, history is compared to flag contradictions, new discoveries, or needed addenda without losing previous versions. In the web interface, a <em>“Before vs After”</em> diff view allows accepting or tweaking suggestions before approval.
         </p>
 
-        <h2 class="rv"><span class="n">04 · THE ENGINE</span>Engineered not to break midway</h2>
+        <h2 class="rv"><span class="n">05 · THE ENGINE</span>Engineered not to break midway</h2>
         <p class="rv">
           Deep, comprehensive research frequently hits tokens-per-minute (TPM) limits, timeouts, and network drops. The engine (<code>research-engine.js</code> integrated into the unified AI gateway) was engineered to handle these issues resiliently without bloated third-party dependencies, relying solely on native Node.js modules:
         </p>
@@ -672,29 +853,29 @@
 
         <div class="grid">
           <div class="card rv">
-            <b>Rate limits under control</b>
-            Catches HTTP 429, computes server-specified pause time, adds a 2-second preventive buffer, and intelligently retries up to 3 times.
+            <b>Orbital Clock &amp; Smart Auto-Retry (ADR-G014)</b>
+            The JEV engine classifies failures in 0ms and launches a calibrated visual countdown (45s TPM, 30s 429, 20s 5xx, 10s timeout) with auto-resume, pause control, and a progress-based retry budget that resets on every new saved file—clearing stale topbar alerts upon recovery.
           </div>
           <div class="card rv">
-            <b>Instant job resumption</b>
-            When restarting an interrupted job, checks physical disk files and skips already synthesized topics, safeguarding your budget.
+            <b>Instant resumption &amp; reconciliation</b>
+            Every generated file is persisted incrementally to disk and <code>_meta.json</code> (with a <code>⚠️ Partial</code> badge if interrupted). On resume, existing files are skipped at 0 tokens.
           </div>
           <div class="card rv">
-            <b>Real-time progress streaming</b>
-            A continuous Server-Sent Events (SSE) feed powers progress bars and live logs in the user interface.
+            <b>Automatic <code>max_tokens</code> scaling &amp; small models</b>
+            On free-tier OTPM ceilings, the gateway automatically scales <code>max_tokens</code> (~92% of the reported ceiling), paired with <code>parseJsonLoose</code> and structural auto-repair.
           </div>
           <div class="card rv">
-            <b>Defensive outputs &amp; fallbacks</b>
-            Aggressive markdown sanitization for reliable schema extraction, paired with automatic provider failover during outages.
+            <b>Live SSE streaming &amp; 100% Bilingual output</b>
+            Real-time Server-Sent Events stream progress to the Cockpit, generating synthesis docs, <code>OVERVIEW.md</code>, and actionable diagnostics in your project's language (PT ⇄ EN).
           </div>
         </div>
 
-        <h2 class="rv"><span class="n">05 · INTEGRATION</span>Knowledge made immediately visible</h2>
+        <h2 class="rv"><span class="n">06 · INTEGRATION</span>Knowledge made immediately visible</h2>
         <p class="rv">
           At the end of the research cycle, the engine compiles everything into a master index (<code>OVERVIEW.md</code>) complete with relative navigable links. Automatically, these new artifacts are ingested by the <strong>3D Neural Graph</strong>, receiving distinct nodes and color coding per thematic layer. On the dashboard, Research Lab features a dedicated workspace view with research cards, prompt audit trails, and direct shortcuts to the local file explorer.
         </p>
 
-        <h2 class="rv"><span class="n">06 · FOR BUILDERS</span>The API powering the engine</h2>
+        <h2 class="rv"><span class="n">07 · FOR BUILDERS</span>The API powering the engine</h2>
         <p class="rv">
           All this automation operates on lightweight, decoupled REST endpoints, enabling external tools or custom automation scripts to plug directly into the research pipeline:
         </p>
@@ -736,7 +917,7 @@
           </table>
         </div>
 
-        <h2 class="rv"><span class="n">07 · HONEST LIMITS</span>Treat as technical drafts</h2>
+        <h2 class="rv"><span class="n">08 · HONEST LIMITS</span>Treat as technical drafts</h2>
         <p class="rv">
           Content synthesized by language models demands critical engineering review. Research Lab dramatically accelerates exploration and establishes structured documentation, but the responsibility of adopting a pattern, approving a schema, or validating business rules remains with the developer — and should be formalized in an Architectural Decision Record (ADR).
         </p>
