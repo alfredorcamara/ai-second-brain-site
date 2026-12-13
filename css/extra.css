@@ -3285,3 +3285,106 @@ body.promo-modal-open>*:not(.promo-modal-9x16):not(script):not(style):not(link) 
 main .contact-private {
   pointer-events: auto
 }
+
+
+/* ── Real Cockpit Screenshots & FinOps v1.6.1 Showcase ── */
+.landing-shot {
+  max-width: 960px;
+  margin: 28px auto 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 199, 107, 0.25);
+  background: rgba(6, 11, 24, 0.85);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.58), 0 0 28px rgba(56, 189, 248, 0.08);
+  pointer-events: auto;
+}
+.landing-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.landing-shot figcaption {
+  padding: 13px 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--mut);
+  background: rgba(4, 8, 18, 0.92);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  text-align: left;
+}
+.landing-shot figcaption strong {
+  color: var(--fg);
+}
+.cockpit-finops-showcase {
+  max-width: 1080px;
+  margin: 38px auto 34px;
+  padding: 30px 28px 28px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(10, 18, 34, 0.92), rgba(5, 10, 22, 0.95));
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 36px rgba(16, 185, 129, 0.09);
+  pointer-events: auto;
+}
+.finops-showcase-head {
+  text-align: left;
+}
+.finops-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  margin-bottom: 12px;
+}
+.finops-showcase-head h3 {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.25;
+  color: #fff;
+}
+.finops-lead {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--mut);
+  max-width: 780px;
+}
+.finops-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.finops-hl {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.finops-hl strong {
+  display: block;
+  font-size: 14px;
+  color: #f8fafc;
+  margin-bottom: 4px;
+}
+.finops-hl span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--mut);
+}
+.finops-shot {
+  max-width: 100%;
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .cockpit-finops-showcase {
+    padding: 20px 16px;
+  }
+}

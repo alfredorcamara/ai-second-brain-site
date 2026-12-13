@@ -364,9 +364,10 @@
           height="520" loading="lazy"><img class="diag" data-d="ciclo" src="assets/diagrams/session-lifecycle-loop.svg"
           alt="Diagrama: ciclo de vida da sessão com zero amnésia" width="920" height="520" loading="lazy"></div>
       <div class="diag-caps rv">
-        <p class="diag-cap on" data-d="hub">Um hub central guarda governança, regras e memória. Cada repositório
-          satélite (API, app web, mobile) mantém o código, o CI/CD e o Docker, e se conecta ao cérebro sem duplicar
-          arquivos.</p>
+        <p class="diag-cap on" data-d="hub">Os arquivos <code>.md</code> de memória de cada projeto continuam
+          versionados no próprio repositório Git (Azure DevOps, GitHub ou GitLab), junto com o código e os Pull
+          Requests. O Hub central guarda regras e skills globais e se conecta via atalho de pasta (junção NTFS ou
+          symlink), sem duplicar arquivos.</p>
         <p class="diag-cap" data-d="rota">Antes de gastar tokens, o portão de decisão pergunta: a tarefa é
           determinística e sem ambiguidade semântica? Se sim, código ou regras resolvem com latência zero. Só o restante
           vai para um modelo de IA.</p>
@@ -583,22 +584,21 @@
         </div>
       </div>
       <div class="resil rv">
-        <h3>Feito para não quebrar</h3>
+        <h3>Feito para não quebrar (v1.6.1 · ADR-G014)</h3>
         <ul>
-          <li><b>Alimentado pelo AI Gateway Central:</b> opera com o provedor e modelo ativos configurados para o
-            projeto, com auto-descoberta dinâmica de modelos.</li>
-          <li><b>Prompt Vivo Cirúrgico com JEV:</b> motor de decisão local sem poluição cruzada de contratos, detecção
-            de ambiguidade com chips em 1 clique e botão Desfazer.</li>
-          <li><b>Recuperação inteligente de rate limit:</b> lê o tempo de espera informado pelo provedor e retenta
-            automaticamente com margem de segurança.</li>
-          <li><b>Cadência preventiva controlada</b> entre arquivos, para não esgotar o limite de tokens por minuto da
-            sua chave.</li>
-          <li><b>Retomada automática:</b> reconhece arquivos já gerados e não gasta tokens refazendo.</li>
-          <li><b>Progresso em tempo real</b> (SSE) na interface durante toda a pesquisa.</li>
-          <li><b>Fallback entre modelos</b> com retentativas exponenciais; decisões determinísticas seguem 100% locais.
-          </li>
+          <li><b>Relógio Orbital com Auto-Retomada (ADR-G014):</b> o motor determinístico JEV (<code>AiErrorDecisionProvider</code>, 0ms) classifica erros de API (TPM, 429, 5xx, rede), dispara contagem regressiva calibrada e retoma sozinho — com botões <b>Tentar Agora</b> e <b>Pausar</b> sempre sob seu controle.</li>
+          <li><b>Budget por progresso &amp; autolimpeza:</b> o limite de 3 retentativas zera (<code>0/3</code>) a cada novo arquivo salvo no disco, e o alerta vermelho no topo do Cockpit se limpa automaticamente assim que a síntese se recupera.</li>
+          <li><b>Alimentado pelo AI Gateway Central:</b> opera com o provedor e modelo ativos configurados para o projeto, com auto-descoberta dinâmica de modelos.</li>
+          <li><b>Prompt Vivo Cirúrgico com JEV:</b> motor de decisão local sem poluição cruzada de contratos, detecção de ambiguidade com chips em 1 clique e botão Desfazer.</li>
+          <li><b>Retomada idempotente &amp; SSE em tempo real:</b> reconhece arquivos já gerados no disco (sem gastar tokens duas vezes) e transmite o progresso ao vivo na interface.</li>
         </ul>
       </div>
+      <figure class="landing-shot rv">
+        <img src="assets/blog/research-lab-step3-pt.webp"
+          alt="Research Lab em execução no Cockpit v1.6.1 mostrando síntese em tempo real e resumo dos arquivos gerados"
+          loading="lazy" decoding="async">
+        <figcaption><strong>Research Lab no Cockpit v1.6.1:</strong> síntese autônoma em tempo real com reaproveitamento de arquivos em disco e proteção contra rate-limit pelo Relógio Orbital (ADR-G014).</figcaption>
+      </figure>
     </section>
     <section class="sec" id="projeto">
       <div class="sec-badge rv">Quickstart Studio</div>
@@ -803,7 +803,7 @@
             </div>
           </div>
           <div class="card-video-body">
-            <p>O motor de decisão local `RulesDecisionProvider` (0ms / custo zero) classifica tarefas e ambiguidades
+            <p>O motor de decisão local <code>RulesDecisionProvider</code> (0ms / custo zero) classifica tarefas e ambiguidades
               antes de chamar LLMs, economizando milhares de tokens.</p>
             <div class="card-more-btn"><span>Ver arquitetura detalhada</span> <i>↗</i></div>
           </div>
@@ -970,6 +970,28 @@
         </div>
       </div>
 
+      <div class="cockpit-finops-showcase rv">
+        <div class="finops-showcase-head">
+          <div class="finops-pill">
+            <span class="catalog-pulse-dot"></span>
+            <span>✦ COCKPIT v1.6.1 · FINOPS &amp; PORTFÓLIO</span>
+          </div>
+          <h3>💚 Economia de IA (100% Local), Portfólio ⊞ Cards ⇄ ☰ Lista e Interface Bilíngue</h3>
+          <p class="finops-lead">Veja em números reais quantos tokens o seu Segundo Cérebro está poupando — direto na sua máquina, sem enviar prompts para a nuvem e sem exigir Admin Key.</p>
+          <div class="finops-highlights">
+            <div class="finops-hl"><strong>💚 Economia de IA (FinOps Local)</strong><span>Mede tokens consumidos vs. economizados por cache persistente, reaproveitamento no Research Lab e decisões JEV em 0ms.</span></div>
+            <div class="finops-hl"><strong>⊞ Cards ⇄ ☰ Lista no Portfólio</strong><span>Alterne entre visualização rica em cards ou lista compacta conforme o número de repositórios conectados cresce.</span></div>
+            <div class="finops-hl"><strong>🌐 Cockpit 100% Bilíngue (PT ⇄ EN)</strong><span>Interface, modais e documentação interna traduzidos em tempo real em um clique, sem reiniciar o servidor.</span></div>
+          </div>
+        </div>
+        <figure class="landing-shot finops-shot">
+          <img src="assets/blog/cockpit-economia-ia-pt.webp"
+            alt="Painel Economia e Consumo de IA (FinOps local) no Cockpit v1.6.1 exibindo tokens consumidos, economizados e taxa de eficiência"
+            loading="lazy" decoding="async">
+          <figcaption><strong>Cockpit v1.6.1 — 💚 Economia &amp; Consumo de IA:</strong> telemetria BYOK 100% local comprovando a economia real de tokens e a eficiência do motor determinístico.</figcaption>
+        </figure>
+      </div>
+
       <div class="stats rv">
         <div class="stat-item"><strong data-n="docs">0</strong><span>documentos no exemplo</span></div>
         <div class="stat-sep"></div>
@@ -1056,8 +1078,7 @@
             e roda o <code>llama-3.3-70b-versatile</code> a mais de 300 tokens por segundo, gerando dossiês e pesquisas
             completas em instantes.<br>
             • <strong>Google Gemini (Recomendado para janelas longas de contexto):</strong> O Google AI Studio
-            disponibiliza cota gratuita generosa para o <code>gemini-2.5-flash</code> e <code>gemini-1.5-flash</code>
-            sem burocracia de cartão.<br>
+            disponibiliza cota gratuita generosa para o <code>gemini-2.5-flash</code> sem burocracia de cartão.<br>
             • <strong>Ollama Local (100% Offline &amp; Custo Zero Vitalício):</strong> Roda localmente no hardware da
             sua máquina (com modelos como <code>qwen2.5-coder</code> ou <code>llama3.2</code>), garantindo privacidade
             total sem consumir internet ou gerar qualquer cobrança.
@@ -1084,8 +1105,9 @@
         </details>
         <details class="rv">
           <summary>Como os projetos são vinculados sem duplicar arquivos?</summary>
-          <p>No Windows, o AI Second Brain usa junções NTFS (Junctions) ou symlinks de diretório. Os arquivos permanecem
-            nos repositórios originais; só o espelho de governança é conectado ao cérebro.</p>
+          <p>O AI Second Brain usa um atalho de pasta (junção NTFS no Windows ou symlink no Linux/macOS). Seu código e os
+            arquivos <code>.md</code> de memória continuam morando e sendo versionados no próprio repositório Git do
+            projeto (Azure DevOps, GitHub ou GitLab), passando nos mesmos Pull Requests sem duplicar nada.</p>
         </details>
         <details class="rv">
           <summary>A memória do framework se mistura com a memória dos meus projetos?</summary>
@@ -1128,8 +1150,16 @@
         </details>
         <details class="rv">
           <summary>O que acontece se um provedor de IA oscilar ou ficar indisponível?</summary>
-          <p>O AI Gateway tem fallback entre modelos, retentativas automáticas e suporte a provedores locais. Tarefas
-            determinísticas e decisões do portão de IA continuam funcionando com 100% de disponibilidade local.</p>
+          <p>O motor determinístico JEV (<code>AiErrorDecisionProvider</code>, 0ms) classifica a falha instantaneamente: em
+            erros transitórios (TPM, 429, 5xx ou rede), o <b>Relógio Orbital (ADR-G014)</b> inicia uma contagem regressiva
+            calibrada e retoma automaticamente, zerando o budget (<code>0/3</code>) a cada novo arquivo salvo — sempre com
+            botões <b>Tentar Agora</b> e <b>Pausar</b>. Decisões determinísticas locais seguem com 100% de disponibilidade.</p>
+        </details>
+        <details class="rv">
+          <summary>Como funciona o painel 💚 Economia de IA (FinOps local)?</summary>
+          <p>Disponível a partir da v1.6+, o painel mede 100% localmente quantos tokens foram consumidos versus economizados
+            graças ao cache persistente em disco, ao reaproveitamento de arquivos no Research Lab e às decisões JEV em 0ms.
+            Nenhum prompt é gravado, nenhuma Admin Key é exigida e nenhuma telemetria sai da sua máquina.</p>
         </details>
         <details class="rv">
           <summary>Onde ficam os backups e dossiês de governança?</summary>

@@ -22,6 +22,7 @@
         else if (orig.has(n)) { n.nodeValue = orig.get(n); orig.delete(n); }
     }
     const DIAG_RE = /^(.*assets\/diagrams\/(?:hub-satellites-architecture|ai-decision-routing|research-two-layers|session-lifecycle-loop))(-eng)?(\.svg(?:\?.*)?)$/i;
+    const BLOG_SHOT_RE = /^(.*assets\/blog\/.+)-(pt|en)(\.webp(?:\?.*)?)$/i;
     function walk(el, en) {
         if (SKIP.has(el.tagName.toUpperCase()) || el.hasAttribute('data-no-i18n')) return;
         if (el.tagName.toUpperCase() === 'IMG' && el.hasAttribute('src')) {
@@ -29,6 +30,12 @@
             if (m) {
                 if (en && !m[2]) { el.setAttribute('data-o-src', s); el.setAttribute('src', `${m[1]}-eng${m[3]}`); }
                 else if (!en) { if (el.hasAttribute('data-o-src')) { el.setAttribute('src', el.getAttribute('data-o-src')); el.removeAttribute('data-o-src'); } else if (m[2]) el.setAttribute('src', `${m[1]}${m[3]}`); }
+            } else {
+                const sm = s.match(BLOG_SHOT_RE);
+                if (sm) {
+                    if (en && sm[2].toLowerCase() === 'pt') { el.setAttribute('data-o-src', s); el.setAttribute('src', `${sm[1]}-en${sm[3]}`); }
+                    else if (!en) { if (el.hasAttribute('data-o-src')) { el.setAttribute('src', el.getAttribute('data-o-src')); el.removeAttribute('data-o-src'); } else if (sm[2].toLowerCase() === 'en') el.setAttribute('src', `${sm[1]}-pt${sm[3]}`); }
+                }
             }
         }
         for (const a of ['title', 'aria-label', 'alt', 'placeholder']) if (el.hasAttribute(a)) {
