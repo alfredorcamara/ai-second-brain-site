@@ -97,6 +97,47 @@
       box-shadow: 0 6px 20px rgba(232, 184, 75, 0.35);
     }
 
+    /* ── Sumário Rápido Clicável (.toc-nav) ── */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 18px 0 28px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(13, 20, 38, 0.78);
+      border: 1px solid var(--line);
+      font-family: var(--font-sans);
+    }
+
+    .toc-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-right: 4px;
+    }
+
+    .toc-nav a {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .toc-nav a:hover {
+      border-color: var(--gold);
+      background: rgba(232, 184, 75, 0.14);
+      color: #fff;
+    }
+
     /* ── Tipografia e Parágrafos do Artigo ── */
     .article-body {
       font-family: var(--font-serif);
@@ -753,13 +794,55 @@ body.vid-modal-open .article-page{z-index:auto !important}
     <div class="article-body" id="art">
       <p class="rv">Quantas vezes você precisou explicar a mesma arquitetura para o agente em um chat novo? O AI Second Brain nasceu desse atrito. Este artigo é a apresentação completa do projeto: o problema que ele ataca, a arquitetura, os contratos, a governança, o Cockpit com o grafo 3D, o Research Lab e como começar.</p>
       <figure class="ban rv">
-        <video autoplay loop muted playsinline preload="auto" poster="../../assets/cockpit/cockpit-grafo-3d-pt.webp" aria-label="Cockpit local do AI Second Brain rodando em localhost:3333 com o Grafo Neural 3D orbital" data-zoom>
+        <video autoplay loop muted playsinline preload="metadata" poster="../../assets/cockpit/cockpit-grafo-3d-pt.webp" aria-label="Cockpit local do AI Second Brain rodando em localhost:3333 com o Grafo Neural 3D orbital" data-zoom>
           <source src="../../assets/video/ai-second-brain-loop-pt.mp4" type="video/mp4">
         </video>
         <figcaption>Cockpit local em <code>http://localhost:3333</code>: projetos, regras, skills e decisões conectados no Grafo Neural 3D em tempo real (clique no vídeo para ampliar).</figcaption>
       </figure>
-      <h2 class="rv"><span class="n">01 · O PROBLEMA</span>Quatro dores de desenvolver com agentes de IA</h2>
-      <div class="grid"><div class="card rv"><b>Amnésia entre sessões</b><br>Cada chat novo começa do zero, e o desenvolvedor reexplica o contexto.</div><div class="card rv"><b>Prompts repetidos</b><br>Perda de produtividade e respostas inconsistentes entre desenvolvedores.</div><div class="card rv"><b>Alucinação arquitetural</b><br>A IA inventa bibliotecas, padrões e telas que não existem no projeto.</div><div class="card rv"><b>Decisões perdidas</b><br>O porquê das escolhas fica em chats efêmeros, e ninguém sabe justificar depois.</div></div>
+      <nav class="toc-nav rv" aria-label="Sumário rápido do artigo">
+        <span class="toc-label">Navegue:</span>
+        <a href="#sec-problema">01 Problema</a>
+        <a href="#sec-arquitetura">03 Arquitetura</a>
+        <a href="#sec-pontes">06 Pontes</a>
+        <a href="#sec-cockpit">07 Cockpit &amp; Economia</a>
+        <a href="#sec-research-lab">08 Research Lab</a>
+        <a href="#sec-comecar">09 Como começar</a>
+        <a href="#sec-limites">11 Limites</a>
+      </nav>
+      <h2 id="sec-problema" class="rv"><span class="n">01 · O PROBLEMA</span>Quatro dores de desenvolver com agentes de IA</h2>
+      <div class="cmp-wrap rv">
+        <table class="cmp-tbl">
+          <thead>
+            <tr>
+              <th>Dor no dia a dia</th>
+              <th>O que acontece na prática</th>
+              <th class="hl">Como o AI Second Brain resolve</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>🧠 Amnésia entre sessões</strong></td>
+              <td>Cada chat novo começa do zero, e o desenvolvedor reexplica o contexto.</td>
+              <td class="hl"><code>CURRENT_STATE.md</code> e <code>MEMORY/sessions/</code> lidos no início da sessão · <a class="deep-link" href="seu-agente-de-ia-tem-amnesia.html" target="_blank" rel="noopener">Saiba mais ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>🔁 Prompts repetidos</strong></td>
+              <td>Perda de produtividade e respostas inconsistentes entre desenvolvedores.</td>
+              <td class="hl">7 pontes sincronizadas + <strong>Prompt Bootstrap</strong> em 1 clique · <a class="deep-link" href="#sec-pontes">Ver as 7 pontes ↓</a></td>
+            </tr>
+            <tr>
+              <td><strong>⚠️ Alucinação arquitetural</strong></td>
+              <td>A IA inventa bibliotecas, padrões e telas que não existem no projeto.</td>
+              <td class="hl">Regra de <strong>Zero Fabricação</strong> + <code>PROJECT.md</code> e <code>ARCHITECTURE.md</code> · <a class="deep-link" href="#sec-contratos">Ver contratos ↓</a></td>
+            </tr>
+            <tr>
+              <td><strong>📌 Decisões perdidas</strong></td>
+              <td>O porquê das escolhas fica em chats efêmeros, e ninguém sabe justificar depois.</td>
+              <td class="hl"><strong>ADRs imutáveis</strong> em <code>DECISIONS/</code> citados pelo agente e no Grafo 3D · <a class="deep-link" href="adrs-para-agentes-de-ia.html" target="_blank" rel="noopener">Guia de ADRs ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div class="chats">
         <div class="chat bad rv">
           <h4>Sem AI Second Brain</h4>
@@ -792,11 +875,11 @@ body.vid-modal-open .article-page{z-index:auto !important}
           </tbody>
         </table>
       </div>
-      <h2 class="rv"><span class="n">03 · ARQUITETURA</span>Hub central e repositórios satélites</h2>
+      <h2 id="sec-arquitetura" class="rv"><span class="n">03 · ARQUITETURA</span>Hub central e repositórios satélites</h2>
       <div class="dg rv"><svg viewBox="0 0 760 260" role="img" aria-label="Hub central e repositórios satélites"><rect class="h" x="10" y="20" width="250" height="220" rx="14"/><text x="135" y="52" text-anchor="middle">Hub central</text><text class="s" x="135" y="78" text-anchor="middle">Regras absolutas</text><text class="s" x="135" y="104" text-anchor="middle">Skills e fluxos</text><text class="s" x="135" y="130" text-anchor="middle">Conhecimento</text><text class="s" x="135" y="156" text-anchor="middle">Memória global</text><text class="s" x="135" y="182" text-anchor="middle">Contratos por projeto</text><text class="s" x="135" y="208" text-anchor="middle">Cockpit Web</text><path class="fl" d="M260 130 L300 130"/><rect class="b ok" x="300" y="95" width="160" height="70" rx="12"/><text x="380" y="125" text-anchor="middle">Ponte</text><text class="s" x="380" y="146" text-anchor="middle">instruções do repositório</text><path class="fl" d="M460 130 L500 58"/><rect class="b" x="500" y="30" width="250" height="56" rx="10"/><text x="625" y="64" text-anchor="middle">API / Backend</text><path class="fl" d="M460 130 L500 130"/><rect class="b" x="500" y="102" width="250" height="56" rx="10"/><text x="625" y="136" text-anchor="middle">App Web / Mobile</text><path class="fl" d="M460 130 L500 202"/><rect class="b" x="500" y="174" width="250" height="56" rx="10"/><text x="625" y="208" text-anchor="middle">Seu projeto</text></svg></div>
       <p class="rv">O código fica no repositório do projeto. O conhecimento e a memória ficam no hub. Os dois se conectam por uma ponte: o arquivo de instruções que cada ferramenta de IA já lê. A estrutura do hub:</p>
       <div class="code rv"><span class="adr-line" style="--i:0">AI_SECOND_BRAIN/</span><span class="adr-line" style="--i:1">├── AGENTS.md · GEMINI.md · CLAUDE.md · .cursorrules · .windsurfrules · .clinerules</span><span class="adr-line" style="--i:2">├── .github/copilot-instructions.md   # ponte do Copilot</span><span class="adr-line" style="--i:3">├── .agents/rules · skills            # governança ativa</span><span class="adr-line" style="--i:4">├── knowledge/                        # conhecimento perene</span><span class="adr-line" style="--i:5">├── projects/&lt;seu-projeto&gt;/           # contratos vivos</span><span class="adr-line" style="--i:6">└── memory/ · decisions/              # memória e decisões globais</span></div>
-      <h2 class="rv"><span class="n">04 · OS CONTRATOS VIVOS</span>Cinco arquivos que são a memória do projeto</h2>
+      <h2 id="sec-contratos" class="rv"><span class="n">04 · OS CONTRATOS VIVOS</span>Cinco arquivos que são a memória do projeto</h2>
       <div class="grid"><div class="card rv"><b>PROJECT.md</b><br>O que é o projeto e qual a stack oficial? Atualize ao mudar escopo ou stack.</div><div class="card rv"><b>ARCHITECTURE.md</b><br>Como está desenhado? Atualize ao mudar componentes, dados ou integrações.</div><div class="card rv"><b>CURRENT_STATE.md</b><br>Onde estamos e o que vem agora? Atualize ao fim de toda sessão relevante.</div><div class="card rv"><b>DECISIONS/ADR-NNNN-*.md</b><br>Por que escolhemos X e não Y? Atualize a cada decisão técnica relevante.</div><div class="card rv"><b>LESSONS_LEARNED.md</b><br>Que erros não podemos repetir? Atualize ao resolver um bug ou incidente instrutivo.</div></div>
       <p class="rv">A regra de ouro do projeto: decisão tomada e não registrada é decisão perdida. Os ADRs são imutáveis, e para mudar uma decisão você cria um novo ADR que substitui o anterior (veja o guia prático em <a class="deep-link" href="adrs-para-agentes-de-ia.html">ADRs para agentes de IA →</a>). Além desses cinco, o histórico de sessões fica em <code>MEMORY/sessions/</code> e as pesquisas em <code>RESEARCH/</code>. Na prática, um contrato é direto e legível em segundos — exemplo de um <code>CURRENT_STATE.md</code>:</p>
       <div class="code rv"><span class="adr-line" style="--i:0"># CURRENT_STATE — PayFlow_API</span><span class="adr-line" style="--i:1">## Em andamento</span><span class="adr-line" style="--i:2">- [x] Webhook de confirmação PIX com validação HMAC (ADR-002)</span><span class="adr-line" style="--i:3">- [ ] Endpoint de estorno idempotente via tabela outbox (ADR-003)</span><span class="adr-line" style="--i:4">## Restrições ativas</span><span class="adr-line" style="--i:5">- Banco oficial: PostgreSQL + Prisma (não introduzir ORM alternativo)</span><span class="adr-line" style="--i:6">- Auth: JWT stateless com refresh token em cookie httpOnly</span></div>
@@ -806,7 +889,7 @@ body.vid-modal-open .article-page{z-index:auto !important}
       <p class="rv">E os fluxos sob demanda, as skills, que o agente ativa conforme a tarefa:</p>
       <div class="chips rv"><span class="chip">project-onboarding</span><span class="chip">session-memory</span><span class="chip">new-feature</span><span class="chip">bug-investigation</span><span class="chip">architecture-review</span><span class="chip">database-review</span><span class="chip">ai-decision-gate</span><span class="chip">ai-integration</span><span class="chip">grill-with-docs</span></div>
       <p class="rv">Na segurança, o Session Capture nunca envia o conteúdo dos arquivos à IA. Ele usa apenas mensagens de commit, nomes de arquivos e o diffstat, e omite nomes de arquivos sensíveis, como <code>.env</code> e tokens.</p>
-      <h2 class="rv"><span class="n">06 · AS PONTES</span>Como cada ferramenta lê a memória</h2>
+      <h2 id="sec-pontes" class="rv"><span class="n">06 · AS PONTES</span>Como cada ferramenta lê a memória</h2>
       <p class="rv">Todas as sete pontes são geradas por um único motor (<code>scripts/bridge-templates.js</code>) e compartilham o mesmo corpo de regras. Só muda o título da ferramenta. Por design, a ponte é apenas um roteador e uma constituição de regras: ela não guarda cópia da stack nem do estado do projeto. Isso evita que fique desatualizada e obriga o agente a ler os contratos reais. O caminho, no caso do Copilot:</p>
       <div class="adr-flow rv"><span class="chip" style="--i:0">Você faz uma pergunta no chat</span><span class="ar">→</span><span class="chip" style="--i:1">O Copilot carrega a ponte do repositório</span><span class="ar">→</span><span class="chip" style="--i:2">A ponte manda consultar estado, decisões e lições</span><span class="ar">→</span><span class="chip" style="--i:3">Contexto real do projeto</span><span class="ar">→</span><span class="chip" style="--i:4">Resposta alinhada à arquitetura</span><span class="ar">→</span><span class="chip" style="--i:5">Você atualiza a memória ao fim</span></div>
       <div class="bds rv"><span class="bd" style="--i:0;--c:#111"><span class="l">GitHub Copilot</span><span class="v">.github/copilot-instructions.md</span></span><span class="bd" style="--i:1;--c:#000"><span class="l">Cursor</span><span class="v">.cursorrules</span></span><span class="bd" style="--i:2;--c:#d97706"><span class="l">Claude Code</span><span class="v">CLAUDE.md</span></span><span class="bd" style="--i:3;--c:#3b82f6"><span class="l">Google Antigravity</span><span class="v">GEMINI.md</span></span><span class="bd" style="--i:4;--c:#0ea5c6"><span class="l">Windsurf</span><span class="v">.windsurfrules</span></span><span class="bd" style="--i:5;--c:#6d28d9"><span class="l">Cline / Roo Code</span><span class="v">.clinerules</span></span><span class="bd" style="--i:6;--c:#047857"><span class="l">Universal (Codex, Aider, Zed)</span><span class="v">AGENTS.md</span></span></div>
@@ -815,7 +898,7 @@ body.vid-modal-open .article-page{z-index:auto !important}
         <img src="../../assets/cockpit/cockpit-pontes-ides-pt.webp" alt="Painel Pontes de IA para IDEs no Cockpit local do AI Second Brain" width="3840" height="2738" loading="lazy" decoding="async" data-zoom>
         <figcaption>Seção <b>Pontes de IA para IDEs</b> no workspace do projeto: gere, edite ou remova <code>GEMINI.md</code>, <code>.cursorrules</code>, <code>CLAUDE.md</code>, <code>copilot-instructions.md</code> e demais pontes em um clique.</figcaption>
       </figure>
-      <h2 class="rv"><span class="n">07 · O COCKPIT E O GRAFO 3D</span>O portal local que mostra o cérebro funcionando</h2>
+      <h2 id="sec-cockpit" class="rv"><span class="n">07 · O COCKPIT E O GRAFO 3D</span>O portal local que mostra o cérebro funcionando</h2>
       <figure class="media-video-box rv">
         <div class="media-video-head">
           <span class="media-video-badge">▶ Demonstração em Vídeo</span>
@@ -826,7 +909,11 @@ body.vid-modal-open .article-page{z-index:auto !important}
         </video>
         <figcaption>Navegação real pelo Cockpit local: pulso sináptico no Grafo Neural 3D, gerenciamento de pontes no projeto, aba Research Lab e busca inteligente com <code>Ctrl+K</code>.</figcaption>
       </figure>
-      <div class="grid"><div class="card rv"><b>Grafo Neural 3D</b><br>Regras, skills, decisões e projetos em um grafo orbital: cada projeto é uma estrela, e seus arquivos e laboratórios de pesquisa são satélites ao redor.</div><div class="card rv"><b>Pergunte ao Cérebro</b><br><code>Ctrl+K</code>: resposta sintetizada pela IA, com citação de ADRs e lições. A busca rápida fica em <code>/</code>.</div><div class="card rv"><b>Quickstart Studio</b><br>Cria um projeto no modo Express ou Assistido com IA, com sabatina técnica sobre a sua stack.</div><div class="card rv"><b>Session Capture</b><br>Gera um rascunho de memória a partir dos commits reais do Git. Você revisa e aprova a gravação.</div><div class="card rv"><b>Prompt Bootstrap</b><br>Texto pronto para iniciar um chat já contextualizado.</div><div class="card rv"><b>AI Gateway (BYOK)</b><br>Sete provedores, incluindo Gemini, OpenAI, Anthropic, Groq, OpenRouter, DeepSeek e Ollama local. A chave fica no <code>.env</code> da sua máquina.</div></div>
+      <div class="grid"><div class="card rv"><b>Grafo Neural 3D</b><br>Regras, skills, decisões e projetos em um grafo orbital: cada projeto é uma estrela, e seus arquivos e laboratórios de pesquisa são satélites ao redor.</div><div class="card rv"><b>Pergunte ao Cérebro</b><br><code>Ctrl+K</code>: resposta sintetizada pela IA, com citação de ADRs e lições. A busca rápida fica em <code>/</code>.</div><div class="card rv"><b>Economia &amp; Consumo de IA (FinOps)</b><br>Ledger 100% local (sem Admin Key e sem gravar prompts) com selos <em>Medido vs. Estimado</em>, cache persistente em disco, orçamento mensal, <code>USD ⇄ BRL</code> e exportação CSV.</div><div class="card rv"><b>Quickstart Studio</b><br>Cria um projeto no modo Express (50ms) ou Assistido com IA, com sabatina técnica sobre a sua stack.</div><div class="card rv"><b>Session Capture</b><br>Gera um rascunho de memória a partir dos commits reais do Git. Você revisa e aprova a gravação.</div><div class="card rv"><b>AI Gateway (BYOK) &amp; Triagem JEV</b><br>Provedores nativos (Gemini, Groq, OpenAI, Anthropic, OpenRouter e Ollama local) + endpoints customizados, com chave no <code>.env</code> e diagnóstico determinístico de erros em 0ms.</div><div class="card rv"><b>Motor Bilíngue &amp; Visão Limpa</b><br>Alternância instantânea <code>PT ⇄ EN</code> via cofre <code>.locales/</code> (ADR-G013) e dashboard com toggle <code>⊞ Cards ⇄ ☰ Lista</code> e topbar compacta.</div><div class="card rv"><b>Prompt Bootstrap</b><br>Texto pronto em 1 clique para iniciar qualquer chat já contextualizado com os contratos reais.</div></div>
+      <figure class="ban rv">
+        <img src="../../assets/blog/cockpit-economia-ia-pt.webp" alt="Painel Economia e Consumo de IA (FinOps local) no Cockpit v1.6 mostrando tokens consumidos, economizados e eficiência do cérebro" width="1320" height="820" loading="lazy" decoding="async" data-zoom>
+        <figcaption><strong>Economia &amp; Consumo de IA (v1.6+):</strong> telemetria BYOK 100% local separando economia <em>Medida</em> (cache persistente e reaproveitamento no Research Lab) de <em>Estimada</em> (JEV em 0ms), com taxa de eficiência do cérebro em tempo real (clique para ampliar).</figcaption>
+      </figure>
       <div class="shot-grid rv">
         <figure class="shot-card">
           <img src="../../assets/cockpit/cockpit-ask-brain-pt.webp" alt="Modal Pergunte ao Cérebro (Ctrl+K) no Cockpit local" width="1440" height="900" loading="lazy" decoding="async" data-zoom>
@@ -839,14 +926,20 @@ body.vid-modal-open .article-page{z-index:auto !important}
       </div>
       <p class="rv">Na busca, os documentos de governança pesam mais no ranking (inspirado em BM25/TF-IDF), e a síntese prioriza de 5 a 7 documentos, com expansão de até 12 fontes:</p>
       <div class="bars rv"><div class="bar"><span>ADRs</span><i style="--v:2.4"></i><span>2,4x</span></div><div class="bar"><span>Estado atual</span><i style="--v:2.2"></i><span>2,2x</span></div><div class="bar"><span>Contratos</span><i style="--v:2.0"></i><span>2,0x</span></div><div class="bar"><span>Regras</span><i style="--v:1.8"></i><span>1,8x</span></div></div>
-      <h2 class="rv"><span class="n">08 · RESEARCH LAB</span>Pesquisa técnica em duas camadas</h2>
+      <h2 id="sec-research-lab" class="rv"><span class="n">08 · RESEARCH LAB</span>Pesquisa técnica em duas camadas com auto-retomada</h2>
       <div class="grid"><div class="card rv"><b>Conhecimento</b><br><code>RESEARCH/&lt;tema&gt;/knowledge/</code>: conceitos, estado da arte e referências.</div><div class="card rv"><b>Acionável</b><br><code>RESEARCH/&lt;tema&gt;/actionable/</code>: como aplicar na stack real, com especificações, schemas e regras.</div></div>
-      <p class="rv">A definição da pesquisa é um Prompt Vivo: pode ser reescrita e melhorada com IA, e cada versão fica registrada no <code>_meta.json</code>. O motor decompõe o tema em subtópicos, sintetiza os artigos em Markdown, retoma de onde parou e consolida tudo em um <code>OVERVIEW.md</code> (aprofunde em <a class="deep-link" href="research-lab-documentacao-tecnica.html">Research Lab: documentação técnica →</a> e <a class="deep-link" href="conhecimento-e-acao-duas-camadas.html">Conhecimento e ação em duas camadas →</a>).</p>
-      <figure class="ban rv">
-        <img src="../../assets/cockpit/cockpit-research-lab-pt.webp" alt="Tela do Laboratório de Pesquisa Autônoma (Research Lab) no Cockpit local" width="1440" height="900" loading="lazy" decoding="async" data-zoom>
-        <figcaption>Aba <b>Research Lab</b> no Cockpit: mostra pesquisas ativas, documentos gerados em <code>knowledge/</code>, especificações em <code>actionable/</code> e o provedor conectado no AI Gateway.</figcaption>
-      </figure>
-      <h2 class="rv"><span class="n">09 · COMO COMEÇAR</span>Do clone ao Cockpit em poucos minutos</h2>
+      <p class="rv">A definição da pesquisa é um Prompt Vivo: pode ser reescrita e melhorada com IA, e cada versão fica registrada no <code>_meta.json</code>. O motor decompõe o tema em subtópicos, sintetiza os artigos em Markdown 100% bilíngue (<code>PT ⇄ EN</code>) e consolida tudo em um <code>OVERVIEW.md</code>. Desde as versões <strong>v1.5.9 / v1.6.1</strong>, o motor conta ainda com <strong>auto-ajuste de <code>max_tokens</code></strong> em limites OTPM gratuitos, triagem de erros em 0ms (Motor JEV) e um <strong>Relógio Orbital com auto-retomada e budget baseado em progresso (ADR-G014)</strong> — que aguarda automaticamente janelas de TPM, retoma do próximo arquivo com 0 tokens desperdiçados e limpa o alerta do topo ao recuperar (aprofunde em <a class="deep-link" href="research-lab-documentacao-tecnica.html">Research Lab: documentação técnica →</a>, <a class="deep-link" href="pesquisa-com-ia-que-retoma-de-onde-parou.html">Pesquisa que retoma de onde parou →</a> e <a class="deep-link" href="conhecimento-e-acao-duas-camadas.html">Conhecimento e ação em duas camadas →</a>).</p>
+      <div class="shot-grid rv">
+        <figure class="shot-card">
+          <img src="../../assets/cockpit/cockpit-research-lab-pt.webp" alt="Tela do Laboratório de Pesquisa Autônoma (Research Lab) no Cockpit local" width="1440" height="900" loading="lazy" decoding="async" data-zoom>
+          <figcaption><strong>Workspace do Research Lab:</strong> pesquisas ativas, documentos em <code>knowledge/</code>, especificações em <code>actionable/</code> e status do provedor no AI Gateway.</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="../../assets/blog/research-lab-step3-pt.webp" alt="Síntese em Tempo Real no Cockpit v1.6.1 com o Relógio Orbital programando auto-retomada após limite de TPM" width="1280" height="860" loading="lazy" decoding="async" data-zoom>
+          <figcaption><strong>Relógio Orbital &amp; Auto-Retomada (v1.6.1 · ADR-G014):</strong> em limites temporários de TPM, o cronômetro aguarda e retoma sozinho preservando os arquivos já gerados.</figcaption>
+        </figure>
+      </div>
+      <h2 id="sec-comecar" class="rv"><span class="n">09 · COMO COMEÇAR</span>Do clone ao Cockpit em poucos minutos</h2>
       <div class="code rv"><span class="adr-line" style="--i:0">git clone https://github.com/alfredorcamara/ai-second-brain.git</span><span class="adr-line" style="--i:1">cd ai-second-brain</span><span class="adr-line" style="--i:2">copy .env.example .env     # Windows  (Linux/Mac: cp .env.example .env)</span><span class="adr-line" style="--i:3">npm run doctor             # valida a instalação</span><span class="adr-line" style="--i:4">npm start                  # abre o Cockpit em http://localhost:3333</span></div>
       <p class="rv">São necessários Node.js 18 ou superior (validado com v22) e Git. Uma chave de IA é opcional, e só é preciso para os recursos assistidos. O <code>.env</code> guarda as chaves e nunca deve ser versionado. Depois de abrir <code>http://localhost:3333</code>, você pode criar ou conectar projetos <b>diretamente pelo portal local com o Quickstart Studio</b> — sem precisar memorizar comandos de terminal:</p>
       <figure class="media-video-box rv">
@@ -877,7 +970,7 @@ body.vid-modal-open .article-page{z-index:auto !important}
       <ul class="ck rv"><li>Escolheu uma tecnologia, padrão ou abordagem: novo ADR em <code>DECISIONS/</code>.</li><li>Resolveu um bug difícil: <code>LESSONS_LEARNED.md</code>.</li><li>Concluiu ou bloqueou uma tarefa: <code>CURRENT_STATE.md</code>.</li><li>Mudou um componente, tabela ou integração: <code>ARCHITECTURE.md</code>.</li><li>Mudou escopo ou stack: <code>PROJECT.md</code>.</li></ul>
       <p class="rv">O prompt de abertura de sessão sugerido no treinamento do projeto:</p>
       <div class="code rv"><span class="adr-line" style="--i:0">Leia CURRENT_STATE.md, as últimas sessões em MEMORY/sessions e LESSONS_LEARNED.md.</span><span class="adr-line" style="--i:1">Diga em 5 linhas onde paramos, o que está bloqueado e qual é a próxima tarefa.</span></div>
-      <h2 class="rv"><span class="n">11 · LIMITES HONESTOS</span>O que o projeto não faz por você</h2>
+      <h2 id="sec-limites" class="rv"><span class="n">11 · LIMITES HONESTOS</span>O que o projeto não faz por você</h2>
       <div class="grid"><div class="card rv"><b>A memória só vale se for atualizada</b><br>O método depende da rotina de fim de sessão. Sem ela, os contratos envelhecem (<a class="deep-link" href="document-rot-risco-segundo-cerebro.html">entenda o risco de document rot →</a>).</div><div class="card rv"><b>Revise o que a IA gera</b><br>Rascunhos de sessão, ADRs sugeridos e pesquisas são propostas. Nada é gravado sem a sua aprovação.</div><div class="card rv"><b>Sem ponte, a memória é ignorada</b><br>Se a ponte não existe ou os contratos estão fora do workspace, o agente não os lê. O Prompt Bootstrap ajuda nesse caso.</div><div class="card rv"><b>Recursos assistidos pedem uma chave</b><br>Busca com IA, Quickstart assistido e Research Lab usam o AI Gateway com a sua chave. O Ollama roda localmente.</div><div class="card rv"><b>Licença source-available</b><br>FSL-1.1-MIT (Functional Source License, source-available / fair-code): livre e gratuita para uso pessoal, pesquisa, estudo e uso produtivo interno. Para uso comercial concorrente ou parcerias, consulte o LICENSE e o CLA.</div></div>
       <div class="stats rv"><div><b data-n="7">0</b>pontes nativas</div><div><b data-n="5">0</b>contratos vivos</div><div><b data-n="7">0</b>provedores de IA</div><div><b data-n="0">0</b>dependências externas</div></div>
       <blockquote class="rv"><strong>Uma memória que o agente lê, o humano aprova e o Git versiona.</strong></blockquote>

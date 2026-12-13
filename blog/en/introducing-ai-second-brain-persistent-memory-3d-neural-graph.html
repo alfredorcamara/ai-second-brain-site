@@ -97,6 +97,47 @@
       box-shadow: 0 6px 20px rgba(232, 184, 75, 0.35);
     }
 
+    /* ── Quick Jump Table of Contents (.toc-nav) ── */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 18px 0 28px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(13, 20, 38, 0.78);
+      border: 1px solid var(--line);
+      font-family: var(--font-sans);
+    }
+
+    .toc-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-right: 4px;
+    }
+
+    .toc-nav a {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .toc-nav a:hover {
+      border-color: var(--gold);
+      background: rgba(232, 184, 75, 0.14);
+      color: #fff;
+    }
+
     /* ── Tipografia e Parágrafos do Artigo ── */
     .article-body {
       font-family: var(--font-serif);
@@ -753,13 +794,55 @@ body.vid-modal-open .article-page{z-index:auto !important}
     <div class="article-body" id="art">
       <p class="rv">How many times have you had to explain the same architecture to the agent in a new chat? AI Second Brain was born from that friction. This article is the complete introduction to the project: the problem it attacks, the architecture, the contracts, the governance, the Cockpit with the 3D graph, the Research Lab and how to get started.</p>
       <figure class="ban rv">
-        <video autoplay loop muted playsinline preload="auto" poster="../../assets/cockpit/cockpit-grafo-3d-en.webp" aria-label="AI Second Brain local Cockpit running at localhost:3333 with the orbital 3D Neural Graph" data-zoom>
+        <video autoplay loop muted playsinline preload="metadata" poster="../../assets/cockpit/cockpit-grafo-3d-en.webp" aria-label="AI Second Brain local Cockpit running at localhost:3333 with the orbital 3D Neural Graph" data-zoom>
           <source src="../../assets/video/ai-second-brain-loop-en.mp4" type="video/mp4">
         </video>
         <figcaption>Local Cockpit at <code>http://localhost:3333</code>: projects, rules, skills and decisions connected in the live 3D Neural Graph (click the video to expand).</figcaption>
       </figure>
-      <h2 class="rv"><span class="n">01 · THE PROBLEM</span>Four pains of developing with AI agents</h2>
-      <div class="grid"><div class="card rv"><b>Amnesia between sessions</b><br>Every new chat starts from zero, and the developer re-explains the context.</div><div class="card rv"><b>Repeated prompts</b><br>Lost productivity and inconsistent answers between developers.</div><div class="card rv"><b>Architectural hallucination</b><br>The AI invents libraries, patterns and screens that do not exist in the project.</div><div class="card rv"><b>Lost decisions</b><br>The why behind choices stays in ephemeral chats, and nobody can justify them later.</div></div>
+      <nav class="toc-nav rv" aria-label="Quick article jump links">
+        <span class="toc-label">Jump to:</span>
+        <a href="#sec-problem">01 Problem</a>
+        <a href="#sec-architecture">03 Architecture</a>
+        <a href="#sec-bridges">06 Bridges</a>
+        <a href="#sec-cockpit">07 Cockpit &amp; FinOps</a>
+        <a href="#sec-research-lab">08 Research Lab</a>
+        <a href="#sec-getting-started">09 Getting Started</a>
+        <a href="#sec-limits">11 Limits</a>
+      </nav>
+      <h2 id="sec-problem" class="rv"><span class="n">01 · THE PROBLEM</span>Four pains of developing with AI agents</h2>
+      <div class="cmp-wrap rv">
+        <table class="cmp-tbl">
+          <thead>
+            <tr>
+              <th>Daily pain point</th>
+              <th>What happens in practice</th>
+              <th class="hl">How AI Second Brain solves it</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>🧠 Amnesia between sessions</strong></td>
+              <td>Every new chat starts from zero, and the developer re-explains the context.</td>
+              <td class="hl"><code>CURRENT_STATE.md</code> and <code>MEMORY/sessions/</code> loaded at session start · <a class="deep-link" href="does-your-ai-agent-have-amnesia.html" target="_blank" rel="noopener">Learn more ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>🔁 Repeated prompts</strong></td>
+              <td>Lost productivity and inconsistent answers between developers.</td>
+              <td class="hl">7 synchronized bridges + one-click <strong>Prompt Bootstrap</strong> · <a class="deep-link" href="#sec-bridges">See the 7 bridges ↓</a></td>
+            </tr>
+            <tr>
+              <td><strong>⚠️ Architectural hallucination</strong></td>
+              <td>The AI invents libraries, patterns and screens that do not exist in the project.</td>
+              <td class="hl"><strong>Zero Fabrication</strong> rule + <code>PROJECT.md</code> and <code>ARCHITECTURE.md</code> · <a class="deep-link" href="#sec-contracts">See contracts ↓</a></td>
+            </tr>
+            <tr>
+              <td><strong>📌 Lost decisions</strong></td>
+              <td>The why behind choices stays in ephemeral chats, and nobody can justify them later.</td>
+              <td class="hl"><strong>Immutable ADRs</strong> in <code>DECISIONS/</code> cited by the agent and 3D Graph · <a class="deep-link" href="adrs-for-ai-agents.html" target="_blank" rel="noopener">ADRs guide ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <div class="chats">
         <div class="chat bad rv">
           <h4>Without AI Second Brain</h4>
@@ -792,11 +875,11 @@ body.vid-modal-open .article-page{z-index:auto !important}
           </tbody>
         </table>
       </div>
-      <h2 class="rv"><span class="n">03 · ARCHITECTURE</span>Central hub and satellite repositories</h2>
+      <h2 id="sec-architecture" class="rv"><span class="n">03 · ARCHITECTURE</span>Central hub and satellite repositories</h2>
       <div class="dg rv"><svg viewBox="0 0 760 260" role="img" aria-label="Central hub and satellite repositories"><rect class="h" x="10" y="20" width="250" height="220" rx="14"/><text x="135" y="52" text-anchor="middle">Central hub</text><text class="s" x="135" y="78" text-anchor="middle">Absolute rules</text><text class="s" x="135" y="104" text-anchor="middle">Skills and workflows</text><text class="s" x="135" y="130" text-anchor="middle">Knowledge</text><text class="s" x="135" y="156" text-anchor="middle">Global memory</text><text class="s" x="135" y="182" text-anchor="middle">Contracts per project</text><text class="s" x="135" y="208" text-anchor="middle">Web Cockpit</text><path class="fl" d="M260 130 L300 130"/><rect class="b ok" x="300" y="95" width="160" height="70" rx="12"/><text x="380" y="125" text-anchor="middle">Bridge</text><text class="s" x="380" y="146" text-anchor="middle">repository instructions</text><path class="fl" d="M460 130 L500 58"/><rect class="b" x="500" y="30" width="250" height="56" rx="10"/><text x="625" y="64" text-anchor="middle">API / Backend</text><path class="fl" d="M460 130 L500 130"/><rect class="b" x="500" y="102" width="250" height="56" rx="10"/><text x="625" y="136" text-anchor="middle">Web / Mobile app</text><path class="fl" d="M460 130 L500 202"/><rect class="b" x="500" y="174" width="250" height="56" rx="10"/><text x="625" y="208" text-anchor="middle">Your project</text></svg></div>
       <p class="rv">The code stays in the project repository. Knowledge and memory stay in the hub. The two connect through a bridge: the instructions file each AI tool already reads. The hub structure:</p>
       <div class="code rv"><span class="adr-line" style="--i:0">AI_SECOND_BRAIN/</span><span class="adr-line" style="--i:1">├── AGENTS.md · GEMINI.md · CLAUDE.md · .cursorrules · .windsurfrules · .clinerules</span><span class="adr-line" style="--i:2">├── .github/copilot-instructions.md   # Copilot bridge</span><span class="adr-line" style="--i:3">├── .agents/rules · skills            # active governance</span><span class="adr-line" style="--i:4">├── knowledge/                        # lasting knowledge</span><span class="adr-line" style="--i:5">├── projects/&lt;your-project&gt;/          # living contracts</span><span class="adr-line" style="--i:6">└── memory/ · decisions/              # global memory and decisions</span></div>
-      <h2 class="rv"><span class="n">04 · THE LIVING CONTRACTS</span>Five files that are the project memory</h2>
+      <h2 id="sec-contracts" class="rv"><span class="n">04 · THE LIVING CONTRACTS</span>Five files that are the project memory</h2>
       <div class="grid"><div class="card rv"><b>PROJECT.md</b><br>What is the project and what is the official stack? Update when scope or stack changes.</div><div class="card rv"><b>ARCHITECTURE.md</b><br>How is it designed? Update when components, data or integrations change.</div><div class="card rv"><b>CURRENT_STATE.md</b><br>Where are we and what comes next? Update at the end of every relevant session.</div><div class="card rv"><b>DECISIONS/ADR-NNNN-*.md</b><br>Why did we choose X and not Y? Update with every relevant technical decision.</div><div class="card rv"><b>LESSONS_LEARNED.md</b><br>Which mistakes can we not repeat? Update when you solve a bug or an instructive incident.</div></div>
       <p class="rv">The project golden rule: a decision made and not recorded is a decision lost. ADRs are immutable, and to change a decision you create a new ADR that supersedes the previous one (see the practical guide in <a class="deep-link" href="adrs-for-ai-agents.html">ADRs for AI agents →</a>). Beyond these five, session history lives in <code>MEMORY/sessions/</code> and research in <code>RESEARCH/</code>. In practice, a living contract is concise and readable in seconds — here is a real-world <code>CURRENT_STATE.md</code> example:</p>
       <div class="code rv"><span class="adr-line" style="--i:0"># CURRENT_STATE — PayFlow_API</span><span class="adr-line" style="--i:1">## In progress</span><span class="adr-line" style="--i:2">- [x] Instant payment webhook with HMAC validation (ADR-002)</span><span class="adr-line" style="--i:3">- [ ] Idempotent refund endpoint via outbox table (ADR-003)</span><span class="adr-line" style="--i:4">## Active constraints</span><span class="adr-line" style="--i:5">- Official database: PostgreSQL + Prisma (do not introduce another ORM)</span><span class="adr-line" style="--i:6">- Auth: stateless JWT with refresh token in httpOnly cookie</span></div>
@@ -806,7 +889,7 @@ body.vid-modal-open .article-page{z-index:auto !important}
       <p class="rv">And the on-demand workflows, the skills, which the agent activates according to the task:</p>
       <div class="chips rv"><span class="chip">project-onboarding</span><span class="chip">session-memory</span><span class="chip">new-feature</span><span class="chip">bug-investigation</span><span class="chip">architecture-review</span><span class="chip">database-review</span><span class="chip">ai-decision-gate</span><span class="chip">ai-integration</span><span class="chip">grill-with-docs</span></div>
       <p class="rv">On security, Session Capture never sends file contents to the AI. It uses only commit messages, file names and the diffstat, and omits sensitive file names, such as <code>.env</code> and tokens.</p>
-      <h2 class="rv"><span class="n">06 · THE BRIDGES</span>How each tool reads the memory</h2>
+      <h2 id="sec-bridges" class="rv"><span class="n">06 · THE BRIDGES</span>How each tool reads the memory</h2>
       <p class="rv">All seven bridges are generated by a single engine (<code>scripts/bridge-templates.js</code>) and share the same body of rules. Only the tool title changes. By design, the bridge is just a router and a constitution of rules: it does not keep a copy of the stack or of the project state. That keeps it from going stale and forces the agent to read the real contracts. The path, in the Copilot case:</p>
       <div class="adr-flow rv"><span class="chip" style="--i:0">You ask a question in the chat</span><span class="ar">→</span><span class="chip" style="--i:1">Copilot loads the repository bridge</span><span class="ar">→</span><span class="chip" style="--i:2">The bridge says to consult state, decisions and lessons</span><span class="ar">→</span><span class="chip" style="--i:3">Real project context</span><span class="ar">→</span><span class="chip" style="--i:4">Answer aligned with the architecture</span><span class="ar">→</span><span class="chip" style="--i:5">You update the memory at the end</span></div>
       <div class="bds rv"><span class="bd" style="--i:0;--c:#111"><span class="l">GitHub Copilot</span><span class="v">.github/copilot-instructions.md</span></span><span class="bd" style="--i:1;--c:#000"><span class="l">Cursor</span><span class="v">.cursorrules</span></span><span class="bd" style="--i:2;--c:#d97706"><span class="l">Claude Code</span><span class="v">CLAUDE.md</span></span><span class="bd" style="--i:3;--c:#3b82f6"><span class="l">Google Antigravity</span><span class="v">GEMINI.md</span></span><span class="bd" style="--i:4;--c:#0ea5c6"><span class="l">Windsurf</span><span class="v">.windsurfrules</span></span><span class="bd" style="--i:5;--c:#6d28d9"><span class="l">Cline / Roo Code</span><span class="v">.clinerules</span></span><span class="bd" style="--i:6;--c:#047857"><span class="l">Universal (Codex, Aider, Zed)</span><span class="v">AGENTS.md</span></span></div>
@@ -815,7 +898,7 @@ body.vid-modal-open .article-page{z-index:auto !important}
         <img src="../../assets/cockpit/cockpit-pontes-ides-en.webp?v=2" alt="AI Bridges for IDEs panel inside the local AI Second Brain Cockpit" width="3840" height="2880" loading="lazy" decoding="async" data-zoom>
         <figcaption><b>AI Bridges for IDEs</b> inside the project workspace: generate, edit or remove <code>GEMINI.md</code>, <code>.cursorrules</code>, <code>CLAUDE.md</code>, <code>copilot-instructions.md</code> and all other bridges in one click.</figcaption>
       </figure>
-      <h2 class="rv"><span class="n">07 · THE COCKPIT AND THE 3D GRAPH</span>The local portal that shows the brain at work</h2>
+      <h2 id="sec-cockpit" class="rv"><span class="n">07 · THE COCKPIT AND THE 3D GRAPH</span>The local portal that shows the brain at work</h2>
       <figure class="media-video-box rv">
         <div class="media-video-head">
           <span class="media-video-badge">▶ Video Walkthrough</span>
@@ -826,7 +909,11 @@ body.vid-modal-open .article-page{z-index:auto !important}
         </video>
         <figcaption>Live walkthrough of the local Cockpit: synaptic pulse in the 3D Neural Graph, IDE bridge management, Research Lab tab and smart search with <code>Ctrl+K</code>.</figcaption>
       </figure>
-      <div class="grid"><div class="card rv"><b>3D Neural Graph</b><br>Rules, skills, decisions and projects in an orbital graph: each project is a star, and its files and research labs are satellites around it.</div><div class="card rv"><b>Ask the Brain</b><br><code>Ctrl+K</code>: an answer synthesized by the AI, citing ADRs and lessons. Quick search is on <code>/</code>.</div><div class="card rv"><b>Quickstart Studio</b><br>Creates a project in Express mode or AI-Assisted mode, with a technical interview about your stack.</div><div class="card rv"><b>Session Capture</b><br>Generates a memory draft from the real Git commits. You review and approve the write.</div><div class="card rv"><b>Prompt Bootstrap</b><br>Ready-made text to start an already contextualized chat.</div><div class="card rv"><b>AI Gateway (BYOK)</b><br>Seven providers, including Gemini, OpenAI, Anthropic, Groq, OpenRouter, DeepSeek and local Ollama. The key stays in the <code>.env</code> on your machine.</div></div>
+      <div class="grid"><div class="card rv"><b>3D Neural Graph</b><br>Rules, skills, decisions and projects in an orbital graph: each project is a star, and its files and research labs are satellites around it.</div><div class="card rv"><b>Ask the Brain</b><br><code>Ctrl+K</code>: an answer synthesized by the AI, citing ADRs and lessons. Quick search is on <code>/</code>.</div><div class="card rv"><b>AI Economy &amp; Consumption (FinOps)</b><br>100% local telemetry ledger (no Admin Key, zero prompts stored) splitting <em>Measured vs. Estimated</em> savings, persistent disk cache, monthly budget alerts, <code>USD ⇄ BRL</code> and CSV export.</div><div class="card rv"><b>Quickstart Studio</b><br>Creates a project in Express mode (50ms) or AI-Assisted mode, with a technical interview about your stack.</div><div class="card rv"><b>Session Capture</b><br>Generates a memory draft from the real Git commits. You review and approve the write.</div><div class="card rv"><b>AI Gateway (BYOK) &amp; JEV Triage</b><br>Native providers (Gemini, Groq, OpenAI, Anthropic, OpenRouter and local Ollama) + custom endpoints, with keys stored in local <code>.env</code> and 0ms deterministic error diagnostics.</div><div class="card rv"><b>Bilingual Engine &amp; Clean Views</b><br>Instant <code>PT ⇄ EN</code> switching via protected <code>.locales/</code> vault (ADR-G013), plus <code>⊞ Cards ⇄ ☰ List</code> dashboard toggle and compact topbar.</div><div class="card rv"><b>Prompt Bootstrap</b><br>One-click ready-made text to start any chat already contextualized with real contracts.</div></div>
+      <figure class="ban rv">
+        <img src="../../assets/blog/cockpit-economia-ia-en.webp" alt="AI Economy and Consumption local FinOps dashboard in Cockpit v1.6 showing consumed tokens, saved tokens, and brain efficiency" width="1320" height="820" loading="lazy" decoding="async" data-zoom>
+        <figcaption><strong>AI Economy &amp; Consumption (v1.6+):</strong> 100% local BYOK telemetry separating <em>Measured</em> savings (persistent cache and Research Lab file reuse) from <em>Estimated</em> savings (0ms JEV), with real-time brain efficiency (click to expand).</figcaption>
+      </figure>
       <div class="shot-grid rv">
         <figure class="shot-card">
           <img src="../../assets/cockpit/cockpit-ask-brain-en.webp" alt="Ask the Brain (Ctrl+K) modal in the local Cockpit" width="1440" height="900" loading="lazy" decoding="async" data-zoom>
@@ -839,14 +926,20 @@ body.vid-modal-open .article-page{z-index:auto !important}
       </div>
       <p class="rv">In search, governance documents weigh more in the ranking (inspired by BM25/TF-IDF), and the synthesis prioritizes 5 to 7 documents, with expansion to up to 12 sources:</p>
       <div class="bars rv"><div class="bar"><span>ADRs</span><i style="--v:2.4"></i><span>2.4x</span></div><div class="bar"><span>Current state</span><i style="--v:2.2"></i><span>2.2x</span></div><div class="bar"><span>Contracts</span><i style="--v:2.0"></i><span>2.0x</span></div><div class="bar"><span>Rules</span><i style="--v:1.8"></i><span>1.8x</span></div></div>
-      <h2 class="rv"><span class="n">08 · RESEARCH LAB</span>Technical research in two layers</h2>
+      <h2 id="sec-research-lab" class="rv"><span class="n">08 · RESEARCH LAB</span>Technical research in two layers with smart auto-retry</h2>
       <div class="grid"><div class="card rv"><b>Knowledge</b><br><code>RESEARCH/&lt;topic&gt;/knowledge/</code>: concepts, state of the art and references.</div><div class="card rv"><b>Actionable</b><br><code>RESEARCH/&lt;topic&gt;/actionable/</code>: how to apply on the real stack, with specifications, schemas and rules.</div></div>
-      <p class="rv">The research definition is a Living Prompt: it can be rewritten and improved with AI, and each version is recorded in <code>_meta.json</code>. The engine breaks the topic into subtopics, synthesizes the articles in Markdown, resumes where it stopped and consolidates everything in an <code>OVERVIEW.md</code> (dive deeper in <a class="deep-link" href="research-lab-self-writing-documentation.html">Research Lab: self-writing documentation →</a> and <a class="deep-link" href="knowledge-and-action-two-layers.html">Knowledge and action in two layers →</a>).</p>
-      <figure class="ban rv">
-        <img src="../../assets/cockpit/cockpit-research-lab-en.webp" alt="Autonomous Research Lab screen inside the local Cockpit" width="1440" height="900" loading="lazy" decoding="async" data-zoom>
-        <figcaption><b>Research Lab</b> tab in the Cockpit: tracks active studies, generated <code>knowledge/</code> docs, <code>actionable/</code> specs and the connected AI Gateway provider.</figcaption>
-      </figure>
-      <h2 class="rv"><span class="n">09 · GETTING STARTED</span>From clone to Cockpit in a few minutes</h2>
+      <p class="rv">The research definition is a Living Prompt: it can be rewritten and improved with AI, and each version is recorded in <code>_meta.json</code>. The engine breaks the topic into subtopics, synthesizes 100% bilingual Markdown docs (<code>PT ⇄ EN</code>) and consolidates everything in an <code>OVERVIEW.md</code>. Starting in <strong>v1.5.9 / v1.6.1</strong>, the engine also adds <strong>automatic <code>max_tokens</code> scaling</strong> on free-tier OTPM ceilings, 0ms deterministic error triage (JEV Engine), and an <strong>Orbital Clock with smart auto-retry and progress-based budget (ADR-G014)</strong>—automatically waiting out TPM windows, resuming the next file with zero wasted tokens, and clearing stale topbar alerts upon recovery (dive deeper in <a class="deep-link" href="research-lab-self-writing-documentation.html">Research Lab: self-writing documentation →</a>, <a class="deep-link" href="resilient-ai-research-resuming-jobs.html">AI research that resumes where it left off →</a> and <a class="deep-link" href="knowledge-and-action-two-layers.html">Knowledge and action in two layers →</a>).</p>
+      <div class="shot-grid rv">
+        <figure class="shot-card">
+          <img src="../../assets/cockpit/cockpit-research-lab-en.webp" alt="Autonomous Research Lab screen inside the local Cockpit" width="1440" height="900" loading="lazy" decoding="async" data-zoom>
+          <figcaption><strong>Research Lab Workspace:</strong> tracks active studies, generated <code>knowledge/</code> docs, <code>actionable/</code> specs and the connected AI Gateway provider.</figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="../../assets/blog/research-lab-step3-en.webp" alt="Real-Time Synthesis in Cockpit v1.6.1 showing the Orbital Clock scheduling an automatic retry after a TPM limit" width="1280" height="860" loading="lazy" decoding="async" data-zoom>
+          <figcaption><strong>Orbital Clock &amp; Smart Auto-Retry (v1.6.1 · ADR-G014):</strong> on temporary TPM limits, the countdown waits and resumes automatically while preserving all saved files.</figcaption>
+        </figure>
+      </div>
+      <h2 id="sec-getting-started" class="rv"><span class="n">09 · GETTING STARTED</span>From clone to Cockpit in a few minutes</h2>
       <div class="code rv"><span class="adr-line" style="--i:0">git clone https://github.com/alfredorcamara/ai-second-brain.git</span><span class="adr-line" style="--i:1">cd ai-second-brain</span><span class="adr-line" style="--i:2">copy .env.example .env     # Windows  (Linux/Mac: cp .env.example .env)</span><span class="adr-line" style="--i:3">npm run doctor             # validates the installation</span><span class="adr-line" style="--i:4">npm start                  # opens the Cockpit at http://localhost:3333</span></div>
       <p class="rv">You need Node.js 18 or higher (validated with v22) and Git. An AI key is optional, and only needed for the assisted features. The <code>.env</code> holds the keys and must never be versioned. Once <code>http://localhost:3333</code> is open, you can create or link projects <b>directly through the local portal using Quickstart Studio</b> — no need to memorize CLI commands:</p>
       <figure class="media-video-box rv">
@@ -877,7 +970,7 @@ body.vid-modal-open .article-page{z-index:auto !important}
       <ul class="ck rv"><li>Chose a technology, pattern or approach: a new ADR in <code>DECISIONS/</code>.</li><li>Solved a hard bug: <code>LESSONS_LEARNED.md</code>.</li><li>Finished or blocked a task: <code>CURRENT_STATE.md</code>.</li><li>Changed a component, table or integration: <code>ARCHITECTURE.md</code>.</li><li>Changed scope or stack: <code>PROJECT.md</code>.</li></ul>
       <p class="rv">The session-opening prompt suggested in the project training material:</p>
       <div class="code rv"><span class="adr-line" style="--i:0">Read CURRENT_STATE.md, the latest sessions in MEMORY/sessions and LESSONS_LEARNED.md.</span><span class="adr-line" style="--i:1">Tell me in 5 lines where we stopped, what is blocked and what the next task is.</span></div>
-      <h2 class="rv"><span class="n">11 · HONEST LIMITS</span>What the project does not do for you</h2>
+      <h2 id="sec-limits" class="rv"><span class="n">11 · HONEST LIMITS</span>What the project does not do for you</h2>
       <div class="grid"><div class="card rv"><b>Memory is only worth what is kept up to date</b><br>The method depends on the end-of-session routine. Without it, the contracts go stale (<a class="deep-link" href="document-rot-second-brain.html">learn about document rot →</a>).</div><div class="card rv"><b>Review what the AI generates</b><br>Session drafts, suggested ADRs and research are proposals. Nothing is written without your approval.</div><div class="card rv"><b>Without a bridge, the memory is ignored</b><br>If the bridge does not exist or the contracts are outside the workspace, the agent does not read them. Prompt Bootstrap helps in that case.</div><div class="card rv"><b>Assisted features need a key</b><br>AI search, assisted Quickstart and the Research Lab use the AI Gateway with your key. Ollama runs locally.</div><div class="card rv"><b>Source-available license</b><br>FSL-1.1-MIT (Functional Source License, source-available / fair-code): free for personal use, research, study and internal productive use. For competing commercial use or partnerships, see the LICENSE and the CLA.</div></div>
       <div class="stats rv"><div><b data-n="7">0</b>native bridges</div><div><b data-n="5">0</b>living contracts</div><div><b data-n="7">0</b>AI providers</div><div><b data-n="0">0</b>external dependencies</div></div>
       <blockquote class="rv"><strong>A memory the agent reads, the human approves and Git versions.</strong></blockquote>
