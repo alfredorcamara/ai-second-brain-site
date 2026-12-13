@@ -682,7 +682,7 @@
       <div class="article-body" id="art">
 
         <p class="rv">
-          Technical research typically ends up trapped inside a sprawling markdown document that blends theory, editorial opinions, and raw code snippets. For a human engineer, parsing it is exhausting. For an AI agent constrained by token windows and vulnerable to the “Lost in the Middle” effect, it is fatal: the model must churn through hundreds of paragraphs just to extract the specific parameters needed for an immediate task. The architectural remedy in AI Second Brain is decoupling research into <b>two distinct layers</b>: one dedicated to timeless knowledge, and the other to actionable implementation.
+          Technical research typically ends up trapped inside a sprawling markdown document that blends theory, editorial opinions, and raw code snippets. For a human engineer, parsing it is exhausting. For an AI agent constrained by token windows and vulnerable to the <i>“Lost in the Middle”</i> effect (when a document is too long, the model attends well to the beginning and end, but overlooks crucial details buried in the middle), it is fatal: the model must churn through hundreds of paragraphs just to extract the specific parameters needed for an immediate task. The architectural remedy in AI Second Brain is decoupling research into <b>two distinct layers</b>: one dedicated to timeless knowledge, and the other to actionable implementation.
         </p>
 
         <h2 class="rv"><span class="n">01 · THE CORE IDEA</span>Two distinct questions, two dedicated locations</h2>
@@ -764,11 +764,14 @@
           <span class="tl" style="--i:6;color:#35c27b">  SQL DDL schema for player rating table</span>
           <span class="tl" style="--i:7;color:#35c27b">  Express match endpoints and Jest integration tests</span>
         </div>
-        <p class="mut" style="font-size:14px; color: var(--mut); margin-bottom: 24px;">Illustrative directory tree reflecting Research Lab outputs.</p>
-
-        <h2 class="rv"><span class="n">04 · CLASSIFICATION TESTS</span>Three quick heuristic checks</h2>
+        <p class="mut" style="font-size:14px; color: var(--mut); margin-bottom: 18px;">Illustrative directory tree reflecting Research Lab outputs.</p>
         <p class="rv">
-          Whenever you or your agent wonder where a snippet belongs, apply these quick litmus tests:
+          <b>Everyday example:</b> think of a common feature like JWT authentication. <code>knowledge/</code> stores how JWT works, token expiration trade-offs, and security risks; <code>actionable/</code> stores the exact middleware in your stack and the tests for your <code>/login</code> route.
+        </p>
+
+        <h2 class="rv"><span class="n">04 · CLASSIFICATION TESTS</span>Three quick practical checks</h2>
+        <p class="rv">
+          Whenever you or your agent wonder where a snippet belongs, apply these three quick rule-of-thumb checks (heuristics) to keep files clean and focused:
         </p>
         <ul class="ck rv">
           <li>If I changed the programming language or framework tomorrow, would this text remain 100% valid? If yes, it belongs in <code>knowledge/</code>.</li>
@@ -790,7 +793,7 @@
           <span class="fc chip" style="--i:4">Up to 12 Sources on Demand</span>
         </div>
         <p class="rv">
-          The hybrid search prioritizes governance documents (ADRs at 2.4x, active state at 2.2x, contracts at 2.0x, rules at 1.8x) and injects only the most relevant 5 to 7 primary documents into working context. When research concludes, an <code>OVERVIEW.md</code> indexes all topics, and the 3D graph renders distinct node glyphs for each layer.
+          The search engine uses local <b>BM25/TF-IDF ranking</b> (classic keyword-and-relevance scoring — instant, 100% local, zero vector database and zero token cost), prioritizes governance documents (ADRs at 2.4x, active state at 2.2x, contracts at 2.0x, rules at 1.8x), and injects only the most relevant 5 to 7 primary documents into working context. When research concludes, an <code>OVERVIEW.md</code> indexes all topics, and the 3D graph renders distinct node glyphs for each layer.
         </p>
 
         <h2 class="rv"><span class="n">06 · FROM THEORY TO PRODUCTION</span>The end-to-end pipeline</h2>

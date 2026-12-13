@@ -428,6 +428,70 @@
     }
 
     /* ── Code Blocks ── */
+    /* ── Screenshots (.article-shot) ── */
+    .article-shot {
+      margin: 22px 0 28px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(13, 20, 38, 0.92);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .article-shot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .article-shot figcaption {
+      margin-top: 10px;
+      padding: 0 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--mut);
+    }
+
+    .article-shot figcaption strong {
+      color: #e8ecf5;
+    }
+
+    .glossary-box {
+      margin: 26px 0 30px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      background: rgba(8, 14, 26, 0.65);
+      overflow: hidden;
+    }
+    .glossary-box summary {
+      padding: 14px 18px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--gold);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .glossary-box summary::-webkit-details-marker { display: none; }
+    .glossary-box summary::after { content: "▾"; font-size: 14px; transition: transform 0.2s ease; }
+    .glossary-box[open] summary::after { transform: rotate(180deg); }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      padding: 0 18px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+    .glossary-grid div b { color: #f8fafc; display: block; margin-bottom: 2px; }
     .code {
       background: #02040a;
       border: 1px solid var(--line);
@@ -760,7 +824,7 @@
           <div class="article-specs">
             <span>📅 October 12, 2026</span>
             <span>·</span>
-            <span>⚡ Release v1.5.0 &amp; Governance</span>
+            <span>⚡ Release v1.6.1 &amp; Governance</span>
           </div>
         </div>
       </header>
@@ -843,27 +907,27 @@
 
         <h2 class="rv"><span class="n">03 · ARCHITECTURE</span>Three mechanisms that eliminate amnesia</h2>
         <p class="rv">
-          <b>Hub &amp; Satellites.</b> A central hub maintains global governance, shared rules, and memory. Each satellite repository (backend API, web app, mobile) retains its own codebase, CI/CD, and Docker configuration, linking to the brain via NTFS junctions or directory symlinks without file duplication.
+          <b>Hub &amp; Satellites (versioned in your own Git repo).</b> Each project’s memory <code>.md</code> files (<code>PROJECT.md</code>, <code>ARCHITECTURE.md</code>, <code>CURRENT_STATE.md</code>, <code>DECISIONS/</code>, and <code>MEMORY/</code>) remain <b>inside that project’s own Git repository</b> — whether on Azure DevOps, GitHub, or GitLab — versioned right alongside your code and Pull Requests. The <b>Central Hub</b> holds shared team rules and skills and links to local repositories via directory pointers (NTFS junctions on Windows or symlinks on Linux/macOS), letting the Cockpit, <code>Ctrl+K</code> search, and 3D Graph inspect your entire portfolio without duplicating files or removing memory from your version control (<a href="central-hub-or-cursorrules-per-repository.html">compare versioning strategies</a>).
         </p>
 
         <!-- SVG 1: Hub & Satellites -->
         <div class="dg rv">
-          <svg viewBox="0 0 640 230" role="img" aria-label="Central Hub connected to three satellite repositories">
-            <rect class="h" x="220" y="10" width="200" height="70" rx="12"/>
-            <text x="320" y="42" text-anchor="middle">Central Brain</text>
-            <text class="s" x="320" y="62" text-anchor="middle">governance · rules · memory</text>
-            <path class="fl" d="M320 80 L120 150"/>
-            <path class="fl" d="M320 80 L320 150"/>
-            <path class="fl" d="M320 80 L520 150"/>
-            <rect class="b" x="50" y="150" width="140" height="62" rx="10"/>
-            <text x="120" y="176" text-anchor="middle">API</text>
-            <text class="s" x="120" y="196" text-anchor="middle">code · CI/CD · Docker</text>
-            <rect class="b" x="250" y="150" width="140" height="62" rx="10"/>
-            <text x="320" y="176" text-anchor="middle">Web App</text>
-            <text class="s" x="320" y="196" text-anchor="middle">code · CI/CD · Docker</text>
-            <rect class="b" x="450" y="150" width="140" height="62" rx="10"/>
-            <text x="520" y="176" text-anchor="middle">Mobile</text>
-            <text class="s" x="520" y="196" text-anchor="middle">code · CI/CD · Docker</text>
+          <svg viewBox="0 0 640 235" role="img" aria-label="Central Hub connected to three satellite repositories with memory versioned in each Git repo">
+            <rect class="h" x="180" y="10" width="280" height="72" rx="12"/>
+            <text x="320" y="40" text-anchor="middle">Central Hub · Cockpit</text>
+            <text class="s" x="320" y="62" text-anchor="middle">global rules · skills · 3D Graph</text>
+            <path class="fl" d="M320 82 L105 152"/>
+            <path class="fl" d="M320 82 L320 152"/>
+            <path class="fl" d="M320 82 L535 152"/>
+            <rect class="b" x="13" y="152" width="184" height="68" rx="10"/>
+            <text x="105" y="179" text-anchor="middle">API</text>
+            <text class="s" x="105" y="201" text-anchor="middle">code · .md · own Git repo</text>
+            <rect class="b" x="228" y="152" width="184" height="68" rx="10"/>
+            <text x="320" y="179" text-anchor="middle">Web App</text>
+            <text class="s" x="320" y="201" text-anchor="middle">code · .md · own Git repo</text>
+            <rect class="b" x="443" y="152" width="184" height="68" rx="10"/>
+            <text x="535" y="179" text-anchor="middle">Mobile</text>
+            <text class="s" x="535" y="201" text-anchor="middle">code · .md · own Git repo</text>
           </svg>
         </div>
 
@@ -978,8 +1042,12 @@
           </div>
         </div>
         <p class="rv">
-          Engineered for fault tolerance: parses vendor retry-after headers to pause automatically on rate limits; enforces preventive inter-file cadences; resumes interrupted jobs without duplicating token consumption; streams progress via Server-Sent Events (SSE); and executes model fallbacks with exponential backoff.
+          Engineered for fault tolerance: starting in <strong>v1.6.1</strong>, the engine pairs 0ms deterministic error triage (<code>AiErrorDecisionProvider</code>) with an <strong>Orbital Clock with smart auto-retry and a progress-based budget (ADR-G014)</strong>—on temporary TPM/429 limits, it automatically waits, resumes the next file with zero wasted tokens, and clears stale topbar alerts upon recovery. It streams live SSE progress, auto-scales <code>max_tokens</code>, and outputs 100% bilingual docs (read the deep dive in <a href="resilient-ai-research-resuming-jobs.html" style="color:var(--gold); text-decoration:underline;">AI research that resumes where it left off →</a>).
         </p>
+        <figure class="article-shot rv">
+          <img src="../../assets/blog/research-lab-step3-en.webp" alt="Real-Time Synthesis screen in Cockpit v1.6.1 showing the Orbital Clock scheduling an automatic retry" loading="lazy">
+          <figcaption><strong>Live Research Lab (v1.6.1 · ADR-G014):</strong> the Orbital Clock handles TPM cooldowns automatically, keeps completed files safe on disk, and resumes at 0s.</figcaption>
+        </figure>
 
         <h2 class="rv"><span class="n">07 · QUICKSTART</span>Install in 2 minutes, connect a project in 3</h2>
         <div class="code rv">
@@ -1023,25 +1091,17 @@
           </div>
           <div class="card rv">
             <b>Tagged Releases</b>
-            Every major release constitutes a stable Git tag (currently v1.5.0), and <code>git pull</code> seamlessly updates rules, skills, and templates.
+            Every major release constitutes a stable Git tag (currently <strong>v1.6.1</strong>), and <code>git pull</code> seamlessly updates rules, skills, and templates.
           </div>
           <div class="card rv">
-            <b>Zero Lock-In</b>
-            No proprietary database dependencies. 100% version-controlled Markdown readable by any human and parsable by any AI model.
+            <b>Zero Lock-In &amp; Local FinOps</b>
+            No proprietary database: 100% Git-versioned Markdown plus the local <strong>💚 AI Economy</strong> dashboard (zero prompts stored, no Admin Key) tracking real saved tokens.
           </div>
         </div>
-
-        <div class="stats rv">
-          <div><b data-n="7">0</b>AI providers</div>
-          <div><b data-n="4">0</b>memory layers</div>
-          <div><b data-n="7">0</b>compatible IDE tools</div>
-          <div><b data-n="0">0</b>vector databases</div>
-          <div><b data-n="100" data-s="%">0</b>Git versioned</div>
-        </div>
-
-        <blockquote class="rv">
-          Developing with AI agents without persistent memory is like hiring a brilliant senior engineer every morning and spending half your day re-teaching the exact same architecture.
-        </blockquote>
+        <figure class="article-shot rv">
+          <img src="../../assets/blog/cockpit-economia-ia-en.webp" alt="AI Economy and Consumption local FinOps dashboard in Cockpit v1.6 showing saved tokens and brain efficiency" loading="lazy">
+          <figcaption><strong>AI Economy &amp; Consumption (v1.6+):</strong> 100% local BYOK telemetry proving how many tokens were saved via persistent cache, Research Lab file reuse, and 0ms JEV decisions.</figcaption>
+        </figure>
 
         <h2 class="rv"><span class="n">09 · COMPATIBILITY &amp; LICENSE</span>Compatible with your agent. Transparent in licensing.</h2>
         <div class="bds rv">
@@ -1061,6 +1121,33 @@
         <p class="rv">
           AI Second Brain is distributed under the <b>FSL-1.1-MIT</b> (<i>Functional Source License</i>, source-available / fair-code). It is 100% free for personal use, academic research, experimentation, and internal business productivity. For commercial redistribution or white-label partnerships, consult the LICENSE and CLA in the repository.
         </p>
+
+        <details class="glossary-box rv">
+          <summary>📖 Quick glossary for newcomers (9 terms used in this article)</summary>
+          <div class="glossary-grid">
+            <div><b>ADR (Architecture Decision Record)</b>A short Markdown note recording <i>what</i> was decided and <i>why</i>, so no future agent undoes it.</div>
+            <div><b>RAG + BM25/TF-IDF</b>Local keyword-and-relevance search over your files before generating an answer — zero vector database needed.</div>
+            <div><b>Lost in the Middle</b>When a prompt is huge, LLMs attend well to the start and end but miss crucial details buried in the middle.</div>
+            <div><b>Progressive Disclosure</b>Injecting only the top 5–7 most relevant files first, expanding to more sources only when you click.</div>
+            <div><b>BYOK (Bring Your Own Key)</b>You connect your own API key (or offline Ollama), with no middleman markup or framework subscription.</div>
+            <div><b>Local FinOps (💚 AI Economy)</b>An on-device dashboard tracking consumed vs. saved tokens without sending telemetry to the cloud.</div>
+            <div><b>JEV (0ms Decisions)</b>A local deterministic rules engine that handles routing and API error triage in pure code with zero tokens.</div>
+            <div><b>NTFS Junction / Symlink</b>A folder shortcut treated by the OS as the real directory — links the Hub to your Git repo without copying files.</div>
+            <div><b>Zero Lock-in</b>Everything lives as plain Markdown in your Git; switch IDEs, AI models, or leave the framework anytime.</div>
+          </div>
+        </details>
+
+        <div class="stats rv">
+          <div><b data-n="7">0</b>AI providers</div>
+          <div><b data-n="4">0</b>memory layers</div>
+          <div><b data-n="7">0</b>compatible IDE tools</div>
+          <div><b data-n="0">0</b>vector databases</div>
+          <div><b data-n="100" data-s="%">0</b>Git versioned</div>
+        </div>
+
+        <blockquote class="rv">
+          Developing with AI agents without persistent memory is like hiring a brilliant senior engineer every morning and spending half your day re-teaching the exact same architecture.
+        </blockquote>
 
       </div>
 

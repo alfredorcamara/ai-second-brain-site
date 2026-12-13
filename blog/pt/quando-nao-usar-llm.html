@@ -387,6 +387,37 @@
     }
 
     /* ── Bloco de Código com Digitação Animada ── */
+    /* ── Prints de Tela (.article-shot) ── */
+    .article-shot {
+      margin: 22px 0 28px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(13, 20, 38, 0.92);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .article-shot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .article-shot figcaption {
+      margin-top: 10px;
+      padding: 0 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--mut);
+    }
+
+    .article-shot figcaption strong {
+      color: #e8ecf5;
+    }
+
     .code {
       background: #040814;
       color: #cfe3ff;
@@ -925,6 +956,11 @@
         </div>
         <p class="mut" style="font-size:14px">Valores do guia técnico do projeto. O “até 70%” é um teto: o ganho real
           depende de quanto do seu fluxo é previsível.</p>
+        <p class="rv">A partir da <strong>v1.6.0</strong>, você não precisa apenas estimar esse ganho no papel: o Cockpit inclui o painel local <strong>💚 Economia &amp; Consumo de IA</strong> (100% privado, sem Admin Key e sem gravar prompts), que separa o que foi <em>Medido</em> (cache persistente em disco e reaproveitamento no Research Lab) do que foi <em>Estimado</em> (decisões JEV em 0ms), além de mostrar a taxa real de eficiência do cérebro:</p>
+        <figure class="article-shot rv">
+          <img src="../../assets/blog/cockpit-economia-ia-pt.webp" alt="Painel Economia e Consumo de IA no Cockpit v1.6 mostrando 2.38M tokens economizados e 87% de eficiência" loading="lazy">
+          <figcaption><strong>Medição real no Cockpit (v1.6+):</strong> <strong>2.38M tokens economizados</strong> (eficiência de <strong>87%</strong>) aplicando o AI Decision Gate, cache persistente e reaproveitamento de arquivos.</figcaption>
+        </figure>
         <div class="stats rv">
           <div><b data-n="3">0</b>faixas de execução</div>
           <div><b data-n="4">0</b>etapas do padrão JEV</div>

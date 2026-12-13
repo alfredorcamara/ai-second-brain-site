@@ -673,8 +673,12 @@
         <h2 class="rv"><span class="n">02 · THE COLLAPSE</span>Three forces that crush vibe coding</h2>
         <div class="grid">
             <div class="card rv"><b>1 · AI-Accelerated Entropy</b>A human engineer accumulates technical debt at typing speed. An autonomous agent with multi-file edit capabilities can introduce thousands of unvetted lines in minutes: rewriting existing utility classes, switching auth libraries midway, and dropping error handling.</div>
-            <div class="card rv"><b>2 · The Giant Window Fallacy</b>Despite massive context windows, LLMs suffer from the “Lost in the Middle” phenomenon and soaring inference costs. Dumping hundreds of thousands of tokens per minor commit is economically and architecturally unsustainable. Surgical, curated context always wins.</div>
+            <div class="card rv"><b>2 · The Giant Window Fallacy</b>Despite massive context windows, LLMs suffer from the “Lost in the Middle” phenomenon (when a prompt is huge, the model remembers the start and end but misses crucial details buried in the middle) and soaring inference costs. Dumping hundreds of thousands of tokens per minor commit is unsustainable. Surgical, curated context always wins.</div>
             <div class="card rv"><b>3 · Amnesia of the “Why”</b>Git records what code changed, never why architectural trade-offs were made. Without immutable records, the next agent wipes out deliberate micro-optimizations under the guise of “clean refactoring”.</div>
+        </div>
+        <div class="grid">
+            <div class="card rv"><b>Week 1 (vibe coding feels like magic)</b>You ask for a login screen, an API, and a CRUD flow. The AI ships everything in one afternoon and tests pass.</div>
+            <div class="card rv"><b>Month 3 (the bill comes due)</b>You ask for a small cart tweak; the AI forgets which validation library the repo uses, invents a duplicate date helper, and silently breaks the old auth flow.</div>
         </div>
         <div class="dg rv"><svg viewBox="0 0 680 220" role="img"
                 aria-label="Conceptual illustration of technical debt accumulation over time">
@@ -693,8 +697,8 @@
         <h2 class="rv"><span class="n">03 · THE REMEDY</span>Five core architectural pillars</h2>
         <div class="grid">
             <div class="card rv"><b>Cross-Session State</b><code>CURRENT_STATE.md</code> stores active tasks, completed milestones, and blockers. Instead of wasting 15 minutes context-priming your agent on Monday, its first mandatory action is reading current state.</div>
-            <div class="card rv"><b>Governance &amp; Routing</b>The agent validates requirements before invoking an LLM: is it deterministic, a rules-based decision, or genuine natural language generation? Lower latency, lower billings, zero hallucinations.</div>
-            <div class="card rv"><b>Immutable ADRs</b>Every architectural decision is preserved in <code>DECISIONS/</code>. Before an agent can alter an existing pattern, it must cross-reference historical decision records.</div>
+            <div class="card rv"><b>Governance &amp; Routing</b>The agent validates requirements before invoking an LLM: is it deterministic (same input → always the same output, solved in plain code with zero AI), a 0ms rules-based check (JEV), or genuine natural language generation? Lower latency, lower bills, zero hallucinations.</div>
+            <div class="card rv"><b>Immutable ADRs</b>Every architectural decision is preserved in <code>DECISIONS/</code> as an ADR (<i>Architecture Decision Record</i> — a short note explaining what was chosen and why). Before an agent alters an existing pattern, it must check the history.</div>
             <div class="card rv"><b>Reusable Skills &amp; Rules</b>Rules in <code>.agents/rules/</code> and specialized skills in <code>.agents/skills/</code> propagate across all satellite projects without messy copy-paste drift.</div>
             <div class="card rv"><b>Solo Founder Shield</b>Engineers juggling backend, frontend, infrastructure, and mobile gain a 24/7 technical co-founder that keeps every project specification strictly aligned.</div>
         </div>
@@ -751,7 +755,7 @@
         </div>
 
         <h2 class="rv"><span class="n">06 · THE REAL THREAT</span>Document rot: when memory decays</h2>
-        <p class="rv">The only true failure mode of this methodology: source code evolves while <code>CURRENT_STATE.md</code> and decision logs remain stagnant. The AI then operates on stale assumptions. Here are the three safeguards we implemented:</p>
+        <p class="rv">The only true failure mode of this methodology is <i>document rot</i> (documentation going stale): source code evolves while <code>CURRENT_STATE.md</code> and decision logs remain stagnant. The AI then operates on outdated assumptions. Here are the three safeguards we implemented:</p>
         <div class="grid">
             <div class="card rv"><b>session-memory Skill</b>At session end, it automatically summarizes and persists work completed without tedious manual paperwork. The Quickstart portal supports human review before writing.</div>
             <div class="card rv"><b>project-onboarding Skill</b>Scaffolds the full formal structure of a new project from a single standardized prompt.</div>
@@ -764,8 +768,8 @@
                 https://github.com/alfredorcamara/ai-second-brain</span><span class="ty" style="--w:34ch">$ cd
                 ai-second-brain &amp;&amp; npm start</span></div>
         <div class="grid">
-            <div class="card rv"><b>New Project (Greenfield)</b>Via Quickstart Studio in the portal, or by instructing your IDE agent to run onboarding. You instantly receive standard structure and typed contracts.</div>
-            <div class="card rv"><b>Existing Project (Brownfield)</b>Initial architectural scan with your agent, backfilled ADRs to capture legacy architectural choices (the critical step), and technical blockers cataloged in <code>CURRENT_STATE.md</code>.</div>
+            <div class="card rv"><b>New Project (Greenfield — starting from scratch)</b>Via Quickstart Studio in the portal, or by instructing your IDE agent to run onboarding. You instantly receive standard structure and typed contracts.</div>
+            <div class="card rv"><b>Existing Project (Brownfield — legacy/active codebase)</b>Initial architectural scan with your agent, backfilled ADRs to capture legacy architectural choices (the critical step), and technical blockers cataloged in <code>CURRENT_STATE.md</code>.</div>
         </div>
         <div class="stats rv">
             <div><b data-n="5">0</b>value pillars</div>

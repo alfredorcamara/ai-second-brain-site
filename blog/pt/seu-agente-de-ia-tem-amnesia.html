@@ -428,6 +428,70 @@
     }
 
     /* ── Bloco de Código com Digitação Simulada ── */
+    /* ── Prints de Tela (.article-shot) ── */
+    .article-shot {
+      margin: 22px 0 28px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(13, 20, 38, 0.92);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .article-shot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .article-shot figcaption {
+      margin-top: 10px;
+      padding: 0 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--mut);
+    }
+
+    .article-shot figcaption strong {
+      color: #e8ecf5;
+    }
+
+    .glossary-box {
+      margin: 26px 0 30px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      background: rgba(8, 14, 26, 0.65);
+      overflow: hidden;
+    }
+    .glossary-box summary {
+      padding: 14px 18px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--gold);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .glossary-box summary::-webkit-details-marker { display: none; }
+    .glossary-box summary::after { content: "▾"; font-size: 14px; transition: transform 0.2s ease; }
+    .glossary-box[open] summary::after { transform: rotate(180deg); }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      padding: 0 18px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+    .glossary-grid div b { color: #f8fafc; display: block; margin-bottom: 2px; }
     .code {
       background: #02040a;
       border: 1px solid var(--line);
@@ -761,7 +825,7 @@
           <div class="article-specs">
             <span>📅 12 de Outubro de 2026</span>
             <span>·</span>
-            <span>⚡ Versão v1.5.0 &amp; Governança</span>
+            <span>⚡ Versão v1.6.1 &amp; Governança</span>
           </div>
         </div>
       </header>
@@ -844,27 +908,27 @@
 
         <h2 class="rv"><span class="n">03 · ARQUITETURA</span>Três mecanismos que impedem o esquecimento</h2>
         <p class="rv">
-          <b>Hub &amp; satélites.</b> Um hub central guarda governança, regras e memória. Cada repositório satélite (API, app web, mobile) mantém seu código, CI/CD e Docker e se conecta ao cérebro sem duplicar arquivos, via junções NTFS ou symlinks de diretório.
+          <b>Hub &amp; satélites (com Git no seu repositório).</b> Os arquivos <code>.md</code> de memória de cada projeto (<code>PROJECT.md</code>, <code>ARCHITECTURE.md</code>, <code>CURRENT_STATE.md</code>, <code>DECISIONS/</code> e <code>MEMORY/</code>) continuam morando e sendo versionados <b>dentro do próprio repositório Git do projeto</b> — seja no Azure DevOps, GitHub ou GitLab — junto com o código e os Pull Requests. O <b>Hub central</b> guarda as regras e skills globais do time e se conecta aos repositórios locais via ponteiro de diretório (junção NTFS no Windows ou symlink no Linux/macOS): assim o Cockpit, a busca <code>Ctrl+K</code> e o Grafo 3D enxergam todo o portfólio sem duplicar arquivos e sem tirar a memória do seu controle de versão (<a href="hub-central-ou-cursorrules-por-repositorio.html">entenda os modelos de versionamento</a>).
         </p>
 
         <!-- SVG 1: Hub & Satélites -->
         <div class="dg rv">
-          <svg viewBox="0 0 640 230" role="img" aria-label="Hub central conectado a três repositórios satélite">
-            <rect class="h" x="220" y="10" width="200" height="70" rx="12"/>
-            <text x="320" y="42" text-anchor="middle">Cérebro central</text>
-            <text class="s" x="320" y="62" text-anchor="middle">governança · regras · memória</text>
-            <path class="fl" d="M320 80 L120 150"/>
-            <path class="fl" d="M320 80 L320 150"/>
-            <path class="fl" d="M320 80 L520 150"/>
-            <rect class="b" x="50" y="150" width="140" height="62" rx="10"/>
-            <text x="120" y="176" text-anchor="middle">API</text>
-            <text class="s" x="120" y="196" text-anchor="middle">código · CI/CD · Docker</text>
-            <rect class="b" x="250" y="150" width="140" height="62" rx="10"/>
-            <text x="320" y="176" text-anchor="middle">App web</text>
-            <text class="s" x="320" y="196" text-anchor="middle">código · CI/CD · Docker</text>
-            <rect class="b" x="450" y="150" width="140" height="62" rx="10"/>
-            <text x="520" y="176" text-anchor="middle">Mobile</text>
-            <text class="s" x="520" y="196" text-anchor="middle">código · CI/CD · Docker</text>
+          <svg viewBox="0 0 640 235" role="img" aria-label="Hub central conectado a três repositórios satélite com memória versionada no próprio Git">
+            <rect class="h" x="180" y="10" width="280" height="72" rx="12"/>
+            <text x="320" y="40" text-anchor="middle">Hub Central · Cockpit</text>
+            <text class="s" x="320" y="62" text-anchor="middle">regras globais · skills · Grafo 3D</text>
+            <path class="fl" d="M320 82 L105 152"/>
+            <path class="fl" d="M320 82 L320 152"/>
+            <path class="fl" d="M320 82 L535 152"/>
+            <rect class="b" x="13" y="152" width="184" height="68" rx="10"/>
+            <text x="105" y="179" text-anchor="middle">API</text>
+            <text class="s" x="105" y="201" text-anchor="middle">código · .md · Git próprio</text>
+            <rect class="b" x="228" y="152" width="184" height="68" rx="10"/>
+            <text x="320" y="179" text-anchor="middle">App web</text>
+            <text class="s" x="320" y="201" text-anchor="middle">código · .md · Git próprio</text>
+            <rect class="b" x="443" y="152" width="184" height="68" rx="10"/>
+            <text x="535" y="179" text-anchor="middle">Mobile</text>
+            <text class="s" x="535" y="201" text-anchor="middle">código · .md · Git próprio</text>
           </svg>
         </div>
 
@@ -979,8 +1043,12 @@
           </div>
         </div>
         <p class="rv">
-          Feito para não quebrar: lê o tempo de espera informado pelo provedor e retenta sozinho em caso de rate limit; mantém cadência preventiva entre arquivos; retoma de onde parou sem gastar tokens refazendo; mostra progresso em tempo real (SSE) e faz fallback entre modelos com retentativas exponenciais. O motor local JEV detecta ambiguidades com chips de 1 clique e botão Desfazer.
+          Feito para não quebrar: desde a <strong>v1.6.1</strong>, o motor combina triagem determinística de erros em 0ms (<code>AiErrorDecisionProvider</code>) com um <strong>Relógio Orbital com auto-retomada e budget por progresso (ADR-G014)</strong> — em limites temporários de TPM/429, ele aguarda automaticamente, retoma do próximo arquivo com 0 tokens desperdiçados e limpa o alerta do topo ao recuperar. Mantém streaming SSE em tempo real, auto-ajuste de <code>max_tokens</code> e geração 100% bilíngue (leia o aprofundamento em <a href="pesquisa-com-ia-que-retoma-de-onde-parou.html" style="color:var(--gold); text-decoration:underline;">Pesquisa com IA que retoma de onde parou →</a>).
         </p>
+        <figure class="article-shot rv">
+          <img src="../../assets/blog/research-lab-step3-pt.webp" alt="Tela de Síntese em Tempo Real no Cockpit v1.6.1 exibindo o Relógio Orbital com auto-retomada programada" loading="lazy">
+          <figcaption><strong>Research Lab ao vivo (v1.6.1 · ADR-G014):</strong> o Relógio Orbital assume a espera em limites de TPM, mantém os arquivos concluídos salvos no disco e retoma sozinho ao zerar.</figcaption>
+        </figure>
 
         <h2 class="rv"><span class="n">07 · QUICKSTART</span>Instale em 2 minutos, conecte um projeto em menos de 3</h2>
         <div class="code rv">
@@ -1024,25 +1092,17 @@
           </div>
           <div class="card rv">
             <b>Releases com tag</b>
-            Cada versão oficial vira uma tag Git estável (hoje a v1.5.0), e <code>git pull</code> atualiza regras, skills e notas.
+            Cada versão oficial vira uma tag Git estável (hoje a <strong>v1.6.1</strong>), e <code>git pull</code> atualiza regras, skills e notas.
           </div>
           <div class="card rv">
-            <b>Zero lock-in</b>
-            Sem banco proprietário. Tudo é Markdown versionado, auditável por pessoas e legível por qualquer IA.
+            <b>Zero lock-in &amp; FinOps local</b>
+            Sem banco proprietário: 100% Markdown no Git + painel <strong>💚 Economia de IA</strong> local (sem gravar prompts e sem exigir Admin Key) que mede tokens economizados em tempo real.
           </div>
         </div>
-
-        <div class="stats rv">
-          <div><b data-n="7">0</b>provedores de IA</div>
-          <div><b data-n="4">0</b>camadas de memória</div>
-          <div><b data-n="7">0</b>ferramentas compatíveis</div>
-          <div><b data-n="0">0</b>bancos vetoriais</div>
-          <div><b data-n="100" data-s="%">0</b>Git versionado</div>
-        </div>
-
-        <blockquote class="rv">
-          Desenvolver com agentes sem memória persistente é como contratar um engenheiro sênior novo a cada manhã e passar metade do dia ensinando a mesma arquitetura.
-        </blockquote>
+        <figure class="article-shot rv">
+          <img src="../../assets/blog/cockpit-economia-ia-pt.webp" alt="Painel Economia e Consumo de IA (FinOps local) no Cockpit v1.6 mostrando tokens economizados e eficiência do cérebro" loading="lazy">
+          <figcaption><strong>Economia &amp; Consumo de IA (v1.6+):</strong> telemetria BYOK 100% local comprovando quantos tokens foram economizados por cache persistente, reaproveitamento no Research Lab e decisões JEV em 0ms.</figcaption>
+        </figure>
 
         <h2 class="rv"><span class="n">09 · COMPATIBILIDADE &amp; LICENÇA</span>Compatível com o seu agente. Transparente na licença.</h2>
         <div class="bds rv">
@@ -1062,6 +1122,33 @@
         <p class="rv">
           O AI Second Brain é distribuído sob a licença <b>FSL-1.1-MIT</b> (<i>Functional Source License</i>, modelo <i>source-available / fair-code</i>). É livre e gratuito para uso pessoal, pesquisa, estudo e uso produtivo interno. Para uso comercial concorrente ou parcerias, consulte o LICENSE e o CLA no repositório.
         </p>
+
+        <details class="glossary-box rv">
+          <summary>📖 Glossário rápido para quem está começando (9 termos usados neste artigo)</summary>
+          <div class="glossary-grid">
+            <div><b>ADR (Architecture Decision Record)</b>Ficha curta em Markdown que registra <i>o que</i> foi decidido e <i>por quê</i>, para nenhum agente desfazer a escolha depois.</div>
+            <div><b>RAG + BM25/TF-IDF</b>Busca local por palavras-chave e relevância nos seus arquivos antes de montar a resposta — sem banco vetorial.</div>
+            <div><b>Lost in the Middle</b>Quando o prompt é enorme, a IA presta atenção no começo e no fim, mas perde detalhes importantes no meio.</div>
+            <div><b>Progressive Disclosure</b>Enviar só os 5–7 arquivos mais relevantes primeiro, expandindo para mais fontes apenas se você pedir.</div>
+            <div><b>BYOK (Bring Your Own Key)</b>Você usa a sua própria chave de API (ou Ollama offline), sem intermediários nem mensalidade do framework.</div>
+            <div><b>FinOps local (💚 Economia de IA)</b>Painel no seu computador que mede tokens gastos vs. economizados, sem enviar dados para a nuvem.</div>
+            <div><b>JEV (Decisão em 0ms)</b>Motor determinístico local que decide em código puro (ex.: classificar erros de API ou rotear tarefas) sem gastar IA.</div>
+            <div><b>Junção NTFS / Symlink</b>Atalho de pasta que o sistema enxerga como a pasta real — conecta o Hub ao seu repositório Git sem copiar arquivos.</div>
+            <div><b>Zero Lock-in</b>Tudo fica em Markdown puro no seu Git; você pode trocar de IDE, modelo de IA ou sair do framework quando quiser.</div>
+          </div>
+        </details>
+
+        <div class="stats rv">
+          <div><b data-n="7">0</b>provedores de IA</div>
+          <div><b data-n="4">0</b>camadas de memória</div>
+          <div><b data-n="7">0</b>ferramentas compatíveis</div>
+          <div><b data-n="0">0</b>bancos vetoriais</div>
+          <div><b data-n="100" data-s="%">0</b>Git versionado</div>
+        </div>
+
+        <blockquote class="rv">
+          Desenvolver com agentes sem memória persistente é como contratar um engenheiro sênior novo a cada manhã e passar metade do dia ensinando a mesma arquitetura.
+        </blockquote>
 
       </div>
 

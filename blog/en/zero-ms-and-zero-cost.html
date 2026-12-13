@@ -357,6 +357,37 @@
     }
 
     /* ── Code Blocks ── */
+    /* ── Screenshots (.article-shot) ── */
+    .article-shot {
+      margin: 22px 0 28px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(13, 20, 38, 0.92);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .article-shot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .article-shot figcaption {
+      margin-top: 10px;
+      padding: 0 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--mut);
+    }
+
+    .article-shot figcaption strong {
+      color: #e8ecf5;
+    }
+
     .code {
       background: #040814;
       color: #cfe3ff;
@@ -652,7 +683,7 @@
 
         <h2 class="rv"><span class="n">01 · THE 3 QUESTIONS</span>Before writing the prompt</h2>
         <p class="rv">
-          Our project agent follows this decision tree for every incoming demand. You can adopt the exact same flow:
+          Our project agent follows this decision tree for every incoming demand. In plain terms: a task is <b>deterministic</b> when the same input always produces the exact same output (no guesswork), and <b>JEV</b> is the local rules engine that classifies and routes those decisions in 0 ms without calling an LLM. You can adopt the exact same flow:
         </p>
 
         <!-- SVG Decision Gate Diagram -->
@@ -717,6 +748,11 @@
             Identifying missing payment providers and methods to ask for clarification.
             <span class="use">Use: <code>RulesDecisionProvider</code> returning <code>CLARIFY</code> with 0 tokens</span>
           </div>
+          <div class="card rv no">
+            <b>Triaging AI provider failures (429, TPM, 401, 402, 5xx)</b>
+            Distinguishing transient rate limits (auto-retryable) from failures requiring human intervention.
+            <span class="use">Use: <code>AiErrorDecisionProvider</code> (v1.6.1 · ADR-G014) in 0 ms driving the Orbital Clock</span>
+          </div>
         </div>
 
         <h2 class="rv"><span class="n">03 · THE COUNTERPOINT</span>What truly deserves a model</h2>
@@ -727,7 +763,7 @@
           </div>
           <div class="card rv">
             <b>Customer support chatbots</b>
-            Conversational responses backed by a living knowledge base via LLMs with RAG in the AI Gateway.
+            Conversational responses backed by a living knowledge base via LLMs with RAG (retrieving real docs before answering) in the AI Gateway.
           </div>
           <div class="card rv">
             <b>Generation and synthesis</b>
@@ -747,8 +783,12 @@
           <span class="fc" style="--i:3">Only freeform text: calls LLM</span>
         </div>
         <p class="rv">
-          The application queries the local engine first. The vast majority of known cases resolve immediately on-device, without network trips or token consumption. The LLM becomes the exception, not the rule.
+          The application queries the local engine first. The vast majority of known cases resolve immediately on-device, without network trips or token consumption. The LLM becomes the exception, not the rule. Starting in <strong>v1.6.0</strong>, the Cockpit proves this discipline live in the <strong>💚 AI Economy</strong> tab—splitting <em>Measured</em> savings (persistent cache &amp; file reuse) from <em>Estimated</em> savings (0ms JEV decisions), 100% local with zero prompts stored:
         </p>
+        <figure class="article-shot rv">
+          <img src="../../assets/blog/cockpit-economia-ia-en.webp" alt="AI Economy and Consumption local FinOps dashboard in Cockpit v1.6 showing 2.38M saved tokens and 87% efficiency" loading="lazy">
+          <figcaption><strong>Live proof in the Cockpit (v1.6+):</strong> local BYOK telemetry tracking <strong>2.38M saved tokens</strong> (<strong>87% efficiency</strong>) by combining 0ms JEV decisions, disk cache, and Research Lab reuse.</figcaption>
+        </figure>
 
         <h2 class="rv"><span class="n">05 · INFRACTIONS</span>What the architecture explicitly forbids</h2>
         <ul class="ck rv" style="--x:1">

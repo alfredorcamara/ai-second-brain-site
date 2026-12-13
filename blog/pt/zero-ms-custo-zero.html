@@ -357,6 +357,37 @@
     }
 
     /* ── Bloco de Código com Sintaxe do Guia ── */
+    /* ── Prints de Tela (.article-shot) ── */
+    .article-shot {
+      margin: 22px 0 28px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(13, 20, 38, 0.92);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .article-shot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .article-shot figcaption {
+      margin-top: 10px;
+      padding: 0 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--mut);
+    }
+
+    .article-shot figcaption strong {
+      color: #e8ecf5;
+    }
+
     .code {
       background: #040814;
       color: #cfe3ff;
@@ -652,7 +683,7 @@
 
         <h2 class="rv"><span class="n">01 · AS 3 PERGUNTAS</span>Antes de escrever o prompt</h2>
         <p class="rv">
-          O agente do projeto segue esta árvore de roteamento a cada nova demanda. Você pode seguir a mesma:
+          O agente do projeto segue esta árvore de roteamento a cada nova demanda. Em linguagem simples: uma tarefa é <b>determinística</b> quando a mesma entrada gera sempre a mesma saída (sem margem para interpretação), e <b>JEV</b> é o motor local de regras que classifica e roteia essas decisões em 0 ms, sem chamar um modelo de IA. Você pode seguir o mesmo fluxo:
         </p>
 
         <!-- Diagrama SVG do Decision Gate -->
@@ -717,6 +748,11 @@
             Basta reconhecer que faltam provedor e métodos para pedir esclarecimento.
             <span class="use">Use: <code>RulesDecisionProvider</code>, que devolve <code>CLARIFY</code> sem gastar token</span>
           </div>
+          <div class="card rv no">
+            <b>Triagem de erros de APIs de IA (429, TPM, 401, 402, 5xx)</b>
+            Separar falhas transitórias (que merecem auto-retomada) de erros que exigem ação humana.
+            <span class="use">Use: <code>AiErrorDecisionProvider</code> (v1.6.1 · ADR-G014), em 0 ms, acionando o Relógio Orbital</span>
+          </div>
         </div>
 
         <h2 class="rv"><span class="n">03 · O CONTRAPONTO</span>O que merece, sim, um modelo</h2>
@@ -727,7 +763,7 @@
           </div>
           <div class="card rv">
             <b>Chatbot de suporte</b>
-            Respostas conversacionais alimentadas pela base de conhecimento, via LLM com RAG no AI Gateway.
+            Respostas conversacionais alimentadas pela base de conhecimento, via LLM com RAG (busca nos documentos reais antes de responder) no AI Gateway.
           </div>
           <div class="card rv">
             <b>Geração e síntese</b>
@@ -747,8 +783,12 @@
           <span class="fc" style="--i:3">Só texto livre: aciona o LLM</span>
         </div>
         <p class="rv">
-          O código consulta o motor local primeiro. A maior parte dos casos conhecidos se resolve ali, sem rede e sem tokens. O modelo vira exceção, e não regra.
+          O código consulta o motor local primeiro. A maior parte dos casos conhecidos se resolve ali, sem rede e sem tokens. O modelo vira exceção, e não regra. Desde a <strong>v1.6.0</strong>, o próprio Cockpit mede essa disciplina na aba <strong>💚 Economia de IA</strong> — separando economia <em>Medida</em> (cache persistente e reaproveitamento de arquivos) de <em>Estimada</em> (decisões JEV em 0ms), 100% local e sem gravar prompts:
         </p>
+        <figure class="article-shot rv">
+          <img src="../../assets/blog/cockpit-economia-ia-pt.webp" alt="Painel Economia e Consumo de IA (FinOps local) no Cockpit v1.6 mostrando tokens consumidos, economizados e eficiência de 87%" loading="lazy">
+          <figcaption><strong>Prova real no Cockpit (v1.6+):</strong> telemetria local mostrando <strong>2.38M tokens economizados</strong> (eficiência de <strong>87%</strong>) combinando decisões determinísticas JEV, cache em disco e reaproveitamento no Research Lab.</figcaption>
+        </figure>
 
         <h2 class="rv"><span class="n">05 · AS INFRAÇÕES</span>O que o projeto proíbe expressamente</h2>
         <ul class="ck rv" style="--x:1">

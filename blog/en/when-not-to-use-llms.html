@@ -387,6 +387,37 @@
     }
 
     /* ── Code Blocks ── */
+    /* ── Screenshots (.article-shot) ── */
+    .article-shot {
+      margin: 22px 0 28px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(13, 20, 38, 0.92);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .article-shot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .article-shot figcaption {
+      margin-top: 10px;
+      padding: 0 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--mut);
+    }
+
+    .article-shot figcaption strong {
+      color: #e8ecf5;
+    }
+
     .code {
       background: #040814;
       color: #cfe3ff;
@@ -886,6 +917,11 @@
           </table>
         </div>
         <p class="mut" style="font-size:14px">Benchmarks sourced from the project's technical guide. The "up to 70%" figure represents an architectural ceiling; real-world savings depend on how repetitive your domain workflows are.</p>
+        <p class="rv">Starting in <strong>v1.6.0</strong>, you no longer have to estimate these savings on paper: the local Cockpit ships with the <strong>💚 AI Economy &amp; Consumption</strong> dashboard (100% private, zero prompts stored, no Admin Key required), separating <em>Measured</em> savings (persistent disk cache &amp; Research Lab reuse) from <em>Estimated</em> savings (0ms JEV decisions) alongside real-time brain efficiency:</p>
+        <figure class="article-shot rv">
+          <img src="../../assets/blog/cockpit-economia-ia-en.webp" alt="AI Economy and Consumption local FinOps dashboard in Cockpit v1.6 showing 2.38M saved tokens and 87% efficiency" loading="lazy">
+          <figcaption><strong>Real-world measurement in the Cockpit (v1.6+):</strong> <strong>2.38M saved tokens</strong> (<strong>87% efficiency</strong>) by combining the AI Decision Gate, persistent disk cache, and artifact reuse.</figcaption>
+        </figure>
         <div class="stats rv">
           <div><b data-n="3">0</b>execution tiers</div>
           <div><b data-n="4">0</b>JEV pattern steps</div>
