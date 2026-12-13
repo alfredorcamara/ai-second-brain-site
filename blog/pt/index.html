@@ -83,6 +83,22 @@
       Reflexões aprofundadas sobre arquitetura, governança, redução drástica de tokens e o fim da amnésia dos agentes de IA.
     </p>
 
+    <!-- Busca Inteligente no Conteúdo Completo dos Artigos -->
+    <div class="blog-search-wrap" role="search" aria-label="Buscar nos artigos do blog">
+      <div class="blog-search-pill">
+        <span class="blog-search-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input id="blog-search-input" class="blog-search-input" type="search" autocomplete="off" spellcheck="false"
+          placeholder="Buscar assunto, termo ou conceito nos artigos..." aria-label="Buscar assunto, termo ou conceito nos artigos">
+        <kbd id="blog-search-kbd" class="blog-search-kbd">Ctrl+K</kbd>
+        <button id="blog-search-clear" class="blog-search-clear" type="button" aria-label="Limpar busca">✕</button>
+      </div>
+    </div>
+
     <!-- Filtros de Categorias -->
     <div class="blog-filters" role="tablist" aria-label="Filtrar artigos por tema">
       <button class="filter-btn active" data-filter="all" type="button">Todos os Artigos</button>
@@ -94,6 +110,19 @@
 
   <!-- ── Grade de Artigos ── -->
   <main class="blog-main">
+    <div id="blog-search-status" class="blog-search-status" role="status" aria-live="polite"></div>
+    <div id="blog-search-empty" class="blog-search-empty" role="status">
+      <h3>Nenhum artigo encontrado para essa busca</h3>
+      <p>Tente outro termo ou explore um dos assuntos mais procurados:</p>
+      <div class="blog-search-chips">
+        <button type="button" class="blog-search-chip" data-query="Research Lab">Research Lab</button>
+        <button type="button" class="blog-search-chip" data-query="Relógio Orbital">Relógio Orbital</button>
+        <button type="button" class="blog-search-chip" data-query="TPM 429">TPM / 429</button>
+        <button type="button" class="blog-search-chip" data-query="ADRs">ADRs</button>
+        <button type="button" class="blog-search-chip" data-query="CLAUDE.md">CLAUDE.md</button>
+        <button type="button" class="blog-search-chip" data-query="custo tokens">Custo de tokens</button>
+      </div>
+    </div>
     <div class="blog-grid" id="articles-grid">
 
       <!-- Card: Já uso o Claude com memória e skills: troca ou camada? -->
@@ -471,30 +500,9 @@
     </div>
   </footer>
 
-  <!-- Script de Interação de Filtros -->
-  <script>
-    (function () {
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      const cards = document.querySelectorAll('.card-blog');
-
-      filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          filterBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-
-          const filter = btn.getAttribute('data-filter');
-
-          cards.forEach(card => {
-            if (filter === 'all' || card.getAttribute('data-category') === filter) {
-              card.style.display = 'flex';
-            } else {
-              card.style.display = 'none';
-            }
-          });
-        });
-      });
-    })();
-  </script>
+  <!-- Índice e Motor de Busca Inteligente + Filtros -->
+  <script defer src="../search-index-pt.js"></script>
+  <script defer src="../blog-search.js"></script>
 
   <script defer src="../../js/i18n.dict.js"></script>
   <script defer src="../../js/i18n.js"></script>
