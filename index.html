@@ -89,10 +89,10 @@
         <div class="eyebrow rv">
           <span class="eyebrow-dot"></span>
           <span class="eyebrow-text-full">Código Aberto · 100% Markdown · Qualquer Agente de IA</span><span class="eyebrow-text-mobile">Código Aberto · Markdown</span>
-          <a class="hero-version-pill" href="https://github.com/alfredorcamara/ai-second-brain/releases/tag/v1.6.1"
-            target="_blank" rel="noopener" title="Ver Release Oficial v1.6.1 no GitHub">
+          <a class="hero-version-pill" href="https://github.com/alfredorcamara/ai-second-brain/releases/tag/v1.6.2"
+            target="_blank" rel="noopener" title="Ver Release Oficial v1.6.2 no GitHub">
             <span class="version-rocket">🚀</span>
-            <strong>v1.6.1 Oficial</strong>
+            <strong>v1.6.2 Oficial</strong>
             <span class="version-arrow">↗</span>
           </a>
         </div>
@@ -584,7 +584,7 @@
         </div>
       </div>
       <div class="resil rv">
-        <h3>Feito para não quebrar (v1.6.1 · ADR-G014)</h3>
+        <h3>Feito para não quebrar (v1.6.2 · ADR-G014)</h3>
         <ul>
           <li><b>Relógio Orbital com Auto-Retomada (ADR-G014):</b> o motor determinístico JEV (<code>AiErrorDecisionProvider</code>, 0ms) classifica erros de API (TPM, 429, 5xx, rede), dispara contagem regressiva calibrada e retoma sozinho — com botões <b>Tentar Agora</b> e <b>Pausar</b> sempre sob seu controle.</li>
           <li><b>Budget por progresso &amp; autolimpeza:</b> o limite de 3 retentativas zera (<code>0/3</code>) a cada novo arquivo salvo no disco, e o alerta vermelho no topo do Cockpit se limpa automaticamente assim que a síntese se recupera.</li>
@@ -595,9 +595,9 @@
       </div>
       <figure class="landing-shot rv">
         <img src="assets/blog/research-lab-step3-pt.webp"
-          alt="Research Lab em execução no Cockpit v1.6.1 mostrando síntese em tempo real e resumo dos arquivos gerados"
+          alt="Research Lab em execução no Cockpit v1.6.2 mostrando síntese em tempo real e resumo dos arquivos gerados"
           loading="lazy" decoding="async">
-        <figcaption><strong>Research Lab no Cockpit v1.6.1:</strong> síntese autônoma em tempo real com reaproveitamento de arquivos em disco e proteção contra rate-limit pelo Relógio Orbital (ADR-G014).</figcaption>
+        <figcaption><strong>Research Lab no Cockpit v1.6.2:</strong> Explorer ⊞ Cards ⇄ ☰ Lista, Prompt Vivo com Diff Visual 0ms, reaproveitamento de arquivos em disco e Relógio Orbital (ADR-G014).</figcaption>
       </figure>
     </section>
     <section class="sec" id="projeto">
@@ -974,22 +974,72 @@
         <div class="finops-showcase-head">
           <div class="finops-pill">
             <span class="catalog-pulse-dot"></span>
-            <span>✦ COCKPIT v1.6.1 · FINOPS &amp; PORTFÓLIO</span>
+            <span>✦ COCKPIT v1.6.2 · FINOPS AO VIVO &amp; RESEARCH LAB</span>
           </div>
-          <h3>💚 Economia de IA (100% Local), Portfólio ⊞ Cards ⇄ ☰ Lista e Interface Bilíngue</h3>
-          <p class="finops-lead">Veja em números reais quantos tokens o seu Segundo Cérebro está poupando — direto na sua máquina, sem enviar prompts para a nuvem e sem exigir Admin Key.</p>
+          <h3>💚 Economia de IA ao Vivo, Explorer ⊞ Cards ⇄ ☰ Lista e Prompt Vivo com Diff 0ms</h3>
+          <p class="finops-lead">Veja em números reais quantos tokens o seu Segundo Cérebro poupa, acompanhe a folga de cota por minuto voltando a 100% automaticamente e compare refinamentos de prompt lado a lado — 100% local e sem Admin Key.</p>
           <div class="finops-highlights">
-            <div class="finops-hl"><strong>💚 Economia de IA (FinOps Local)</strong><span>Mede tokens consumidos vs. economizados por cache persistente, reaproveitamento no Research Lab e decisões JEV em 0ms.</span></div>
-            <div class="finops-hl"><strong>⊞ Cards ⇄ ☰ Lista no Portfólio</strong><span>Alterne entre visualização rica em cards ou lista compacta conforme o número de repositórios conectados cresce.</span></div>
-            <div class="finops-hl"><strong>🌐 Cockpit 100% Bilíngue (PT ⇄ EN)</strong><span>Interface, modais e documentação interna traduzidos em tempo real em um clique, sem reiniciar o servidor.</span></div>
+            <div class="finops-hl"><strong>🚦 Saúde da Cota ao Vivo &amp; Câmbio Blindado</strong><span>Medidores independentes de Tokens/min e Requisições/min com retorno automático a 100%, filtros no feed e cotação USD → BRL real (0 tokens).</span></div>
+            <div class="finops-hl"><strong>🔬 Explorer ⊞ Cards ⇄ ☰ Lista + Prompt Vivo</strong><span>Busca instantânea (/), filtros no Research Lab e revisão não-destrutiva de prompts com diff palavra-a-palavra em amarelo/rosa (0ms).</span></div>
+            <div class="finops-hl"><strong>🌐 Cockpit 100% Bilíngue (PT ⇄ EN)</strong><span>Interface, modais educativos ?, documentação interna e relatórios CSV em horário local (IANA) traduzidos em um clique.</span></div>
           </div>
         </div>
         <figure class="landing-shot finops-shot">
           <img src="assets/blog/cockpit-economia-ia-pt.webp"
-            alt="Painel Economia e Consumo de IA (FinOps local) no Cockpit v1.6.1 exibindo tokens consumidos, economizados e taxa de eficiência"
+            alt="Painel Economia e Consumo de IA (FinOps local) no Cockpit v1.6.2 exibindo tokens consumidos, economizados e taxa de eficiência"
             loading="lazy" decoding="async">
-          <figcaption><strong>Cockpit v1.6.1 — 💚 Economia &amp; Consumo de IA:</strong> telemetria BYOK 100% local comprovando a economia real de tokens e a eficiência do motor determinístico.</figcaption>
+          <figcaption><strong>Cockpit v1.6.2 — 💚 Economia &amp; Consumo de IA:</strong> telemetria BYOK 100% local comprovando a economia real de tokens e a eficiência do motor determinístico.</figcaption>
         </figure>
+        <div class="v162-visual-grid">
+          <figure class="landing-shot v162-svg-card" aria-label="Diagrama animado da Saúde da Cota ao vivo na v1.6.2">
+            <div class="v162-svg-body">
+              <div class="v162-card-kicker">✦ ANIMAÇÃO · SAÚDE DA COTA AO VIVO (0 TOKENS)</div>
+              <svg viewBox="0 0 520 215" width="100%" role="img" aria-label="Ciclo animado de renovação automática de Tokens por Minuto e Requisições por Minuto para 100%">
+                <defs>
+                  <linearGradient id="v162Bg" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0f172a"/>
+                    <stop offset="100%" stop-color="#090e1a"/>
+                  </linearGradient>
+                  <linearGradient id="v162Green" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#10b981"/>
+                    <stop offset="100%" stop-color="#34d399"/>
+                  </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="516" height="211" rx="14" fill="url(#v162Bg)" stroke="rgba(148,163,184,0.22)" stroke-width="1.2"/>
+                <text x="20" y="30" fill="#f8fafc" font-size="13" font-weight="700" font-family="system-ui,sans-serif">🚦 Saúde da Cota &amp; Provedor Ativo</text>
+                <rect x="336" y="14" width="164" height="22" rx="11" fill="rgba(16,185,129,0.16)" stroke="rgba(16,185,129,0.45)">
+                  <animate attributeName="opacity" values="0.72;1;0.72" dur="4s" repeatCount="indefinite"/>
+                </rect>
+                <circle cx="348" cy="25" r="3.5" fill="#34d399">
+                  <animate attributeName="r" values="3;4.3;3" dur="2s" repeatCount="indefinite"/>
+                </circle>
+                <text x="357" y="29" fill="#6ee7b7" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Cota renovada (100%)</text>
+                <text x="20" y="64" fill="#94a3b8" font-size="11" font-family="system-ui,sans-serif">Tokens disponíveis / min (TPM)</text>
+                <text x="500" y="64" text-anchor="end" fill="#e2e8f0" font-size="11" font-weight="700" font-family="monospace">8.000 livres de 8.000 (100%)</text>
+                <rect x="20" y="72" width="480" height="8" rx="4" fill="rgba(148,163,184,0.16)"/>
+                <rect x="20" y="72" width="480" height="8" rx="4" fill="url(#v162Green)">
+                  <animate attributeName="width" values="192;340;480;480;192" keyTimes="0;0.35;0.6;0.88;1" dur="6s" repeatCount="indefinite"/>
+                </rect>
+                <text x="20" y="110" fill="#94a3b8" font-size="11" font-family="system-ui,sans-serif">Requisições disponíveis / min (RPM)</text>
+                <text x="500" y="110" text-anchor="end" fill="#e2e8f0" font-size="11" font-weight="700" font-family="monospace">100 livres de 100 (100%)</text>
+                <rect x="20" y="118" width="480" height="8" rx="4" fill="rgba(148,163,184,0.16)"/>
+                <rect x="20" y="118" width="480" height="8" rx="4" fill="url(#v162Green)">
+                  <animate attributeName="width" values="420;455;480;480;420" keyTimes="0;0.35;0.6;0.88;1" dur="6s" repeatCount="indefinite"/>
+                </rect>
+                <rect x="20" y="144" width="480" height="50" rx="9" fill="rgba(30,41,59,0.55)" stroke="rgba(148,163,184,0.15)"/>
+                <text x="34" y="165" fill="#6ee7b7" font-size="11" font-weight="700" font-family="system-ui,sans-serif">✅ Contagem regressiva no cliente · 0 chamadas extras à API</text>
+                <text x="34" y="183" fill="#94a3b8" font-size="10.5" font-family="system-ui,sans-serif">Lê o resetTime real do provedor e retorna visualmente a 100% quando a janela renova.</text>
+              </svg>
+            </div>
+            <figcaption><strong>v1.6.2 — 🚦 Saúde da Cota ao Vivo:</strong> medidores independentes de Tokens/min e Requisições/min que acompanham a janela de 1 minuto no navegador e retornam automaticamente a 100% sem gastar tokens.</figcaption>
+          </figure>
+          <figure class="landing-shot v162-modal-shot">
+            <img src="assets/blog/finops-precos-cache-v162.webp"
+              alt="Modal Preços, Orçamento e Cache no Cockpit v1.6.2 com cotação USD para BRL ao vivo e links clicáveis para a pasta de cache"
+              loading="lazy" decoding="async">
+            <figcaption><strong>v1.6.2 — ⚙️ Preços, Orçamento &amp; Cache:</strong> cotação USD → BRL ao vivo blindada (0 tokens), prévia em R$ e atalhos clicáveis para o Explorador de Arquivos.</figcaption>
+          </figure>
+        </div>
       </div>
 
       <div class="stats rv">
@@ -1099,7 +1149,7 @@
           <p>
             Basta rodar <code>git pull origin main</code> na pasta raiz do projeto. O sistema sincroniza automaticamente
             todas as novas regras, skills, correções e notas de versão. Cada lançamento oficial é carimbado como uma
-            <strong>Tag Git</strong> estável (como a versão oficial <code>v1.6.1</code>), permitindo congelar ou auditar
+            <strong>Tag Git</strong> estável (como a versão oficial <code>v1.6.2</code>), permitindo congelar ou auditar
             versões a qualquer momento.
           </p>
         </details>

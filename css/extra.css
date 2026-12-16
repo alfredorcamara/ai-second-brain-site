@@ -3388,3 +3388,43 @@ main .contact-private {
     padding: 20px 16px;
   }
 }
+
+/* ── v1.6.2 Visual Strip (Animated Live Quota SVG + Modal Screenshot) ── */
+.v162-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+  align-items: stretch;
+}
+.v162-svg-card {
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.v162-svg-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 16px 8px;
+  flex: 1;
+}
+.v162-card-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #34d399;
+}
+.v162-modal-shot {
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+@media (max-width: 820px) {
+  .v162-visual-grid {
+    grid-template-columns: 1fr;
+  }
+}
