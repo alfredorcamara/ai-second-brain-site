@@ -303,20 +303,31 @@
             pt: 'Um clique no caminho (`📂 [caminho]`) aciona o endpoint seguro local (`POST /api/system/open-ide` com `explorer`), abrindo a pasta no Explorador de Arquivos do SO, enquanto o botão `📋 Copiar Caminho` agiliza o terminal.',
             en: 'Clicking the path (`📂 [path]`) calls the secure local endpoint (`POST /api/system/open-ide` with `explorer`), opening the folder in the OS File Explorer, while the `📋 Copy Path` button speeds up terminal usage.'
           }
+        },
+        {
+          title: { pt: 'Conexão Direta via MCP Local & Proxy ACP', en: 'Direct Connection via Local MCP & ACP Proxy' },
+          desc: {
+            pt: 'Além das pontes `.md`, o modal **Conectar sua IDE** configura em 1 clique o servidor MCP local (`scripts/brain-mcp.js`) em VS Code + Copilot, Visual Studio Pro, Claude Code, Antigravity, Cursor, Windsurf e Cline — e oferece o Proxy ACP transparente (`scripts/brain-acp-proxy.js`) para medir tokens e custo reais de codificação em agentes compatíveis (Claude Code, Gemini CLI, Codex CLI, Zed e JetBrains), mesmo com o Cockpit fechado.',
+            en: 'Beyond `.md` bridges, the **Connect your IDE** modal configures the local MCP server (`scripts/brain-mcp.js`) in 1 click for VS Code + Copilot, Visual Studio Pro, Claude Code, Antigravity, Cursor, Windsurf, and Cline — and includes the transparent ACP Proxy (`scripts/brain-acp-proxy.js`) to track real coding tokens and cost in ACP-compatible agents (Claude Code, Gemini CLI, Codex CLI, Zed, and JetBrains), even with the Cockpit closed.'
+          }
         }
       ],
       realFiles: [
         {
+          path: 'scripts/brain-mcp.js',
+          desc: { pt: 'Servidor MCP local zero-dependência (stdio) que entrega contexto cirúrgico e registra economia ao vivo na IDE.', en: 'Zero-dependency local MCP server (stdio) delivering surgical context and logging live IDE savings.' }
+        },
+        {
+          path: 'scripts/brain-acp-proxy.js',
+          desc: { pt: 'Proxy ACP transparente (stdio) que captura eventos `usage_update` (tokens e custo reais) sem armazenar prompts.', en: 'Transparent ACP proxy (stdio) capturing `usage_update` events (real tokens & cost) without storing prompts.' }
+        },
+        {
           path: 'docs/brain-ui/app.js',
-          desc: { pt: 'Função copySessionStartPrompt() que compila o payload cirúrgico e copia para a área de transferência.', en: 'copySessionStartPrompt() compiling the surgical payload and copying to system clipboard.' }
+          desc: { pt: 'Função copySessionStartPrompt() e modal Conectar sua IDE (MCP / ACP) no Cockpit.', en: 'copySessionStartPrompt() and the Connect your IDE (MCP / ACP) modal in the Cockpit.' }
         },
         {
           path: 'server.js',
-          desc: { pt: 'Endpoint POST /api/system/open-ide que abre a pasta do projeto no Explorador do SO nativamente.', en: 'POST /api/system/open-ide endpoint natively launching the project folder in OS Explorer.' }
-        },
-        {
-          path: 'templates/project.md',
-          desc: { pt: 'Template estruturado que serve de base para o bootstrap de contexto de cada projeto.', en: 'Structured template serving as the baseline for every project bootstrap context.' }
+          desc: { pt: 'Endpoints locais /api/ide/mcp/*, /api/ide/acp/status e /api/system/open-ide.', en: 'Local endpoints /api/ide/mcp/*, /api/ide/acp/status, and /api/system/open-ide.' }
         }
       ],
       metrics: [
@@ -456,6 +467,13 @@
           desc: {
             pt: 'Alterne entre um backend em C#/.NET, um microsserviço em Go, scripts em Python e um front em React sem contaminação cruzada de regras ou estado.',
             en: 'Switch between a C#/.NET backend, a Go microservice, Python scripts, and a React frontend without cross-contamination of rules or state.'
+          }
+        },
+        {
+          title: { pt: 'Protocolos Abertos MCP + ACP (Multi-IDE)', en: 'Open Protocols MCP + ACP (Multi-IDE)' },
+          desc: {
+            pt: 'Integra-se via **MCP Local** (`brain-mcp.js`) ao VS Code + Copilot, Visual Studio Professional, Claude Code, Antigravity, Cursor, Windsurf e Cline, e via **ACP** (`brain-acp-proxy.js`) a Zed, JetBrains, Gemini CLI e Codex CLI — zero lock-in de editor ou provedor.',
+            en: 'Integrates via **Local MCP** (`brain-mcp.js`) with VS Code + Copilot, Visual Studio Professional, Claude Code, Antigravity, Cursor, Windsurf, and Cline, and via **ACP** (`brain-acp-proxy.js`) with Zed, JetBrains, Gemini CLI, and Codex CLI — zero editor or vendor lock-in.'
           }
         }
       ],
