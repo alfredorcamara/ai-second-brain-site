@@ -217,7 +217,7 @@
         if (u.startsWith('/api/system/version')) {
             return Promise.resolve(json({
                 success: true,
-                version: '1.7.2',
+                version: '1.7.3',
                 name: 'ai-second-brain',
                 updateAvailable: false,
                 behindCommits: 0,
